@@ -78,8 +78,9 @@ function reset() {
 
 const securityGroupIds = computed(() => pick("security_group_ids") ?? []);
 
+const coreInfo = useRead("GetCoreInfo", {});
 const instanceTypes = computed<string[]>(
-  () => (useRead("GetCoreInfo", {}).data.value as { aws_instance_types?: string[] } | undefined)?.aws_instance_types ?? [],
+  () => (coreInfo.data.value as { aws_instance_types?: string[] } | undefined)?.aws_instance_types ?? [],
 );
 </script>
 

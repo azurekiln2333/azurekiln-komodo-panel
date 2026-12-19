@@ -28,9 +28,12 @@ const { mutateAsync: execute, isPending } = useExecute(
   "RunSync",
   useInvalidateActionStateAfter("GetResourceSyncActionState") as any,
 );
-const syncing = computed(
-  () => useRead("GetResourceSyncActionState", { sync: props.id }, { refetchInterval: 5_000 }).data.value?.syncing,
+const actionState = useRead(
+  "GetResourceSyncActionState",
+  { sync: props.id },
+  { refetchInterval: 5_000 },
 );
+const syncing = computed(() => actionState.data.value?.syncing);
 const sync = useFullResourceSync(props.id);
 const perms = usePermissions({ type: "ResourceSync", id: props.id });
 const level = computed(() => perms.value.level);

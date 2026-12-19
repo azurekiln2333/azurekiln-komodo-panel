@@ -41,12 +41,12 @@ const props = withDefaults(
 
 const emit = defineEmits<{ select: [id: string] }>();
 
+const listQuery = useRead(
+  `List${props.type}s` as never,
+  { limit: 0 } as never,
+);
 const items = computed(() => {
-  const list =
-    useRead(
-      `List${props.type}s` as never,
-      { limit: 0 } as never,
-    ).data.value ?? [];
+  const list = listQuery.data.value ?? [];
   const rows = list as Array<{ id: string; name: string }>;
   if (!props.ids) return rows;
   const allowed = new Set(props.ids);

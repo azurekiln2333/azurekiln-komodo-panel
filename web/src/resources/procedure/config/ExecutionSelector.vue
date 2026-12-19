@@ -40,7 +40,8 @@ const props = withDefaults(
 const emit = defineEmits<{ select: [type: Types.Execution["type"]] }>();
 const t = useResourceT();
 
-const admin = computed(() => !!useUser().data.value?.admin);
+const user = useUser();
+const admin = computed(() => !!user.data.value?.admin);
 const options = computed(() =>
   stageExecutionTypes(PROCEDURE_EXECUTION_TYPES, admin.value),
 );

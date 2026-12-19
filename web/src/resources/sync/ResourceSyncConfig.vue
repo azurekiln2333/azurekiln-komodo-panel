@@ -90,7 +90,8 @@ const deletes = computed(() => managed.value || (pick("delete") ?? false));
 const includeResources = computed(() => pick("include_resources") ?? true);
 
 const gitProvider = computed(() => pick("git_provider") ?? "github.com");
-const webhookBase = computed(() => useRead("GetCoreInfo", {}).data.value?.webhook_base_url ?? "");
+const coreInfo = useRead("GetCoreInfo", {});
+const webhookBase = computed(() => coreInfo.data.value?.webhook_base_url ?? "");
 
 /** Per-field diff, for the save confirm dialog and the dirty flag. */
 const changes = computed(() => {
