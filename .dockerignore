@@ -26,6 +26,7 @@ e2e
 *.ps1
 
 Dockerfile
+docker-compose*.yaml
 docker-compose*.yml
 .dockerignore
 .env

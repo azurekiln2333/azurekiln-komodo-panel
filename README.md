@@ -70,7 +70,7 @@ docker compose up -d
 ### 3.2 本地源码构建 / Build from source
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+docker compose -f docker-compose.yaml -f docker-compose.build.yaml up -d --build
 ```
 
 `Dockerfile` 为两阶段构建，与 `azurekiln-gateway-checkin` 使用完全相同的瘦身运行时模式：
@@ -196,7 +196,7 @@ komodo.example.com {
 | `DEFAULT_LOCALE` | `zh-CN` | 默认语言：`zh-CN` / `zh-TW` / `en` |
 | `LOG_LEVEL` | `info` | `error` / `warn` / `info` / `debug` |
 
-仅由 `docker-compose.yml` / `docker-compose.build.yml` 消费（面板进程本身不读取）：
+仅由 `docker-compose.yaml` / `docker-compose.build.yaml` 消费（面板进程本身不读取）：
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
@@ -205,7 +205,7 @@ komodo.example.com {
 | `PANEL_IMAGE` | `ghcr.io/azurekiln2333/azurekiln-komodo-panel:latest` | 拉取的发布镜像 |
 | `PANEL_CONTAINER_NAME` | `komodo-panel` | 容器名 |
 | `PANEL_RESTART` | `unless-stopped` | 重启策略 |
-| `PANEL_BUILD_IMAGE` | `komodo-panel:local` | 仅 `docker-compose.build.yml`：源码构建出的镜像标签 |
+| `PANEL_BUILD_IMAGE` | `komodo-panel:local` | 仅 `docker-compose.build.yaml`：源码构建出的镜像标签 |
 
 ---
 

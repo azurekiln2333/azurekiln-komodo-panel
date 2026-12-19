@@ -4,7 +4,7 @@
  *   1. The minimal Alpine 3.23 runtime image (`Dockerfile`): a Node 24.22.3
  *      build stage, an npm-less Alpine 3.23 runtime stage with the UID/GID
  *      1000 `node` user, port 19204 and a `/panel/health` healthcheck.
- *   2. `docker-compose.yml` + `.env.example`: default port 19204 and a
+ *   2. `docker-compose.yaml` + `.env.example`: default port 19204 and a
  *      configurable `KOMODO_UPSTREAM` pointing at a local/containerised 9120.
  *   3. No exotic ICU locales (e.g. `en-CA`, `fr-CA`, `en-AU`, `en-GB`) are
  *      passed to `Intl.DateTimeFormat` or the `toLocale*String` family.
@@ -103,11 +103,11 @@ test("Dockerfile exposes 19204 and healthchecks /panel/health", () => {
 });
 
 // ---------------------------------------------------------------------------
-// 2. docker-compose.yml and .env.example
+// 2. docker-compose.yaml and .env.example
 // ---------------------------------------------------------------------------
 
-test("docker-compose.yml defaults to port 19204 and a configurable 9120 upstream", () => {
-  const compose = read("docker-compose.yml");
+test("docker-compose.yaml defaults to port 19204 and a configurable 9120 upstream", () => {
+  const compose = read("docker-compose.yaml");
 
   assert.match(compose, /^\s+PORT: "19204"$/m, "container PORT defaults to 19204");
   assert.match(compose, /PANEL_PORT:-19204/, "host port defaults to 19204");
