@@ -12,7 +12,7 @@ export interface RequiredResourceComponents {
   useDashboardSummaryData?: () => unknown;
   useLatestRun?: (id: string) => unknown;
   Description?: Component;
-  Icon?: string;
+  Icon?: Component;
   Table?: Component;
   State?: Component;
   Config?: Component;

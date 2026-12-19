@@ -4,6 +4,7 @@
  */
 <script setup lang="ts">
 import { computed } from "vue";
+import { Wrench } from "lucide-vue-next";
 import { useI18n } from "@/i18n";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import { useBuilder } from "./index";
@@ -26,7 +27,9 @@ const serverIds = computed(() =>
 <template>
   <header class="builder-header">
     <div class="builder-header__lead">
-      <span class="builder-header__icon" aria-hidden="true">⚙</span>
+      <span class="builder-header__icon" aria-hidden="true">
+        <Wrench :size="18" aria-hidden="true" />
+      </span>
       <div>
         <h1 class="builder-header__name">{{ builder?.name ?? props.id }}</h1>
         <div class="builder-header__meta">

@@ -1,7 +1,9 @@
 <template>
   <header class="procedure-header">
     <div class="procedure-header__lead">
-      <span class="procedure-header__icon" aria-hidden="true">🧩</span>
+      <span class="procedure-header__icon" aria-hidden="true">
+        <ListOrdered :size="18" aria-hidden="true" />
+      </span>
       <div>
         <h1 class="procedure-header__name">{{ procedure?.name ?? props.id }}</h1>
         <div class="procedure-header__meta">
@@ -24,6 +26,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { ListOrdered } from "lucide-vue-next";
 import type { Types } from "@/api/komodo-client";
 import { StatusBadge } from "@/ui";
 import { useListItem } from "@/lib/hooks";

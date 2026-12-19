@@ -11,6 +11,7 @@
  * the next answer loads so the table never flashes empty.
  */
 import { computed, ref, watch } from "vue";
+import { CalendarClock } from "lucide-vue-next";
 import { useI18n } from "@/i18n";
 import { useDebouncedTermSearch, useRead, useSetTitle, useTagsFilter } from "@/lib/hooks";
 import {
@@ -183,7 +184,9 @@ function onSort(next: DataTableSort | null) {
 
 <template>
   <PageFrame :title="t('Schedules')" :description="t('See an overview of your scheduled Actions and Procedures.')">
-    <template #icon><span aria-hidden="true">⏰</span></template>
+    <template #icon>
+      <CalendarClock :size="20" aria-hidden="true" />
+    </template>
 
     <div class="schedules">
       <div class="schedules__toolbar">

@@ -1,4 +1,5 @@
 import type { Component } from "vue";
+import { GitBranch } from "lucide-vue-next";
 import type { Types } from "@/api/komodo-client";
 import { useListItem, useRead } from "@/lib/hooks";
 import type { RequiredResourceComponents } from "../build/bundle-types";
@@ -106,7 +107,7 @@ export const RepoComponents = {
   } as unknown as Component,
 
   /** The resource's own page icon. */
-  Icon: "📁",
+  Icon: GitBranch as Component,
 
   New: RepoNew,
   Copy: RepoCopy,

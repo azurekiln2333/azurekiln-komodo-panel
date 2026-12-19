@@ -6,7 +6,7 @@
  * render without Deployment-specific page code.
  */
 import { computed, h, type Component, type ComputedRef } from "vue";
-import { Boxes } from "lucide-vue-next";
+import { Rocket } from "lucide-vue-next";
 import { Types } from "@/api/komodo-client";
 import type { DeploymentListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";
@@ -34,7 +34,7 @@ import DeploymentTasks from "@/resources/deployment/DeploymentTasks.vue";
 
 const { t } = useI18n();
 
-/** The Deployment `Icon`: a Boxes glyph tinted by the deployment's state. */
+/** The Deployment `Icon`: a Rocket glyph tinted by the deployment's state. */
 const DeploymentIcon: Component = (props: {
   id?: string;
   size?: number | string;
@@ -49,7 +49,7 @@ const DeploymentIcon: Component = (props: {
       deploymentStateIntention(info.state, info.update_available),
     );
   });
-  return h(Boxes, {
+  return h(Rocket, {
     size: typeof props.size === "number" ? props.size : 16,
     color: color.value,
     "stroke-width": 1.8,

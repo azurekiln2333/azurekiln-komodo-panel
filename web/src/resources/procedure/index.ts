@@ -7,6 +7,7 @@
  * (`ProcedureHeader`) and the table (`ProcedureTable`).
  */
 import type { Component } from "vue";
+import { ListOrdered } from "lucide-vue-next";
 import type { Types } from "@/api/komodo-client";
 import { useListItem, useRead } from "@/lib/hooks";
 import type { RequiredResourceComponents } from "./bundle-types";
@@ -96,7 +97,7 @@ export const ProcedureComponents = {
     },
   } as unknown as Component,
 
-  Icon: "🧩",
+  Icon: ListOrdered as Component,
   New: ProcedureNew,
   BatchExecutions: ProcedureBatchExecutions,
   Table: ProcedureTable,

@@ -1,16 +1,23 @@
 /** Builder icon. */
 <script setup lang="ts">
-withDefaults(defineProps<{ id?: string; size?: string | number; noColor?: boolean }>(), {
-  size: "1rem",
-});
+import { computed } from "vue";
+import { Wrench } from "lucide-vue-next";
+
+const props = withDefaults(
+  defineProps<{ id?: string; size?: string | number; noColor?: boolean }>(),
+  { size: 16 },
+);
+
+const px = computed(() =>
+  typeof props.size === "number" ? props.size : 16,
+);
 </script>
 
 <template>
-  <span
+  <Wrench
     class="resource-icon"
-    :style="{ fontSize: typeof size === 'number' ? `${size}px` : size }"
+    :size="px"
+    :style="{ flex: '0 0 auto' }"
     aria-hidden="true"
-  >
-    ⚙
-  </span>
+  />
 </template>
