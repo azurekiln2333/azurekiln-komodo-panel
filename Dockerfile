@@ -26,7 +26,6 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=19204 \
     KOMODO_UPSTREAM=http://host.docker.internal:9120 \
-    DEFAULT_LOCALE=zh-CN \
     LOG_LEVEL=info
 WORKDIR /app
 COPY package.json ./

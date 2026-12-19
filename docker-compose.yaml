@@ -40,7 +40,6 @@ services:
       KOMODO_UPSTREAM_INSECURE_TLS: "${KOMODO_UPSTREAM_INSECURE_TLS:-false}"
       ALLOWED_HOSTS: "${ALLOWED_HOSTS:-}"
       REQUEST_TIMEOUT_MS: "${REQUEST_TIMEOUT_MS:-120000}"
-      DEFAULT_LOCALE: "${DEFAULT_LOCALE:-zh-CN}"
       LOG_LEVEL: "${LOG_LEVEL:-info}"
       TZ: "${TZ:-Asia/Shanghai}"
     ports:

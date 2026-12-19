@@ -34,7 +34,6 @@ export const DEFAULTS = Object.freeze({
   staticDir: path.join(REPO_ROOT, "web", "dist"),
   allowedHosts: Object.freeze([]),
   requestTimeoutMs: 120000,
-  defaultLocale: "zh-CN",
   logLevel: "info",
 });
 
@@ -242,10 +241,6 @@ export function loadConfig(env = process.env, { overrides = {} } = {}) {
     );
   }
 
-  const defaultLocale = String(
-    pick(overrides, env, "defaultLocale", "DEFAULT_LOCALE").value ?? DEFAULTS.defaultLocale,
-  ).trim() || DEFAULTS.defaultLocale;
-
   const rawLogLevel = String(
     pick(overrides, env, "logLevel", "LOG_LEVEL").value ?? DEFAULTS.logLevel,
   ).trim().toLowerCase();
@@ -265,7 +260,6 @@ export function loadConfig(env = process.env, { overrides = {} } = {}) {
     staticDir,
     allowedHosts: Object.freeze(allowedHosts),
     requestTimeoutMs,
-    defaultLocale,
     logLevel,
     warnings: Object.freeze(warnings),
   });

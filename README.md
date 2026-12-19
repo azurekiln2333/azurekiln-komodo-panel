@@ -26,7 +26,7 @@ Komodo Core（默认 `9120`）。
 | 请求路径 / Path | 处理者 / Handler | 说明 / Notes |
 |---|---|---|
 | `GET /panel/health` | 面板 | 不触碰 Core；`?checkUpstream=1` 时才探测 `${KOMODO_UPSTREAM}/version` |
-| `GET /panel/runtime-config` | 面板 | 返回 `defaultLocale`、`upstreamConfigured` |
+| `GET /panel/runtime-config` | 面板 | 返回 `upstreamConfigured` |
 | `/auth`, `/read`, `/write`, `/execute`, `/user`, `/terminal`, `/listener`, `/supporter`, `/version`, `/docs`, `/openapi.json`, `/client` | 透明 HTTP 代理 | 保留 `Cookie`、多值 `Set-Cookie`、`Authorization`、`X-API-*`、`Location`、`Host`、`X-Forwarded-*`；**不缓冲**流式响应 |
 | `UPGRADE /ws/*`（`/ws/update`、`/ws/terminal?...`、`/ws/periphery`） | 原始 TCP/TLS WebSocket 隧道 | 完整保留查询串与 `X-API-SIGNATURE` 等签名头，双向透传 |
 | `/assets/*`、`/favicon.svg` 等 | 静态文件（`web/dist`） | `/assets/*` 为 `immutable` 长缓存 |
@@ -193,7 +193,6 @@ komodo.example.com {
 | `STATIC_DIR` | `<repo>/web/dist` | 静态文件目录，支持相对仓库根路径 |
 | `ALLOWED_HOSTS` | 空 | 逗号分隔的 Host 白名单（DNS rebinding 防护），空表示不限制 |
 | `REQUEST_TIMEOUT_MS` | `120000` | 普通 HTTP 请求超时；`0` 不限；流式 `/terminal/execute` 与 `/ws/*` 始终不限 |
-| `DEFAULT_LOCALE` | `zh-CN` | 默认语言：`zh-CN` / `zh-TW` / `en` |
 | `LOG_LEVEL` | `info` | `error` / `warn` / `info` / `debug` |
 
 仅由 `docker-compose.yaml` / `docker-compose.build.yaml` 消费（面板进程本身不读取）：
