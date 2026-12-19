@@ -26,7 +26,11 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=19204 \
     KOMODO_UPSTREAM=http://host.docker.internal:9120 \
-    LOG_LEVEL=info
+    KOMODO_PRESERVE_HOST=true \
+    KOMODO_UPSTREAM_INSECURE_TLS=false \
+    REQUEST_TIMEOUT_MS=120000 \
+    LOG_LEVEL=info \
+    TZ=Asia/Shanghai
 WORKDIR /app
 COPY package.json ./
 COPY server ./server

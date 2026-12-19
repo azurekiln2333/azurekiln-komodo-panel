@@ -38,20 +38,11 @@ services:
     #     NODE_ENV: production
     container_name: ${PANEL_CONTAINER_NAME:-komodo-panel}
     restart: ${PANEL_RESTART:-unless-stopped}
+    # 运行时变量统一从 .env 读取（可选）；.env 缺失时镜像内置默认值仍可正常启动。
+    # Runtime variables come from .env (optional); built-in image defaults boot cleanly without it.
     env_file:
       - path: .env
         required: false
-    environment:
-      HOST: "0.0.0.0"
-      PORT: "19204"
-      # 模式 1：容器 -> 宿主机。Mode 1: container -> host.
-      KOMODO_UPSTREAM: "${KOMODO_UPSTREAM:-http://host.docker.internal:9120}"
-      KOMODO_PRESERVE_HOST: "${KOMODO_PRESERVE_HOST:-true}"
-      KOMODO_UPSTREAM_INSECURE_TLS: "${KOMODO_UPSTREAM_INSECURE_TLS:-false}"
-      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-}"
-      REQUEST_TIMEOUT_MS: "${REQUEST_TIMEOUT_MS:-120000}"
-      LOG_LEVEL: "${LOG_LEVEL:-info}"
-      TZ: "${TZ:-Asia/Shanghai}"
     ports:
       # 默认只监听宿主回环，由同机 Nginx/Caddy 终止 TLS 后再对外。
       # Loopback-only by default; the on-host reverse proxy terminates TLS.

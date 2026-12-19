@@ -4,8 +4,9 @@
  *   1. The minimal Alpine 3.23 runtime image (`Dockerfile`): a Node 24.22.3
  *      build stage, an npm-less Alpine 3.23 runtime stage with the UID/GID
  *      1000 `node` user, port 19204 and a `/panel/health` healthcheck.
- *   2. `docker-compose.yaml` + `.env.example`: default port 19204 and a
- *      configurable `KOMODO_UPSTREAM` pointing at a local/containerised 9120.
+ *   2. `docker-compose.yaml` + `.env.example`: `env_file`-only runtime wiring with
+ *      built-in image defaults, default port 19204 and a configurable
+ *      `KOMODO_UPSTREAM` pointing at a local/containerised 9120.
  *   3. No exotic ICU locales (e.g. `en-CA`, `fr-CA`, `en-AU`, `en-GB`) are
  *      passed to `Intl.DateTimeFormat` or the `toLocale*String` family.
  *   4. `server/routes.js` covers every Komodo Core proxy prefix plus the
@@ -32,6 +33,19 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 
 function read(relativePath) {
   return fs.readFileSync(path.join(REPO_ROOT, relativePath), "utf8");
+}
+
+/** The `komodo-panel:` service block text (2-space children until the next 2-space key). */
+function composeService(compose) {
+  const lines = compose.split(/\r?\n/);
+  const start = lines.findIndex((line) => /^ {2}komodo-panel:\s*$/.test(line));
+  assert.ok(start >= 0, "docker-compose.yaml declares the komodo-panel service");
+  const body = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^ {2}\S/.test(line)) break;
+    body.push(line);
+  }
+  return body.join("\n");
 }
 
 /** The `FROM ... AS build` stage text (everything up to the next FROM). */
@@ -102,20 +116,47 @@ test("Dockerfile exposes 19204 and healthchecks /panel/health", () => {
   assert.match(runtime, /^CMD \["node", "server\/index\.js"\]$/m);
 });
 
+test("Dockerfile bakes every runtime default into the image", () => {
+  const runtime = runtimeStageOf(read("Dockerfile")).body;
+  const envBlock = /^ENV\s(?<env>[\s\S]*?)\n(?=\S)/m.exec(runtime);
+  assert.ok(envBlock, "runtime stage declares an ENV block");
+  const env = envBlock.groups.env;
+
+  // Booting without a `.env` must behave exactly like the composed deployment.
+  for (const assignment of [
+    "NODE_ENV=production",
+    "HOST=0.0.0.0",
+    "PORT=19204",
+    "KOMODO_UPSTREAM=http://host.docker.internal:9120",
+    "KOMODO_PRESERVE_HOST=true",
+    "KOMODO_UPSTREAM_INSECURE_TLS=false",
+    "REQUEST_TIMEOUT_MS=120000",
+    "LOG_LEVEL=info",
+    "TZ=Asia/Shanghai",
+  ]) {
+    assert.match(env, new RegExp(`\\b${assignment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`), assignment);
+  }
+});
+
 // ---------------------------------------------------------------------------
 // 2. docker-compose.yaml and .env.example
 // ---------------------------------------------------------------------------
 
-test("docker-compose.yaml defaults to port 19204 and a configurable 9120 upstream", () => {
+test("docker-compose.yaml relies on env_file and built-in image defaults", () => {
   const compose = read("docker-compose.yaml");
+  const service = composeService(compose);
 
-  assert.match(compose, /^\s+PORT: "19204"$/m, "container PORT defaults to 19204");
+  // No duplicated runtime configuration: `.env` is the single source of overrides.
+  assert.doesNotMatch(service, /^ {4}environment:/m, "no environment: block in the service");
+  assert.match(service, /^ {4}env_file:\s*$\n {6}- path: \.env\s*\n {8}required: false\s*$/m);
+  assert.match(compose, /\.env 缺失时镜像内置默认值仍可正常启动/);
+  assert.match(compose, /built-in image defaults boot cleanly without it/);
+
   assert.match(compose, /PANEL_PORT:-19204/, "host port defaults to 19204");
   assert.match(compose, /PANEL_BIND_HOST:-127\.0\.0\.1/, "binds loopback by default");
-  assert.match(compose, /KOMODO_UPSTREAM: "\$\{KOMODO_UPSTREAM:-http:\/\/host\.docker\.internal:9120\}"/);
+  assert.match(compose, /^\s+- "\$\{PANEL_BIND_HOST:-127\.0\.0\.1\}:\$\{PANEL_PORT:-19204\}:19204"$/m);
   assert.match(compose, /KOMODO_UPSTREAM=http:\/\/127\.0\.0\.1:9120/, "documents the loopback/host-network 9120 choice");
   assert.match(compose, /KOMODO_UPSTREAM=http:\/\/komodo-core:9120/, "documents the shared-network 9120 choice");
-  assert.match(compose, /^\s+- "\$\{PANEL_BIND_HOST:-127\.0\.0\.1\}:\$\{PANEL_PORT:-19204\}:19204"$/m);
   assert.match(compose, /host\.docker\.internal:host-gateway/);
   assert.match(compose, /\/panel\/health/, "compose healthcheck uses /panel/health");
 });
