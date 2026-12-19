@@ -1,0 +1,36 @@
+# 需要 node_modules、web/dist、测试与 Trellis 元数据，镜像里都不需要。
+# node_modules, build output, tests and Trellis metadata are not needed in the image.
+node_modules
+web/dist
+dist
+coverage
+
+.git
+.gitattributes
+.github
+.trellis
+.agents
+.claude
+.codex
+.dsh
+.pi
+
+test
+docs
+e2e
+
+*.md
+!README.md
+*.log
+*.cmd
+*.ps1
+
+Dockerfile
+docker-compose*.yml
+.dockerignore
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db

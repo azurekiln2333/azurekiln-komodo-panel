@@ -1,0 +1,253 @@
+/*
+ * Vue <Transition> primitives.
+ *
+ * Every transition is a named group (`fade`, `modal-pop`, `route-fade`,
+ * `tab-fade`, `dropdown-pop`, `toast-slide`, `drawer-slide`) so components
+ * only ever write `<Transition name="tab-fade">` and the motion stays in one
+ * file. Durations and easings match the shell (see tokens.css).
+ *
+ * `@media (prefers-reduced-motion: reduce)` at the bottom neutralises all of
+ * it in one place, so no component has to branch on the media query.
+ */
+
+/* ---------- fade (160ms ease) ---------- */
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--motion-fade) ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/*
+ * `fade` is also used by `<TransitionGroup>` (dashboard grids). Leaving items
+ * stay in flow while they fade so the grid never reflows mid-transition; the
+ * `move` hook animates the surviving items once the leaving cell collapses.
+ */
+.fade-move {
+  transition: transform var(--motion-fade) var(--ease-out);
+}
+
+/* ---------- modal-pop (backdrop fade + inner modal rise/scale) ---------- */
+
+/*
+ * Applied to the backdrop element: the backdrop itself fades, the dialog
+ * inside it translates and scales. 180ms on the scrim, 200ms on the frame.
+ */
+.modal-pop-enter-active,
+.modal-pop-leave-active {
+  transition: opacity 180ms ease;
+}
+
+.modal-pop-enter-active .modal,
+.modal-pop-leave-active .modal {
+  transition:
+    opacity var(--motion-pop) var(--ease-out),
+    transform var(--motion-pop) var(--ease-out);
+}
+
+.modal-pop-enter-from,
+.modal-pop-leave-to {
+  opacity: 0;
+}
+
+.modal-pop-enter-from .modal,
+.modal-pop-leave-to .modal {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+.modal-pop-enter-to .modal,
+.modal-pop-leave-from .modal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ---------- route-fade (150ms ease, subtle 4px rise) ---------- */
+
+.route-fade-enter-active,
+.route-fade-leave-active {
+  transition:
+    opacity var(--motion-page) ease,
+    transform var(--motion-page) ease;
+}
+
+.route-fade-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.route-fade-leave-to {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* ---------- tab-fade (140ms ease) ---------- */
+
+.tab-fade-enter-active,
+.tab-fade-leave-active {
+  transition:
+    opacity var(--motion-tab) ease,
+    transform var(--motion-tab) ease;
+}
+
+.tab-fade-enter-from {
+  opacity: 0;
+  transform: translateY(2px);
+}
+
+.tab-fade-leave-to {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* ---------- dropdown-pop (140ms, scale(0.96) translateY(-4px)) ---------- */
+
+.dropdown-pop-enter-active,
+.dropdown-pop-leave-active {
+  transition:
+    opacity var(--motion-dropdown) var(--ease-out),
+    transform var(--motion-dropdown) var(--ease-out);
+  transform-origin: top right;
+}
+
+.dropdown-pop-enter-from,
+.dropdown-pop-leave-to {
+  opacity: 0;
+  transform: scale(0.96) translateY(-4px);
+}
+
+.dropdown-pop-enter-to,
+.dropdown-pop-leave-from {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Left-anchored variant (menus that open from a right-aligned trigger). */
+
+.dropdown-pop.left-enter-active,
+.dropdown-pop.left-leave-active {
+  transform-origin: top left;
+}
+
+/* ---------- toast-slide (<TransitionGroup>, in/out from the right) ---------- */
+
+.toast-slide-enter-active,
+.toast-slide-leave-active {
+  transition:
+    opacity var(--motion-toast) var(--ease-out),
+    transform var(--motion-toast) var(--ease-out);
+}
+
+.toast-slide-enter-from,
+.toast-slide-leave-to {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+.toast-slide-leave-active {
+  position: absolute;
+  width: 100%;
+}
+
+.toast-slide-move {
+  transition: transform var(--motion-toast) var(--ease-out);
+}
+
+/* ---------- drawer-slide (mobile sidebar / side panels) ---------- */
+
+.drawer-slide-enter-active,
+.drawer-slide-leave-active {
+  transition: transform var(--motion-drawer) var(--ease-out);
+}
+
+.drawer-slide-enter-from,
+.drawer-slide-leave-to {
+  transform: translateX(-100%);
+}
+
+.drawer-slide-right-enter-active,
+.drawer-slide-right-leave-active {
+  transition: transform var(--motion-drawer) var(--ease-out);
+}
+
+.drawer-slide-right-enter-from,
+.drawer-slide-right-leave-to {
+  transform: translateX(100%);
+}
+
+/* ---------- panel collapse (height, used for inline disclosures) ---------- */
+
+.collapse-enter-active,
+.collapse-leave-active {
+  overflow: hidden;
+  transition:
+    opacity 180ms ease,
+    max-height 220ms var(--ease-out);
+  max-height: 2000px;
+}
+
+.collapse-enter-from,
+.collapse-leave-to {
+  opacity: 0;
+  max-height: 0;
+}
+
+/* ---------- list stagger helper ---------- */
+
+.list-fade-enter-active {
+  transition:
+    opacity 180ms ease,
+    transform 180ms var(--ease-out);
+}
+
+.list-fade-enter-from {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+/* ---------- reduced motion: turn every transition off ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-enter-active,
+  .fade-leave-active,
+  .modal-pop-enter-active,
+  .modal-pop-leave-active,
+  .modal-pop-enter-active .modal,
+  .modal-pop-leave-active .modal,
+  .route-fade-enter-active,
+  .route-fade-leave-active,
+  .tab-fade-enter-active,
+  .tab-fade-leave-active,
+  .dropdown-pop-enter-active,
+  .dropdown-pop-leave-active,
+  .toast-slide-enter-active,
+  .toast-slide-leave-active,
+  .toast-slide-move,
+  .fade-move,
+  .drawer-slide-enter-active,
+  .drawer-slide-leave-active,
+  .drawer-slide-right-enter-active,
+  .drawer-slide-right-leave-active,
+  .collapse-enter-active,
+  .collapse-leave-active,
+  .list-fade-enter-active {
+    transition: none !important;
+  }
+
+  .tab-fade-enter-from,
+  .route-fade-enter-from,
+  .modal-pop-enter-from .modal,
+  .modal-pop-leave-to .modal,
+  .dropdown-pop-enter-from,
+  .dropdown-pop-leave-to,
+  .toast-slide-enter-from,
+  .toast-slide-leave-to,
+  .list-fade-enter-from {
+    opacity: 1;
+    transform: none;
+  }
+}

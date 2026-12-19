@@ -1,0 +1,17 @@
+# 源码构建版：与 docker-compose.yml 叠加使用，不单独运行。
+# Source build override — use it on top of docker-compose.yml, never alone.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+#
+# 用本地源码构建镜像，不使用远端发布镜像，因此也不参与自动更新。
+# Builds the image from this checkout instead of pulling the published image.
+
+services:
+  komodo-panel:
+    image: ${PANEL_BUILD_IMAGE:-komodo-panel:local}
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_ENV: production

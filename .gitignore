@@ -1,0 +1,14 @@
+node_modules/
+web/dist/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+coverage/
+.trellis/.runtime/
+.DS_Store
+Thumbs.db
+
+# local type-check harness (temporary, never committed)
+.tmp_tc/

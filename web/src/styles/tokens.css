@@ -1,0 +1,190 @@
+/*
+ * AzureKiln design tokens.
+ *
+ * Single source of truth for colour, type, radius and motion. Ported 1:1
+ * from `azurekiln-gateway-checkin/web/src/styles.css` (commit b26b397) so the
+ * Komodo panel reads as the same product family: cool paper background, white
+ * panels, one blue accent, three semantic status hues.
+ *
+ * Dark mode is declared twice on purpose:
+ *   1. the OS preference, unless the user pinned light  -> :root:not([data-theme="light"])
+ *   2. the explicit choice written by `useTheme()`      -> :root[data-theme="dark"]
+ * `data-theme="light"` therefore always wins over the OS.
+ */
+
+:root {
+  /* Typography */
+  --font: Inter, system-ui, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Surfaces */
+  --bg: #eef3fb;
+  --panel: #fff;
+  --panel-2: #f6f8fc;
+  --panel-3: #edf1f8;
+  --hover: #f2f6fd;
+  --border: #e1e7f1;
+  --border-strong: #ccd5e4;
+
+  /* Text */
+  --text: #191c1e;
+  --text-2: #3d4352;
+  --muted: #61708a;
+  --faint: #758299;
+
+  /* Accent */
+  --accent: #0052cc;
+  --accent-2: #003d9b;
+  --accent-weak: #eaf2ff;
+  --accent-fixed: #dae2ff;
+  --accent-text: #003d9b;
+
+  /* Semantic */
+  --ok: #1f7a52;
+  --ok-weak: #e4f6ec;
+  --warn: #96650a;
+  --warn-weak: #fff4e0;
+  --danger: #b3363b;
+  --danger-weak: #ffeded;
+  --info-weak: var(--accent-weak);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  /* Shell geometry */
+  --topbar-height: 56px;
+  --sidebar-width: 236px;
+  --sidebar-collapsed-width: 68px;
+  --sidebar-drawer-width: 272px;
+  --drawer-max-width: calc(100% - 48px);
+
+  /* Motion (mirrors the gateway shell) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-shell: 220ms;
+  --motion-drawer: 240ms;
+  --motion-label: 180ms;
+  --motion-pop: 200ms;
+  --motion-page: 150ms;
+  --motion-tab: 140ms;
+  --motion-dropdown: 140ms;
+  --motion-toast: 220ms;
+  --motion-fade: 160ms;
+
+  /* Elevation — solid, low-spread only (no gradients, no heavy shadows) */
+  --shadow-pop: 0 8px 24px rgba(15, 30, 60, 0.12);
+  --shadow-modal: 0 18px 48px rgba(15, 30, 60, 0.18);
+
+  /* Overlays */
+  --scrim: rgba(15, 30, 60, 0.32);
+  --scrim-strong: rgba(3, 8, 18, 0.6);
+
+  /* Chart series (semantic status hues, then neutral track) */
+  --chart-ok: var(--ok);
+  --chart-warn: var(--warn);
+  --chart-danger: var(--danger);
+  --chart-accent: var(--accent);
+  --chart-idle: var(--border-strong);
+  --chart-grid: var(--border);
+  --chart-track: var(--panel-3);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1016;
+    --panel: #151c28;
+    --panel-2: #1b2432;
+    --panel-3: #232e40;
+    --hover: #202b3b;
+    --border: #2b374b;
+    --border-strong: #40516b;
+
+    --text: #eaf0fa;
+    --text-2: #c5d2e4;
+    --muted: #a1b0c7;
+    --faint: #8898b1;
+
+    --accent: #2467d2;
+    --accent-2: #1b59bd;
+    --accent-weak: #1b3052;
+    --accent-fixed: #233d67;
+    --accent-text: #a5c6ff;
+
+    --ok: #66d5a0;
+    --ok-weak: #13362c;
+    --warn: #f6be69;
+    --warn-weak: #3c2c17;
+    --danger: #ff9498;
+    --danger-weak: #411f26;
+
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.55);
+    --scrim: rgba(3, 8, 18, 0.6);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1016;
+  --panel: #151c28;
+  --panel-2: #1b2432;
+  --panel-3: #232e40;
+  --hover: #202b3b;
+  --border: #2b374b;
+  --border-strong: #40516b;
+
+  --text: #eaf0fa;
+  --text-2: #c5d2e4;
+  --muted: #a1b0c7;
+  --faint: #8898b1;
+
+  --accent: #2467d2;
+  --accent-2: #1b59bd;
+  --accent-weak: #1b3052;
+  --accent-fixed: #233d67;
+  --accent-text: #a5c6ff;
+
+  --ok: #66d5a0;
+  --ok-weak: #13362c;
+  --warn: #f6be69;
+  --warn-weak: #3c2c17;
+  --danger: #ff9498;
+  --danger-weak: #411f26;
+
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(3, 8, 18, 0.6);
+
+  color-scheme: dark;
+}
+
+/* Explicit light must also opt out of the OS dark `color-scheme`. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/*
+ * Colour-blind-safe status ramp. Every status surface (badge, bar, chart
+ * segment) consumes these instead of a hard-coded hex so light/dark stay in
+ * step.
+ */
+:root,
+:root[data-theme="light"] {
+  --status-running: var(--ok);
+  --status-running-weak: var(--ok-weak);
+  --status-idle: var(--muted);
+  --status-idle-weak: var(--panel-3);
+  --status-building: var(--accent);
+  --status-building-weak: var(--accent-weak);
+  --status-error: var(--danger);
+  --status-error-weak: var(--danger-weak);
+  --status-warning: var(--warn);
+  --status-warning-weak: var(--warn-weak);
+  --status-unknown: var(--faint);
+  --status-unknown-weak: var(--panel-2);
+}

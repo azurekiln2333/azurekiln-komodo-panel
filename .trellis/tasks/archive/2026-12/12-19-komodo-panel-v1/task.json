@@ -1,0 +1,33 @@
+{
+  "id": "komodo-panel-v1",
+  "name": "komodo-panel-v1",
+  "title": "AzureKiln Komodo Panel v1",
+  "description": "Standalone Docker Komodo panel on port 19204 aligned with azurekiln-gateway-checkin design, zh-CN/zh-TW/en i18n, full SSO/2FA/Passkey auth, and 100% Komodo Core API & UI parity without modifying komodo-main.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "lichengyu",
+  "assignee": "lichengyu",
+  "createdAt": "2026-12-19",
+  "completedAt": "2026-12-19",
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "12-19-backend-proxy-docker",
+    "12-19-frontend-core-client",
+    "12-19-ui-kit-shell-design",
+    "12-19-i18n-auth-sso-profile",
+    "12-19-ops-workloads-pages",
+    "12-19-cicd-settings-alerts-pages"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

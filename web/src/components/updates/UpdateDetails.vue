@@ -1,0 +1,225 @@
+<script setup lang="ts">
+/**
+ * Full detail view of one Update (used by the `/updates/:id` page and by the
+ * modal).
+ *
+ * Fetches `GetUpdate` itself so it works standalone. Every text section is
+ * keyed off the update's own logs: each stage shows its command, its stdout
+ * and its stderr (ANSI expanded / sanitised by `UpdateLog`), plus the
+ * operator, target, start time, duration and the shareable link.
+ */
+import { computed } from "vue";
+import { useI18n } from "@/i18n";
+import { useRead } from "@/lib/hooks";
+import { usableResourcePath } from "@/lib/targets";
+import {
+  fmtDateWithMinutes,
+  fmtDuration,
+  fmtUpperCamelcase,
+  fmtVersion,
+  versionIsNone,
+} from "@/components/permissions/utils";
+import SectionCard from "@/ui/SectionCard.vue";
+import CopyButton from "@/ui/CopyButton.vue";
+import DiffEditor from "@/ui/DiffEditor.vue";
+import ResourceIcon from "@/components/common/ResourceIcon.vue";
+import UpdateLog from "./UpdateLog.vue";
+import UpdateStatusBadge from "./UpdateStatusBadge.vue";
+import { tUpdate } from "./i18n";
+
+const props = defineProps<{
+  updateId: string;
+}>();
+
+const { t } = useI18n();
+
+const update = useRead(
+  "GetUpdate",
+  () => ({ id: props.updateId }),
+  { refetchInterval: 10_000, placeholderData: "keepPrevious" },
+).data;
+
+const isSystem = computed(() => update.value?.target.type === "System");
+const hasVersion = computed(
+  () => !!update.value?.version && !versionIsNone(update.value.version),
+);
+const targetPath = computed(() => {
+  const target = update.value?.target;
+  if (!target || target.type === "System") return "";
+  return `/${usableResourcePath(target.type)}/${target.id}`;
+});
+const duration = computed(() => {
+  const value = update.value;
+  if (!value) return "";
+  return value.end_ts
+    ? fmtDuration(value.start_ts, value.end_ts)
+    : tUpdate("updates.ongoing");
+});
+const shareLink = computed(() => {
+  if (typeof window === "undefined") return "";
+  return `${window.location.origin}/updates/${props.updateId}`;
+});
+const showDiff = computed(
+  () => !!update.value?.prev_toml && !!update.value?.current_toml,
+);
+const logs = computed(() => update.value?.logs ?? []);
+</script>
+
+<template>
+  <div class="update-details">
+    <div v-if="!update" class="muted update-details-loading">
+      {{ t("common.loading") }}
+    </div>
+
+    <template v-else>
+      <header class="update-details-head">
+        <div class="update-details-title">
+          <h2>
+            {{ fmtUpperCamelcase(update.operation) }}
+            <span v-if="hasVersion" class="update-details-version">
+              {{ fmtVersion(update.version) }}
+            </span>
+          </h2>
+          <span v-if="update.no_op" class="muted small">{{ t("updates.noOp") }}</span>
+        </div>
+        <UpdateStatusBadge
+          :status="update.status"
+          :success="update.success"
+          :no-op="update.no_op"
+        />
+      </header>
+
+      <div class="update-details-meta">
+        <RouterLink v-if="!isSystem" class="update-details-link" :to="targetPath">
+          <ResourceIcon :type="update.target.type" :size="15" />
+          <span>{{ update.target.type }} · {{ update.target.id }}</span>
+        </RouterLink>
+        <span v-else class="update-details-system muted">
+          <ResourceIcon type="System" :size="15" />
+          <span>{{ t("updates.operatorSystem") }}</span>
+        </span>
+
+        <RouterLink
+          v-if="update.operator"
+          class="update-details-link"
+          :to="`/users/${update.operator}`"
+        >
+          {{ update.operator }}
+        </RouterLink>
+
+        <span class="muted small">{{ fmtDateWithMinutes(new Date(update.start_ts)) }}</span>
+        <span class="muted small">
+          {{ t("updates.duration") }}: {{ duration }}
+        </span>
+        <CopyButton
+          :content="shareLink"
+          :label="tUpdate('updates.shareLink')"
+          as-button
+          size="sm"
+        />
+      </div>
+
+      <SectionCard v-if="showDiff" :title="tUpdate('updates.changesMade')">
+        <DiffEditor
+          :original="update.prev_toml ?? ''"
+          :modified="update.current_toml ?? ''"
+          language="toml"
+        />
+      </SectionCard>
+
+      <SectionCard :title="t('updates.logs')">
+        <div v-if="logs.length" class="update-details-logs">
+          <SectionCard
+            v-for="(log, index) in logs"
+            :key="index"
+            :title="log.stage || `${tUpdate('updates.stage')} ${index + 1}`"
+          >
+            <template #titleRight>
+              <span class="muted small update-details-stage-meta">
+                <span>{{ index + 1 }} / {{ logs.length }}</span>
+                <span aria-hidden="true">·</span>
+                <span>{{ fmtDuration(log.start_ts, log.end_ts) }}</span>
+              </span>
+            </template>
+
+            <div class="update-details-log-body">
+              <div v-if="log.command" class="update-details-block">
+                <span class="label">{{ tUpdate('updates.command') }}</span>
+                <pre class="update-details-config">{{ log.command }}</pre>
+              </div>
+              <div v-if="log.stdout" class="update-details-block">
+                <span class="label">{{ tUpdate('updates.stdout') }}</span>
+                <UpdateLog :log="log.stdout" />
+              </div>
+              <div v-if="log.stderr" class="update-details-block">
+                <span class="label">{{ tUpdate('updates.stderr') }}</span>
+                <UpdateLog :log="log.stderr" />
+              </div>
+              <div
+                v-if="!log.command && !log.stdout && !log.stderr"
+                class="muted small"
+              >
+                {{ tUpdate("updates.noLogOutput") }}
+              </div>
+            </div>
+          </SectionCard>
+        </div>
+        <p v-else class="muted small">
+          {{ tUpdate("updates.noLogOutput") }}
+        </p>
+      </SectionCard>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.update-details {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.update-details-loading { padding: 24px 0; }
+.update-details-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.update-details-title { display: grid; gap: 4px; min-width: 0; }
+.update-details-title h2 { margin: 0; font-size: 20px; font-weight: 650; }
+.update-details-version { color: var(--muted); font-weight: 500; }
+.update-details-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.update-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-text);
+  font-size: 13px;
+  text-decoration: none;
+}
+.update-details-link:hover { text-decoration: underline; }
+.update-details-system { display: inline-flex; align-items: center; gap: 6px; }
+.update-details-logs { display: grid; gap: 12px; }
+.update-details-stage-meta { display: inline-flex; align-items: center; gap: 6px; }
+.update-details-log-body { display: grid; gap: 10px; }
+.update-details-block { display: grid; gap: 4px; }
+.update-details-config {
+  margin: 0;
+  padding: 10px 12px;
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  font-family: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>

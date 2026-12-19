@@ -1,0 +1,41 @@
+{
+  "name": "azurekiln-komodo-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AzureKiln Komodo Panel: Vue 3 + TypeScript + Vite console for Komodo Core",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "start": "node server/index.js",
+    "test:server": "node --test test/server/*.test.mjs",
+    "test:frontend": "node --test test/frontend/*.test.mjs",
+    "test": "node --test test/server/*.test.mjs test/frontend/*.test.mjs"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "ansi-to-html": "^0.7.2",
+    "lucide-vue-next": "^0.511.0",
+    "mogh_auth_client": "^12.1.0",
+    "mogh_supporter": "^7.0.0",
+    "monaco-editor": "^0.52.2",
+    "sanitize-html": "^2.17.0",
+    "shell-quote": "^1.7.4",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/sanitize-html": "^2.16.0",
+    "@types/shell-quote": "^1.7.5",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vue-tsc": "^2.2.8"
+  }
+}

@@ -1,0 +1,17 @@
+/*
+ * Global stylesheet entrypoint.
+ *
+ * Order matters and is the same as the reference shell:
+ *   tokens -> base -> shell -> dialogs -> console -> transitions
+ *
+ * `tokens.css` must be first (everything reads its custom properties) and
+ * `transitions.css` last so a component-level `<Transition>` class can win
+ * over a default where they overlap.
+ */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./shell.css";
+@import "./dialogs.css";
+@import "./console.css";
+@import "./transitions.css";

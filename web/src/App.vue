@@ -1,0 +1,187 @@
+/**
+ * The app root: a state machine, not a layout.
+ *
+ * It exists to guarantee a flash free first paint (matching
+ * `azurekiln-gateway-checkin` `b26b397`): while the `?token=` redemption or
+ * the first `GetUser` is in flight the user sees `BootScreen`, never the
+ * login form nor a half authenticated shell.
+ *
+ * Decision order (first match wins), mirroring `komodo-main/ui/src/router.tsx`:
+ *   1. `BootScreen`           — `?token=` not redeemed yet, or a usable token
+ *                               exists but `GetUser` has not answered yet
+ *   2. `LoginPage`            — a second factor (passkey / TOTP) is pending, or
+ *                               signed out while on `/login`
+ *   3. `WaitingForCore`       — Core unreachable and retrying (never a logout)
+ *   4. `UserDisabledPage`     — Core answered 403 `User is not enabled`
+ *   5. `RouterView` + overlays — authenticated console
+ *
+ * Signed out on a console route: the router is sent to `/login?backto=…`
+ * while `BootScreen` keeps rendering, so the login form never flashes on the
+ * wrong url.
+ *
+ * `App.vue` reads `useAuthState()` directly: the module exports the reactive
+ * flags (`jwtRedeemReady`, `passkeyPending`, `totpPending`), not refs nested
+ * under a `state` wrapper.
+ */
+
+<script setup lang="ts">
+import { computed, watch } from "vue";
+import { RouterView, useRoute, useRouter } from "vue-router";
+
+import BootScreen from "@/pages/auth/BootScreen.vue";
+import LoginPage from "@/pages/auth/LoginPage.vue";
+import ReauthModal from "@/pages/auth/ReauthModal.vue";
+import UserDisabledPage from "@/pages/auth/UserDisabledPage.vue";
+import WaitingForCore from "@/pages/auth/WaitingForCore.vue";
+import ToastStack from "@/ui/ToastStack.vue";
+
+import { useAuthState } from "@/lib/auth-state.ts";
+import {
+  isRefusedToken,
+  sendableJwt,
+  setupResetOnUserChange,
+  useBootResolved,
+  useJwt,
+  useUser,
+} from "@/lib/hooks.ts";
+import { useWebsocket } from "@/lib/socket.ts";
+import { useTheme } from "@/lib/theme.ts";
+
+const route = useRoute();
+const router = useRouter();
+
+// ---- root side effects: theme, cache reset, WebSocket manager ---------------
+useTheme();
+setupResetOnUserChange();
+
+const { startSocketManager } = useWebsocket();
+startSocketManager();
+
+// ---- auth state -------------------------------------------------------------
+const { jwtRedeemReady, passkeyPending, totpPending } = useAuthState();
+
+/** A second factor (passkey / TOTP) is pending: `LoginPage` handles it. */
+const secondFactorPending = computed(
+  () => passkeyPending.value || totpPending.value,
+);
+
+// ---- the root user query ----------------------------------------------------
+const { data: user, error, failureCount, failureReason } = useUser();
+const bootResolved = useBootResolved();
+const jwt = useJwt();
+
+const isLoginRoute = computed(() => route.name === "login");
+
+/** A usable token exists but its `GetUser` answer has not arrived yet. */
+const awaitingFirstAnswer = computed(() => {
+  if (secondFactorPending.value) return false;
+  if (!sendableJwt(jwt.value)) return false;
+  return !bootResolved.value;
+});
+
+const showBoot = computed(() => !jwtRedeemReady.value || awaitingFirstAnswer.value);
+
+const tokenRefused = computed(() => isRefusedToken(error.value));
+
+/** Signed out: no sendable token, or Core refused the one we had. */
+const signedOut = computed(() => !sendableJwt(jwt.value) || tokenRefused.value);
+
+const showLogin = computed(() => {
+  if (showBoot.value) return false;
+  if (secondFactorPending.value) return true;
+  return signedOut.value && isLoginRoute.value;
+});
+
+/** Core not answering and retrying: wait, never bounce to the login page. */
+const coreUnreachable = computed(() => {
+  if (showBoot.value || showLogin.value || signedOut.value) return false;
+  const failure = failureReason.value ?? error.value;
+  if (!user.value) return true;
+  return Boolean(failure) && failureCount.value >= 2;
+});
+
+/** The longest slice of Core's error shown while waiting. */
+const MAX_FAILURE_LENGTH = 200;
+
+const failureMessage = computed(() => {
+  const failure = failureReason.value ?? error.value;
+  if (!failure) return undefined;
+  const status = (failure as { status?: number }).status;
+  if (status === 1) return "Core can't be reached.";
+  const message = (failure as { result?: { error?: unknown } }).result?.error;
+  if (typeof message === "string" && message) {
+    return message.length > MAX_FAILURE_LENGTH
+      ? `${message.slice(0, MAX_FAILURE_LENGTH)}...`
+      : message;
+  }
+  return "Core didn't answer.";
+});
+
+const showWaiting = computed(
+  () => !showBoot.value && !showLogin.value && coreUnreachable.value,
+);
+
+const showDisabled = computed(
+  () =>
+    !showBoot.value &&
+    !showLogin.value &&
+    !showWaiting.value &&
+    Boolean(user.value) &&
+    user.value?.enabled === false,
+);
+
+const showConsole = computed(
+  () => !showBoot.value && !showLogin.value && !showWaiting.value && !showDisabled.value,
+);
+
+/** Navigate to the login page after a sign out, remembering the target. */
+watch(
+  [showBoot, signedOut, isLoginRoute, secondFactorPending],
+  ([booting, out, onLoginRoute, pending]) => {
+    if (booting || pending) return;
+    if (!out || onLoginRoute) return;
+    const backto = route.fullPath;
+    void router.replace(
+      backto === "/" || backto === "" ? "/login" : `/login?backto=${encodeURIComponent(backto)}`,
+    );
+  },
+  { immediate: true },
+);
+
+/** Signed in while on the login page: go to the requested page. */
+watch(
+  [showBoot, signedOut, isLoginRoute, secondFactorPending],
+  ([booting, out, onLoginRoute, pending]) => {
+    if (booting || pending || out || !onLoginRoute) return;
+    const backto = typeof route.query.backto === "string" ? route.query.backto : "/";
+    void router.replace(backto.startsWith("/") ? backto : "/");
+  },
+);
+
+/** Called by `LoginPage` after a successful login. */
+const onLogin = () => {
+  void router.replace(route.path === "/login" ? "/" : route.path);
+};
+</script>
+
+<template>
+  <BootScreen v-if="showBoot" />
+  <LoginPage v-else-if="showLogin" :already-logged-in="!signedOut" :on-login="onLogin" />
+  <WaitingForCore
+    v-else-if="showWaiting"
+    :failures="failureCount"
+    :error="failureMessage"
+    :retrying="failureCount > 0"
+  />
+  <UserDisabledPage v-else-if="showDisabled" />
+  <template v-else-if="showConsole">
+    <!--
+      `OmniSearch` and `KeyboardShortcuts` are mounted once, by `AppShell`:
+      both register their own document-level key handlers, so a second copy
+      here would double-bind `Shift+S` / `?`.
+    -->
+    <RouterView />
+    <ReauthModal />
+    <ToastStack />
+  </template>
+</template>
