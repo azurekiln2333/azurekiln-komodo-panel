@@ -12,23 +12,18 @@
         </div>
       </div>
 
-      <p v-if="!days.length" class="cfg-row-desc">
-        {{ t("resources.build.stats.empty") }}
-      </p>
-      <table v-else class="tbl">
-        <thead>
-          <tr>
-            <th>{{ t("resources.build.stats.day") }}</th>
-            <th>{{ t("resources.build.stats.count") }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="day in days" :key="day.ts">
-            <td>{{ fmtDay(day.time) }}</td>
-            <td class="num">{{ day.count }}</td>
-          </tr>
-        </tbody>
-      </table>
+      <DataTable
+        :columns="columns"
+        :rows="rows"
+        row-key="ts"
+        :empty-title="t('resources.build.stats.empty')"
+        :label="t('resources.build.stats.title')"
+      >
+        <template #cell-day="{ value }">{{ value }}</template>
+        <template #cell-count="{ value }">
+          <span class="cell-numeric">{{ value }}</span>
+        </template>
+      </DataTable>
 
       <div class="stats-pager">
         <button
@@ -58,6 +53,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useRead } from "@/lib/hooks";
+import { DataTable, type DataTableColumn } from "@/ui";
 import CfgGroup from "./CfgGroup.vue";
 import { useResourceT } from "./use-resource-t";
 import { fmtDuration } from "./resource-kit";
@@ -79,6 +75,26 @@ const stats = computed(
 void props;
 
 const days = computed(() => stats.value?.days ?? []);
+
+interface DayRow {
+  ts: number;
+  day: string;
+  count: number;
+  [key: string]: unknown;
+}
+
+const columns = computed<DataTableColumn[]>(() => [
+  { key: "day", label: t("resources.build.stats.day") },
+  { key: "count", label: t("resources.build.stats.count"), numeric: true },
+]);
+
+const rows = computed<DayRow[]>(() =>
+  days.value.map((day) => ({
+    ts: day.ts,
+    day: fmtDay(day.time),
+    count: day.count,
+  })),
+);
 
 const totalTime = computed(() => {
   const ms = stats.value?.total_time ?? 0;
