@@ -25,7 +25,17 @@
 
 services:
   komodo-panel:
+    # ---- 方式 A：直接拉取 GHCR 预构建镜像（默认）/ Mode A: Pull GHCR image (default) ----
     image: ${PANEL_IMAGE:-ghcr.io/azurekiln2333/azurekiln-komodo-panel:latest}
+    # ---- 方式 B：本地源码构建（可选，注释上面 image 后取消下面注释并执行 docker compose up -d --build） ----
+    # ---- Mode B: Local source build (optional; comment out `image` above, uncomment below) ----
+    # image: ${PANEL_BUILD_IMAGE:-komodo-panel:local}
+    # pull_policy: build
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    #   args:
+    #     NODE_ENV: production
     container_name: ${PANEL_CONTAINER_NAME:-komodo-panel}
     restart: ${PANEL_RESTART:-unless-stopped}
     env_file:

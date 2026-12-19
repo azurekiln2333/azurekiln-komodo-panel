@@ -69,8 +69,13 @@ docker compose up -d
 
 ### 3.2 本地源码构建 / Build from source
 
+取消 `docker-compose.yaml` 中 `image:` 下方“方式 B”注释块（`image` / `pull_policy` / `build`），
+然后直接构建启动（无需额外的 override 文件）：
+
 ```bash
-docker compose -f docker-compose.yaml -f docker-compose.build.yaml up -d --build
+# 1) 注释掉方式 A 的 image，取消方式 B 的注释
+# 2) 构建并启动
+docker compose up -d --build
 ```
 
 `Dockerfile` 为两阶段构建，与 `azurekiln-gateway-checkin` 使用完全相同的瘦身运行时模式：
@@ -195,7 +200,7 @@ komodo.example.com {
 | `REQUEST_TIMEOUT_MS` | `120000` | 普通 HTTP 请求超时；`0` 不限；流式 `/terminal/execute` 与 `/ws/*` 始终不限 |
 | `LOG_LEVEL` | `info` | `error` / `warn` / `info` / `debug` |
 
-仅由 `docker-compose.yaml` / `docker-compose.build.yaml` 消费（面板进程本身不读取）：
+仅由 `docker-compose.yaml` 消费（面板进程本身不读取）：
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
@@ -204,7 +209,7 @@ komodo.example.com {
 | `PANEL_IMAGE` | `ghcr.io/azurekiln2333/azurekiln-komodo-panel:latest` | 拉取的发布镜像 |
 | `PANEL_CONTAINER_NAME` | `komodo-panel` | 容器名 |
 | `PANEL_RESTART` | `unless-stopped` | 重启策略 |
-| `PANEL_BUILD_IMAGE` | `komodo-panel:local` | 仅 `docker-compose.build.yaml`：源码构建出的镜像标签 |
+| `PANEL_BUILD_IMAGE` | `komodo-panel:local` | 仅取消注释本地源码构建段时使用：源码构建出的镜像标签 |
 
 ---
 
