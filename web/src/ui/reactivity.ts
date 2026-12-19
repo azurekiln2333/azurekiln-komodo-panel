@@ -13,7 +13,7 @@
  * and tests on its own; the persistence contract (`localStorage`, JSON
  * encoded, tolerant of a missing or corrupt entry) matches the shared hook.
  */
-import { ref, type Ref } from "vue";
+import { customRef, type Ref } from "vue";
 
 /** Read a value that may be plain, a ref, or absent. */
 export function unwrap<T>(source: unknown): T | undefined {
@@ -27,33 +27,47 @@ export function unwrap<T>(source: unknown): T | undefined {
   return source as T;
 }
 
-/** localStorage-backed ref. */
+/**
+ * localStorage-backed ref.
+ *
+ * Built with `customRef` so the returned object IS a Vue ref
+ * (`isRef(...) === true`, `__v_isRef` present). A hand-rolled
+ * `{ get value, set value }` object type-cast to `Ref<T>` reads fine inside
+ * TypeScript but is invisible to Vue's template unwrapping: passing it to a
+ * `collapsed?: boolean` prop delivers the object itself (always truthy)
+ * instead of the boolean, which is what locked the sidebar into its collapsed
+ * rail while `.layout` stayed full width.
+ */
 export function useStoredRef<T>(key: string, initial: T): Ref<T> {
-  const state = ref(initial) as Ref<T>;
+  return customRef<T>((track, trigger) => {
+    let state = initial;
 
-  try {
-    const raw = localStorage.getItem(key);
-    if (raw != null) {
-      const parsed = JSON.parse(raw) as T;
-      if (parsed != null) state.value = parsed;
-    }
-  } catch {
-    // Private mode, quota, or a hand-edited entry: keep the default.
-  }
-
-  return {
-    get value() {
-      return state.value;
-    },
-    set value(next: T) {
-      state.value = next;
-      try {
-        localStorage.setItem(key, JSON.stringify(next));
-      } catch {
-        // Persisting a UI preference is best-effort.
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw != null) {
+        const parsed = JSON.parse(raw) as T;
+        if (parsed != null) state = parsed;
       }
-    },
-  } as Ref<T>;
+    } catch {
+      // Private mode, quota, or a hand-edited entry: keep the default.
+    }
+
+    return {
+      get() {
+        track();
+        return state;
+      },
+      set(next: T) {
+        state = next;
+        trigger();
+        try {
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch {
+          // Persisting a UI preference is best-effort.
+        }
+      },
+    };
+  });
 }
 
 /** A boolean preference, with its own storage key namespace. */

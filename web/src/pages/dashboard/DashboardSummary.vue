@@ -76,15 +76,19 @@ const donutItems = computed<DonutItem[]>(() =>
 <style scoped>
 .dashboard-summary__card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 10px;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
   color: inherit;
   text-decoration: none;
+  container-type: inline-size;
   transition:
     border-color 140ms ease,
     background 140ms ease;

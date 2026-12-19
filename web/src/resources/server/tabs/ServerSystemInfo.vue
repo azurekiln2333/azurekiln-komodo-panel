@@ -130,7 +130,9 @@ const peripheryCard = computed(() => {
 <style scoped>
 .system-info {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  min-width: 0;
 }
 
 .section-title {
@@ -141,7 +143,8 @@ const peripheryCard = computed(() => {
 
 .info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
   gap: 10px;
+  min-width: 0;
 }
 </style>

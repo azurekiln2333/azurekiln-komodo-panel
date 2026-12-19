@@ -59,6 +59,7 @@ withDefaults(
 .page-frame-head-text {
   flex: 1 1 260px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   min-width: 0;
 }

@@ -18,6 +18,12 @@ export { default as ResourceLink } from "./ResourceLink.vue";
  * Ported from `komodo-main/ui/src/resources/link.tsx`. The list item lookup
  * runs once per mount (rows are keyed by id) and shares the batched
  * `List<Type>`s query with every other `ResourceLink` on screen.
+ *
+ * The lookup is a **query observer**, not a one-shot `useListItem` read: the
+ * `List<Type>s` response resolves asynchronously (and may already be cached),
+ * and `label` / `targetId` must update as soon as it lands. Calling
+ * `useListItem` once at setup drops the `data` ref on the floor, which leaves
+ * every recent link stuck on "加载中...".
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
@@ -28,7 +34,7 @@ import {
   usableResourcePath,
   type UsableResource,
 } from "@/lib/targets";
-import { useListItem } from "@/lib/hooks";
+import { useListItemQuery } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import ResourceIcon from "./ResourceIcon.vue";
 import TemplateMarker from "./TemplateMarker.vue";
@@ -55,14 +61,36 @@ const resourceType = computed<UsableResource | undefined>(() =>
     : undefined,
 );
 
-/** The list item, resolved from the shared `List<Type>s` cache. */
-const item = resourceType.value
-  ? useListItem(resourceType.value, props.id, props.useName)
-  : undefined;
+/*
+ * A query observer, created once per mount. `resourceType` is derived from the
+ * `type` prop, and rows are keyed by `${type}:${id}`, so the type never changes
+ * under a mounted link; a system target (`type: "System"`) creates no observer
+ * at all, exactly like the previous `useListItem` call site.
+ *
+ * The observer is what makes the link reactive: its `data` ref fills in when
+ * the batched `List<Type>s` response (or the cache) resolves, and `label` /
+ * `targetId` read it. Reading `useListItem(...)` once at setup dropped that
+ * ref, which is why recent links stayed stuck on "加载中...".
+ */
+const itemQuery =
+  resourceType.value != null
+    ? useListItemQuery(resourceType.value, props.id)
+    : undefined;
+
+/** The list item, resolved reactively from the shared `List<Type>s` cache. */
+const item = computed(() => {
+  const rows = itemQuery?.data.value as
+    | Types.ResourceListItem<unknown>[]
+    | undefined;
+  if (!rows) return undefined;
+  return rows.find((r) =>
+    props.useName ? r.name === props.id : r.id === props.id,
+  );
+});
 
 /** The id the resource page takes (a name resolves to its id). */
 const targetId = computed(() =>
-  props.useName ? (item?.id ?? props.id) : props.id,
+  props.useName ? (item.value?.id ?? props.id) : props.id,
 );
 
 const to = computed(() =>
@@ -73,7 +101,7 @@ const to = computed(() =>
 
 const label = computed(
   () =>
-    item?.name ??
+    item.value?.name ??
     (resourceType.value ? t("common.loading") : props.id),
 );
 </script>

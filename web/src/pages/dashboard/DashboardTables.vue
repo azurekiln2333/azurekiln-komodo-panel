@@ -208,8 +208,10 @@ const sections = computed<TableSection[]>(() => {
 <style scoped>
 .dashboard-tables {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .dashboard-tables__toolbar {
@@ -223,8 +225,10 @@ const sections = computed<TableSection[]>(() => {
 
 .dashboard-tables__section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   min-width: 0;
+  max-width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius);

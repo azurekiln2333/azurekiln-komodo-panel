@@ -185,7 +185,9 @@ const layoutClasses = computed(() => ({
       <main class="main">
         <RouterView v-slot="{ Component, route: current }">
           <Transition name="route-fade" mode="out-in">
-            <component :is="Component" :key="current.path" />
+            <div class="main-view">
+              <component :is="Component" :key="current.path" />
+            </div>
           </Transition>
         </RouterView>
       </main>
@@ -197,3 +199,16 @@ const layoutClasses = computed(() => ({
     <slot />
   </div>
 </template>
+
+<style scoped>
+/* The routed page sits inside this wrapper, which is the direct child of
+ * `.main`. `.main > *` in shell.css already sets `flex-shrink: 0` and
+ * `min-width: 0`; these rules keep the routed view inside the column so a wide
+ * table or chart scrolls inside its own card instead of stretching the shell. */
+.main-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+</style>

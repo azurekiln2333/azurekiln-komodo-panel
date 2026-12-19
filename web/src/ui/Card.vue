@@ -29,10 +29,12 @@ withDefaults(
   flex-direction: column;
   gap: 12px;
   min-width: 0;
+  max-width: 100%;
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
+  overflow-wrap: anywhere;
   transition: border-color 140ms ease;
 }
 

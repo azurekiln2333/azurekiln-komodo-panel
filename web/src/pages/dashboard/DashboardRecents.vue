@@ -240,8 +240,14 @@ const rows = computed<TypeRow[]>(() =>
         :items="containerItems"
       />
       <div class="dashboard-recents__list">
+        <header class="dashboard-recents__list-head">
+          <span>{{ t("docker.containers") }}</span>
+          <RouterLink to="/containers" class="dashboard-recents__all">
+            {{ t("common.viewAll") }}
+          </RouterLink>
+        </header>
         <p class="small muted dashboard-recents__empty">
-          {{ t("resources.empty", { type: t("docker.containers") }) }}
+          {{ t("docker.description") }}
         </p>
       </div>
     </section>
@@ -251,12 +257,14 @@ const rows = computed<TypeRow[]>(() =>
 <style scoped>
 .dashboard-recents {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+  min-width: 0;
 }
 
 .dashboard-recents__row {
   display: grid;
-  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
   align-items: start;
   gap: 14px;
   min-width: 0;
@@ -264,6 +272,7 @@ const rows = computed<TypeRow[]>(() =>
 
 .dashboard-recents__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   min-width: 0;
   padding-top: 2px;
@@ -292,7 +301,7 @@ const rows = computed<TypeRow[]>(() =>
 
 .dashboard-recents__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
   gap: 8px;
 }
 

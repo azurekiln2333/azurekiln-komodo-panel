@@ -187,7 +187,7 @@ const activeCount = computed(() => entries.value.length);
 <style scoped>
 .dashboard-active__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 8px;
 }
 
@@ -196,6 +196,7 @@ const activeCount = computed(() => entries.value.length);
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);

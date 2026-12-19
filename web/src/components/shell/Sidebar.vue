@@ -73,12 +73,12 @@ const ICONS: Record<string, string> = {
     "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8-3-1.8-.6.5-1.9-1.6-1.6-1.9.5L14.6 4h-5.2l-.6 1.9-1.9-.5L5.3 7l.5 1.9L4 12l1.8.6-.5 1.9 1.6 1.6 1.9-.5.6 1.9h5.2l.6-1.9 1.9.5 1.6-1.6-.5-1.9L20 12Z",
 };
 
-const overview: NavEntry[] = [
+const overview = computed<NavEntry[]>(() => [
   { label: t("nav.dashboard"), to: "/", match: "/", icon: ICONS.dashboard },
   { label: t("nav.containers"), to: "/containers", icon: ICONS.container },
   { label: t("nav.terminals"), to: "/terminals", icon: ICONS.terminal },
   { label: t("nav.stats"), to: "/stats", icon: ICONS.stats },
-];
+]);
 
 const RESOURCE_ICONS: Record<UsableResource, string> = {
   Server: ICONS.server,
@@ -103,7 +103,7 @@ const resources = computed<NavEntry[]>(() =>
 );
 
 const groups = computed<NavGroup[]>(() => [
-  { items: overview },
+  { items: overview.value },
   { label: t("nav.resourcesGroup"), items: resources.value },
   {
     label: t("nav.notifications"),

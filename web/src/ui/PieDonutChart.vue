@@ -29,7 +29,7 @@ export interface DonutProps {
   centerLabel?: string;
   /** Show the legend beside the ring. */
   showLegend?: boolean;
-  /** Ring thickness in viewBox units (circle r = 42). */
+  /** Ring thickness in viewBox units (circle r = 38). */
   thickness?: number;
   /** Emitted when a segment with an id is activated. */
   selectable?: boolean;
@@ -37,7 +37,7 @@ export interface DonutProps {
 
 const props = withDefaults(defineProps<DonutProps>(), {
   showLegend: true,
-  thickness: 20,
+  thickness: 16,
   selectable: true,
 });
 
@@ -49,9 +49,17 @@ const { t } = useI18n();
 
 const hovered = ref<number | null>(null);
 
-/** Circle geometry: r = 42 leaves room for the 20px stroke inside 100x100. */
-const RADIUS = 42;
+/**
+ * Circle geometry: r = 38 with a 16px stroke leaves the ring comfortably
+ * inside `viewBox="0 0 100 100"`. The hover swell adds 3 units, so the
+ * widest stroke is 19: `38 + 19 / 2 = 47.5 < 50`, meaning the segment can
+ * never be clipped by the SVG viewport (which `.donut svg` now clips to).
+ */
+const RADIUS = 38;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+/** Extra stroke width when a segment is hovered or focused. */
+const HOVER_GROWTH = 3;
 
 const total = computed(() =>
   props.items.reduce((sum, item) => sum + (Number.isFinite(item.value) ? item.value : 0), 0),
@@ -117,7 +125,7 @@ function onKey(event: KeyboardEvent, item: DonutItem, index: number) {
           cy="50"
           :r="RADIUS"
           :stroke="segment.item.color"
-          :stroke-width="hovered === segment.index ? thickness + 5 : thickness"
+          :stroke-width="hovered === segment.index ? thickness + HOVER_GROWTH : thickness"
           :stroke-dasharray="segment.dasharray"
           :stroke-dashoffset="segment.dashoffset"
           stroke-linecap="butt"
