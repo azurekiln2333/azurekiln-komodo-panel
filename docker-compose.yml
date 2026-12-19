@@ -1,0 +1,77 @@
+# AzureKiln Komodo Panel — 部署编排 / Deployment orchestration
+#
+# 面板只对外暴露 19204 一个端口。反向代理（Nginx/Caddy/Traefik）只需指向 19204，
+# Komodo Core 的 9120 保持原样、不做任何修改。
+# The panel exposes exactly ONE port (19204). Point your reverse proxy at 19204
+# only; Komodo Core keeps its own port (9120) and stays completely untouched.
+#
+# 三种连接 Komodo Core 的方式 / three ways to reach Komodo Core:
+#
+#   1) Docker 宿主机网关（默认，Core 直接跑在宿主机上）
+#      KOMODO_UPSTREAM=http://host.docker.internal:9120
+#      Host gateway (default) — Core runs directly on the Docker host.
+#
+#   2) host 网络模式（Core 也跑在宿主机 127.0.0.1:9120）
+#      KOMODO_UPSTREAM=http://127.0.0.1:9120
+#      打开下面的 network_mode: host 并把 ports 段注释掉。
+#      Host networking — Core listens on the host loopback. Enable
+#      `network_mode: host` below and comment out the `ports` block.
+#
+#   3) 共享 Docker 网络（Core 是同一网络里的容器 komodo-core）
+#      KOMODO_UPSTREAM=http://komodo-core:9120
+#      使用共享网络 + service 名解析，删除 extra_hosts。
+#      Shared Docker network — the Core container is named `komodo-core` on
+#      the same network. Use the shared network and drop `extra_hosts`.
+
+services:
+  komodo-panel:
+    image: ${PANEL_IMAGE:-ghcr.io/azurekiln2333/azurekiln-komodo-panel:latest}
+    container_name: ${PANEL_CONTAINER_NAME:-komodo-panel}
+    restart: ${PANEL_RESTART:-unless-stopped}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "19204"
+      # 模式 1：容器 -> 宿主机。Mode 1: container -> host.
+      KOMODO_UPSTREAM: "${KOMODO_UPSTREAM:-http://host.docker.internal:9120}"
+      KOMODO_PRESERVE_HOST: "${KOMODO_PRESERVE_HOST:-true}"
+      KOMODO_UPSTREAM_INSECURE_TLS: "${KOMODO_UPSTREAM_INSECURE_TLS:-false}"
+      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-}"
+      REQUEST_TIMEOUT_MS: "${REQUEST_TIMEOUT_MS:-120000}"
+      DEFAULT_LOCALE: "${DEFAULT_LOCALE:-zh-CN}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+      TZ: "${TZ:-Asia/Shanghai}"
+    ports:
+      # 默认只监听宿主回环，由同机 Nginx/Caddy 终止 TLS 后再对外。
+      # Loopback-only by default; the on-host reverse proxy terminates TLS.
+      - "${PANEL_BIND_HOST:-127.0.0.1}:${PANEL_PORT:-19204}:19204"
+    extra_hosts:
+      # 让 host.docker.internal 在 Linux 上也能解析到宿主机网关。
+      # Makes host.docker.internal resolvable on Linux too.
+      - "host.docker.internal:host-gateway"
+    # ---- 模式 2：host 网络 / Mode 2: host networking (uncomment) -------------
+    # network_mode: host
+    # ---- 模式 3：共享 Docker 网络 / Mode 3: shared network (uncomment) -------
+    # networks:
+    #   komodo:
+    #     aliases: [komodo-panel]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:19204/panel/health').then(r=>r.ok&&r.json()).then(b=>process.exit(b&&b.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# 模式 3 需要时取消注释，并把 Komodo 的 compose 项目网络接进来。
+# Uncomment for mode 3 and join the Komodo compose project network.
+# networks:
+#   komodo:
+#     external: true
+#     name: ${KOMODO_NETWORK:-komodo_default}
