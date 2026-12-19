@@ -458,9 +458,8 @@ async function runChecks(panelPort, mock, checker) {
     const res = await rawRequest(panelPort, { path: "/panel/runtime-config" });
     expect(res.status === 200, `status ${res.status}`);
     const body = JSON.parse(res.body);
-    expect(body.defaultLocale === "zh-CN", `defaultLocale ${body.defaultLocale}`);
     expect(body.upstreamConfigured === true, "upstreamConfigured !== true");
-    return `locale=${body.defaultLocale}`;
+    return "upstreamConfigured=true";
   });
 
   // 3. SPA fallback on / and /servers/123

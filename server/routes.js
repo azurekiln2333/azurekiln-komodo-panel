@@ -133,15 +133,12 @@ export async function handleHealth(req, res, config, logger, extras = {}) {
 }
 
 /** `GET /panel/runtime-config` */
-export function handleRuntimeConfig(req, res, config) {
+export function handleRuntimeConfig(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     sendJson(res, 405, { error: "Method Not Allowed", code: "METHOD_NOT_ALLOWED" }, { allow: "GET, HEAD" });
     return;
   }
-  sendJson(res, 200, {
-    defaultLocale: config.defaultLocale,
-    upstreamConfigured: true,
-  });
+  sendJson(res, 200, { upstreamConfigured: true });
 }
 
 /** Probe `GET ${upstream}/version` with a 3 second budget. */

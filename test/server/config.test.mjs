@@ -22,7 +22,6 @@ test("defaults: 0.0.0.0:19204 -> 127.0.0.1:9120", () => {
   assert.equal(config.preserveHost, true);
   assert.equal(config.upstreamInsecureTls, false);
   assert.equal(config.requestTimeoutMs, 120000);
-  assert.equal(config.defaultLocale, "zh-CN");
   assert.equal(config.logLevel, "info");
   assert.deepEqual([...config.allowedHosts], []);
   assert.equal(config.staticDir, path.join(REPO_ROOT, "web", "dist"));
@@ -103,9 +102,7 @@ test("REQUEST_TIMEOUT_MS accepts 0 and rejects garbage", () => {
   assert.throws(() => loadConfig({ REQUEST_TIMEOUT_MS: "soon" }), ConfigError);
 });
 
-test("DEFAULT_LOCALE and LOG_LEVEL fall back safely", () => {
-  assert.equal(loadConfig({ DEFAULT_LOCALE: "en" }).defaultLocale, "en");
-  assert.equal(loadConfig({}).defaultLocale, "zh-CN");
+test("LOG_LEVEL falls back safely", () => {
   assert.equal(loadConfig({ LOG_LEVEL: "debug" }).logLevel, "debug");
   const noisy = loadConfig({ LOG_LEVEL: "verbose" });
   assert.equal(noisy.logLevel, "info");

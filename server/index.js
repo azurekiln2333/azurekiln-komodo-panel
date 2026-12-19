@@ -81,7 +81,7 @@ export function createPanelServer(config = loadConfig(), { logger, probeUpstream
         return;
       }
       if (pathname === "/panel/runtime-config") {
-        handleRuntimeConfig(req, res, config);
+        handleRuntimeConfig(req, res);
         return;
       }
       sendJson(res, 404, { error: "Not Found", code: "PANEL_ROUTE_NOT_FOUND" });

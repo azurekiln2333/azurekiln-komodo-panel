@@ -185,7 +185,7 @@ test("panel routes are never swallowed by the SPA fallback", async () => {
 
     const runtime = await request(base, "/panel/runtime-config");
     assert.equal(runtime.status, 200);
-    assert.deepEqual(await runtime.json(), { defaultLocale: "zh-CN", upstreamConfigured: true });
+    assert.deepEqual(await runtime.json(), { upstreamConfigured: true });
 
     const unknown = await request(base, "/panel/nope");
     assert.equal(unknown.status, 404);

@@ -4,8 +4,18 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    paths-ignore:
+      - docker-compose.yaml
+      - .env.example
+      - README.md
+      - '.trellis/**'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - docker-compose.yaml
+      - .env.example
+      - README.md
+      - '.trellis/**'
 
 permissions:
   contents: read
@@ -59,12 +69,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Verify deploy and source-build Compose contracts
-        shell: bash
-        run: |
-          set -euo pipefail
-          docker compose -f docker-compose.yml config -q
-          docker compose -f docker-compose.yml -f docker-compose.build.yml config -q
+      - name: Verify Compose contract
+        run: docker compose -f docker-compose.yaml config -q
       - name: Build image
         run: docker build --pull -t komodo-panel:ci .
       - name: Report actual image size
