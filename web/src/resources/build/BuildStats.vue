@@ -64,14 +64,13 @@ const t = useResourceT();
 
 const page = ref(0);
 
-const stats = computed(
-  () =>
-    useRead(
-      "GetBuildMonthlyStats",
-      {},
-      { refetchInterval: 30_000 },
-    ).data.value,
-);
+// Hoisted out of the computed: a query hook must run once at setup, not on
+// every dependency change.
+const stats = useRead(
+  "GetBuildMonthlyStats",
+  {},
+  { refetchInterval: 30_000 },
+).data;
 void props;
 
 const days = computed(() => stats.value?.days ?? []);

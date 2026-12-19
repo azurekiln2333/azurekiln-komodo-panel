@@ -80,9 +80,7 @@ const listPath = computed(() =>
 useSetTitle(() => pluralLabel.value);
 
 /** Whether the user may create this resource type. */
-const canCreate = computed(() =>
-  resourceType.value ? useCanCreate(resourceType.value).value : false,
-);
+const canCreate = useCanCreate(resourceType);
 
 /** The `New` entry / batch bar / table / description of the type. */
 const newComponent = computed(() => components.value?.New);

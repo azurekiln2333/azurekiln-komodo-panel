@@ -874,14 +874,22 @@ function canCreateResource(
 }
 
 /** Whether the current user can create the given resource type. */
-export function useCanCreate(type: UsableResource): ComputedRef<boolean> {
+export function useCanCreate(
+  type: MaybeRefOrGetter<UsableResource | undefined>,
+): ComputedRef<boolean> {
   const user = useUser().data;
-  const disable_non_admin_create = computed(
-    () => useRead("GetCoreInfo", {}).data.value?.disable_non_admin_create ?? false,
-  );
-  return computed(() =>
-    canCreateResource(type, user.value, disable_non_admin_create.value),
-  );
+  // Hoisted out of the computed: a query hook must run once at setup, not on
+  // every dependency change.
+  const coreInfo = useRead("GetCoreInfo", {}).data;
+  return computed(() => {
+    const resolved = toValueSafe(type);
+    if (!resolved) return false;
+    return canCreateResource(
+      resolved,
+      user.value,
+      coreInfo.value?.disable_non_admin_create ?? false,
+    );
+  });
 }
 
 /**
