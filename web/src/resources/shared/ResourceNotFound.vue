@@ -16,7 +16,7 @@ export { default as ResourceNotFound } from "./ResourceNotFound.vue";
  */
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { ArrowLeft, CircleSlash } from "lucide-vue-next";
+import { ArrowLeft, CircleSlash } from "@/ui/ak-icons";
 import type { UsableResource } from "@/lib/targets";
 import { usableResourcePath } from "@/lib/targets";
 import { useI18n } from "@/i18n";

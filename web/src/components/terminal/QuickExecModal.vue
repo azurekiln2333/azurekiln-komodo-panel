@@ -23,7 +23,7 @@
  * dispatched by `runQuickExec`; this component owns only the form and view.
  */
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { CircleAlert, Play, Square, Trash2 } from "lucide-vue-next";
+import { CircleAlert, Play, Square, Trash2 } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { tf } from "@/lib/i18n-fallback";
 import { komodoClient } from "@/lib/hooks";

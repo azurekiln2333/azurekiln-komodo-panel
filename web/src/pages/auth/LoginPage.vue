@@ -32,7 +32,7 @@ import {
   ScanLine,
   ShieldCheck,
   TriangleAlert,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Button, IconButton, Segmented } from "@/ui";
 import { useI18n, LOCALE_LABELS, LOCALES, type Locale } from "@/i18n";
 import { useTheme } from "@/lib/theme";

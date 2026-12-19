@@ -8,7 +8,7 @@
  *  - tokens are credentials: masked until revealed, never in a tooltip
  */
 import { computed, ref } from "vue";
-import { Eye, EyeOff } from "lucide-vue-next";
+import { Eye, EyeOff } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

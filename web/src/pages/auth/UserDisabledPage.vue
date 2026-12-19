@@ -6,7 +6,7 @@
  * account (dropping its token and its local drafts).
  */
 import { computed } from "vue";
-import { LogOut, UserX } from "lucide-vue-next";
+import { LogOut, UserX } from "@/ui/ak-icons";
 import { Button } from "@/ui";
 import { useI18n } from "@/i18n";
 import { useUser } from "@/lib/hooks";

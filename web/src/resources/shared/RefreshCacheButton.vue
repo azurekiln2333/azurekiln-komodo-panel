@@ -15,7 +15,7 @@ export { default as RefreshCacheButton } from "./RefreshCacheButton.vue";
  * Ported from `komodo-main/ui/src/resources/refresh-cache.tsx`.
  */
 import { computed, type Ref } from "vue";
-import { RefreshCw } from "lucide-vue-next";
+import { RefreshCw } from "@/ui/ak-icons";
 import { useInvalidate, useListItem, usePermissions, useWrite } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { IconBtn } from "@/ui";

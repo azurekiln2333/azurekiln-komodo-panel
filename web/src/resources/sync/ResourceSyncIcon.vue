@@ -3,7 +3,7 @@
  */
 <script setup lang="ts">
 import { computed } from "vue";
-import { RefreshCw } from "lucide-vue-next";
+import { RefreshCw } from "@/ui/ak-icons";
 import { useResourceSync } from "./index";
 
 const props = withDefaults(

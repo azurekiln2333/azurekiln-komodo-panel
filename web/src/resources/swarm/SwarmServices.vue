@@ -7,7 +7,7 @@
  * `RemoveSwarmServices` batch capability noted in the panel brief.
  */
 import { computed, ref } from "vue";
-import { Layers, Trash2 } from "lucide-vue-next";
+import { Layers, Trash2 } from "@/ui/ak-icons";
 import type { SwarmServiceListItem } from "@/api/komodo-client/types";
 import { useRead, useExecute, usePermissions, waitForUpdate, requestErrorMessage } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

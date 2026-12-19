@@ -27,7 +27,7 @@ import {
   RefreshCcw,
   Settings,
   SquareTerminal,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { useI18n } from "@/i18n";
 import { usePermissions } from "@/lib/hooks";

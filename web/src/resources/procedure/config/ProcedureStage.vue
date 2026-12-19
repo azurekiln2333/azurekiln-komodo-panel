@@ -148,7 +148,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
-import { X } from "lucide-vue-next";
+import { X } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { Switch } from "@/ui";
 import { defaultEnabledExecution } from "../procedure-lib";

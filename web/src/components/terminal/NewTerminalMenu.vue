@@ -9,7 +9,7 @@
  *     (a command line is where credentials get pasted).
  */
 import { computed, ref } from "vue";
-import { Terminal as TerminalIcon, Plus, X } from "lucide-vue-next";
+import { Terminal as TerminalIcon, Plus, X } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useLocalDraft, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

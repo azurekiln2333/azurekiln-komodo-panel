@@ -7,7 +7,7 @@
  * the Build's last 50 versions, plus `Latest` (= 0.0.0).
  */
 import { computed, ref } from "vue";
-import { ChevronsUpDown } from "lucide-vue-next";
+import { ChevronsUpDown } from "@/ui/ak-icons";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { Button } from "@/ui";

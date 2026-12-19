@@ -22,7 +22,7 @@ import {
   ShieldCheck,
   Trash2,
   TriangleAlert,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import {
   Button,
   ConfirmModal,

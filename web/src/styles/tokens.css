@@ -1,178 +1,102 @@
 /*
- * AzureKiln design tokens.
+ * AzureKiln design tokens — mapped 1:1 onto `@azurekiln/webui/tokens.css`.
  *
- * Single source of truth for colour, type, radius and motion. Ported 1:1
- * from `azurekiln-gateway-checkin/web/src/styles.css` (commit b26b397) so the
- * Komodo panel reads as the same product family: cool paper background, white
- * panels, one blue accent, three semantic status hues.
+ * Every colour, surface, text, accent, status, radius, motion and chart token
+ * below is an alias of the matching `--ak-*` variable owned by
+ * `@azurekiln/webui/layered.css` (which is imported before this sheet in
+ * `web/src/main.ts`). There are no local hex values and no local dark-mode
+ * declarations here: the design-system layer owns light/dark completely.
  *
- * Dark mode is declared twice on purpose:
- *   1. the OS preference, unless the user pinned light  -> :root:not([data-theme="light"])
- *   2. the explicit choice written by `useTheme()`      -> :root[data-theme="dark"]
- * `data-theme="light"` therefore always wins over the OS.
+ * Only the panel's own aliases and shell geometry live in this file; the
+ * host stylesheet (`base.css`, `shell.css`, `dialogs.css`, `console.css`,
+ * `transitions.css`) keeps reading the `--*` names, so the whole console
+ * follows the shared design system by changing one file.
  */
 
 :root {
   /* Typography */
-  --font: Inter, system-ui, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+  --font: var(--ak-font-sans);
+  --mono: var(--ak-font-mono);
 
   /* Surfaces */
-  --bg: #eef3fb;
-  --panel: #fff;
-  --panel-2: #f6f8fc;
-  --panel-3: #edf1f8;
-  --hover: #f2f6fd;
-  --border: #e1e7f1;
-  --border-strong: #ccd5e4;
+  --bg: var(--ak-bg);
+  --panel: var(--ak-surface);
+  --panel-2: var(--ak-surface-2);
+  --panel-3: var(--ak-surface-3);
+  --hover: var(--ak-hover);
+  --border: var(--ak-border);
+  --border-strong: var(--ak-border-strong);
 
   /* Text */
-  --text: #191c1e;
-  --text-2: #3d4352;
-  --muted: #61708a;
-  --faint: #758299;
+  --text: var(--ak-ink);
+  --text-2: var(--ak-ink-2);
+  --muted: var(--ak-muted);
+  --faint: var(--ak-faint);
 
   /* Accent */
-  --accent: #0052cc;
-  --accent-2: #003d9b;
-  --accent-weak: #eaf2ff;
-  --accent-fixed: #dae2ff;
-  --accent-text: #003d9b;
+  --accent: var(--ak-primary);
+  --accent-2: var(--ak-primary-strong);
+  --accent-weak: var(--ak-primary-soft);
+  --accent-fixed: var(--ak-primary-fixed);
+  --accent-text: var(--ak-primary-text);
 
   /* Semantic */
-  --ok: #1f7a52;
-  --ok-weak: #e4f6ec;
-  --warn: #96650a;
-  --warn-weak: #fff4e0;
-  --danger: #b3363b;
-  --danger-weak: #ffeded;
+  --ok: var(--ak-success);
+  --ok-weak: var(--ak-success-soft);
+  --warn: var(--ak-warning);
+  --warn-weak: var(--ak-warning-soft);
+  --danger: var(--ak-danger);
+  --danger-weak: var(--ak-danger-soft);
   --info-weak: var(--accent-weak);
 
   /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 16px;
+  --radius-xs: var(--ak-radius-xs);
+  --radius-sm: var(--ak-radius-sm);
+  --radius: var(--ak-radius-md);
+  --radius-lg: var(--ak-radius-lg);
 
   /* Shell geometry */
-  --topbar-height: 56px;
-  --sidebar-width: 236px;
-  --sidebar-collapsed-width: 68px;
-  --sidebar-drawer-width: 272px;
-  --drawer-max-width: calc(100% - 48px);
+  --topbar-height: var(--ak-topbar-h);
+  --sidebar-width: var(--ak-sidebar-w);
+  --sidebar-collapsed-width: var(--ak-sidebar-collapsed-w);
+  --sidebar-drawer-width: var(--ak-sidebar-drawer-w);
+  --drawer-max-width: var(--ak-drawer-max-w);
 
   /* Motion (mirrors the gateway shell) */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-shell: 220ms;
-  --motion-drawer: 240ms;
-  --motion-label: 180ms;
-  --motion-pop: 200ms;
-  --motion-page: 150ms;
-  --motion-tab: 140ms;
-  --motion-dropdown: 140ms;
-  --motion-toast: 220ms;
-  --motion-fade: 160ms;
+  --ease-out: var(--ak-ease-out);
+  --motion-shell: var(--ak-motion-shell);
+  --motion-drawer: var(--ak-motion-drawer);
+  --motion-label: var(--ak-motion-label);
+  --motion-pop: var(--ak-motion-pop);
+  --motion-page: var(--ak-motion-page);
+  --motion-tab: var(--ak-motion-tab);
+  --motion-dropdown: var(--ak-motion-dropdown);
+  --motion-toast: var(--ak-motion-toast);
+  --motion-fade: var(--ak-motion-fade);
 
-  /* Elevation — solid, low-spread only (no gradients, no heavy shadows) */
-  --shadow-pop: 0 8px 24px rgba(15, 30, 60, 0.12);
-  --shadow-modal: 0 18px 48px rgba(15, 30, 60, 0.18);
+  /* Elevation (owned by the design-system layer) */
+  --shadow-pop: var(--ak-shadow-pop);
+  --shadow-modal: var(--ak-shadow-modal);
 
   /* Overlays */
-  --scrim: rgba(15, 30, 60, 0.32);
-  --scrim-strong: rgba(3, 8, 18, 0.6);
+  --scrim: var(--ak-scrim);
+  --scrim-strong: var(--ak-scrim-strong);
 
   /* Chart series (semantic status hues, then neutral track) */
-  --chart-ok: var(--ok);
-  --chart-warn: var(--warn);
-  --chart-danger: var(--danger);
-  --chart-accent: var(--accent);
-  --chart-idle: var(--border-strong);
-  --chart-unknown: var(--faint);
-  --chart-grid: var(--border);
-  --chart-track: var(--panel-3);
-
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1016;
-    --panel: #151c28;
-    --panel-2: #1b2432;
-    --panel-3: #232e40;
-    --hover: #202b3b;
-    --border: #2b374b;
-    --border-strong: #40516b;
-
-    --text: #eaf0fa;
-    --text-2: #c5d2e4;
-    --muted: #a1b0c7;
-    --faint: #8898b1;
-
-    --accent: #2467d2;
-    --accent-2: #1b59bd;
-    --accent-weak: #1b3052;
-    --accent-fixed: #233d67;
-    --accent-text: #a5c6ff;
-
-    --ok: #66d5a0;
-    --ok-weak: #13362c;
-    --warn: #f6be69;
-    --warn-weak: #3c2c17;
-    --danger: #ff9498;
-    --danger-weak: #411f26;
-
-    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
-    --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.55);
-    --scrim: rgba(3, 8, 18, 0.6);
-
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0d1016;
-  --panel: #151c28;
-  --panel-2: #1b2432;
-  --panel-3: #232e40;
-  --hover: #202b3b;
-  --border: #2b374b;
-  --border-strong: #40516b;
-
-  --text: #eaf0fa;
-  --text-2: #c5d2e4;
-  --muted: #a1b0c7;
-  --faint: #8898b1;
-
-  --accent: #2467d2;
-  --accent-2: #1b59bd;
-  --accent-weak: #1b3052;
-  --accent-fixed: #233d67;
-  --accent-text: #a5c6ff;
-
-  --ok: #66d5a0;
-  --ok-weak: #13362c;
-  --warn: #f6be69;
-  --warn-weak: #3c2c17;
-  --danger: #ff9498;
-  --danger-weak: #411f26;
-
-  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.55);
-  --scrim: rgba(3, 8, 18, 0.6);
-
-  color-scheme: dark;
-}
-
-/* Explicit light must also opt out of the OS dark `color-scheme`. */
-:root[data-theme="light"] {
-  color-scheme: light;
+  --chart-ok: var(--ak-chart-success);
+  --chart-warn: var(--ak-chart-warning);
+  --chart-danger: var(--ak-chart-danger);
+  --chart-accent: var(--ak-chart-primary);
+  --chart-idle: var(--ak-chart-idle);
+  --chart-unknown: var(--ak-faint);
+  --chart-grid: var(--ak-chart-grid);
+  --chart-track: var(--ak-chart-track);
 }
 
 /*
  * Colour-blind-safe status ramp. Every status surface (badge, bar, chart
  * segment) consumes these instead of a hard-coded hex so light/dark stay in
- * step.
+ * step with the design-system layer.
  */
 :root,
 :root[data-theme="light"] {

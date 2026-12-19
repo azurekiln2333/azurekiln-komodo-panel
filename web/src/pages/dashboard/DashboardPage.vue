@@ -10,7 +10,7 @@
  *    `<Transition name="tab-fade" mode="out-in">`
  */
 import { computed } from "vue";
-import { Download, LayoutDashboard, Table2 } from "lucide-vue-next";
+import { Download, LayoutDashboard, Table2 } from "@/ui/ak-icons";
 import {
   useDashboardPreferences,
   useServerShowStats,

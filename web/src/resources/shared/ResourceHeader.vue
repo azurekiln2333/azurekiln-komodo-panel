@@ -10,7 +10,7 @@
  * `useResourceLinks`.
  */
 import { computed } from "vue";
-import { Link2 } from "lucide-vue-next";
+import { Link2 } from "@/ui/ak-icons";
 import type { UsableResource } from "@/lib/targets";
 import { usePermissions } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

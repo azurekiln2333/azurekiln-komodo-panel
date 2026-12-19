@@ -19,7 +19,7 @@ import {
   MemoryStick,
   Server as ServerIcon,
   Upload,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useDebouncedTermSearch,

@@ -7,7 +7,7 @@
  * Stack-specific page code.
  */
 import { computed, h, type Component } from "vue";
-import { Layers } from "lucide-vue-next";
+import { Layers } from "@/ui/ak-icons";
 import type { StackListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

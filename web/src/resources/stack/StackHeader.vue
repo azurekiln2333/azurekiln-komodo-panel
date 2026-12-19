@@ -10,7 +10,7 @@
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import { Layers } from "lucide-vue-next";
+import { Layers } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { usePermissions, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, watch } from "vue";
-import { X } from "lucide-vue-next";
+import { X } from "@/ui/ak-icons";
 
 /**
  * A teleported, transitioned dialog: Escape and backdrop click close it,

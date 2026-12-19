@@ -23,7 +23,7 @@ import {
   Square,
   Terminal as TerminalIcon,
   Trash2,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useExecute, usePermissions, useRead, useSetTitle, useWrite } from "@/lib/hooks";
 import { fmtContainerState } from "@/lib/formatting";

@@ -4,7 +4,7 @@
  */
 <script setup lang="ts">
 import { computed } from "vue";
-import { Wrench } from "lucide-vue-next";
+import { Wrench } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import { useBuilder } from "./index";

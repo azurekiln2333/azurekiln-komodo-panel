@@ -14,10 +14,11 @@
  * rail each item shows a `.nav-tip` label on hover/focus, which keeps an
  * icon-only rail discoverable.
  *
- * Icons are real `lucide-vue-next` components, not hand-drawn path strings: a
- * shared 24x24 stroke vocabulary keeps the rail consistent with the rest of the
- * console, and every resource type gets a distinct silhouette (Swarm =
- * `Network`, Stack = `Layers`) so they are never mistaken for one another.
+ * Icons are solid `.ak-ico` components from `@/ui/ak-icons`, not hand-drawn
+ * path strings: a shared 24x24 mask vocabulary keeps the rail consistent with
+ * the rest of the console, and every resource type gets a distinct silhouette
+ * (Swarm = `Network`, Stack = `Layers`) so they are never mistaken for one
+ * another.
  */
 import { computed, type Component } from "vue";
 import { useRoute } from "vue-router";
@@ -42,7 +43,7 @@ import {
   Workflow,
   Wrench,
   X,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { SIDEBAR_RESOURCES, usableResourcePath } from "@/lib/targets";
 import type { UsableResource } from "@/lib/targets";
@@ -69,7 +70,7 @@ interface NavEntry {
   to: string;
   /** Matches nested routes too (`/servers/foo`). */
   match?: string;
-  /** A `lucide-vue-next` icon component rendered at 18px. */
+  /** A solid `.ak-ico` icon component rendered at 18px. */
   icon: Component;
   count?: number;
 }

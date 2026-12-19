@@ -5,7 +5,7 @@
  * Mirrors `komodo-main/ui/src/components/swarm/services-section.tsx`.
  */
 import { computed } from "vue";
-import { Layers } from "lucide-vue-next";
+import { Layers } from "@/ui/ak-icons";
 import type { SwarmServiceListItem } from "@/api/komodo-client/types";
 import { useI18n } from "@/i18n";
 import { StatusBadge } from "@/ui";

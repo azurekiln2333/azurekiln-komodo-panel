@@ -13,7 +13,7 @@
  * `komodo-main/ui/src/resources/deployment/index.tsx`.
  */
 import { computed, ref } from "vue";
-import { ChevronDown } from "lucide-vue-next";
+import { ChevronDown } from "@/ui/ak-icons";
 import { useExecute, useInvalidate, useWrite } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { Button, ConfirmModal } from "@/ui";

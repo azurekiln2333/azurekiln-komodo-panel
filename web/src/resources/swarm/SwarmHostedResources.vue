@@ -7,7 +7,7 @@
  * Swarm is reachable from the Swarm page.
  */
 import { computed } from "vue";
-import { Boxes, Rocket } from "lucide-vue-next";
+import { Boxes, Rocket } from "@/ui/ak-icons";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { StatusBadge } from "@/ui";

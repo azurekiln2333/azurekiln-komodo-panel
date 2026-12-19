@@ -12,7 +12,7 @@
  * and labels itself from keys that exist.
  */
 import { computed } from "vue";
-import { Plus, Trash2 } from "lucide-vue-next";
+import { Plus, Trash2 } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { Button, FormField, IconBtn, Switch } from "@/ui";
 import { useI18n } from "@/i18n";

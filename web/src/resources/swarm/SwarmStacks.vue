@@ -7,7 +7,7 @@
  * `RemoveSwarmStacks` batch capability noted in the panel brief.
  */
 import { computed, ref } from "vue";
-import { Boxes, Trash2 } from "lucide-vue-next";
+import { Boxes, Trash2 } from "@/ui/ak-icons";
 import type { SwarmStackListItem } from "@/api/komodo-client/types";
 import { useRead, useExecute, usePermissions, waitForUpdate, requestErrorMessage } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

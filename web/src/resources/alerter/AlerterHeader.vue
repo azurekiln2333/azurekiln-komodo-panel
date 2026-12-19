@@ -3,7 +3,7 @@
  */
 <script setup lang="ts">
 import { computed } from "vue";
-import { Bell } from "lucide-vue-next";
+import { Bell } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { StatusBadge } from "@/ui";
 import { useAlerter } from "./index";

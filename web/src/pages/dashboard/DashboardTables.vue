@@ -7,7 +7,7 @@
  * the others; a section collapses to keep a long dashboard navigable.
  */
 import { computed, ref } from "vue";
-import { ChevronDown, ChevronRight } from "lucide-vue-next";
+import { ChevronDown, ChevronRight } from "@/ui/ak-icons";
 import { useDebouncedTermSearch, useRead, useTagsFilter } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import {

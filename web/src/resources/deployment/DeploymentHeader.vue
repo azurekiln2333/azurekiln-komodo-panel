@@ -14,7 +14,7 @@ import {
   Server as ServerIcon,
   Sparkles,
   Trash2,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { useInvalidate, usePermissions, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

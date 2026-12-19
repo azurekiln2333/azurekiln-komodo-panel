@@ -10,7 +10,7 @@
  * expiry and delete.
  */
 import { computed, ref } from "vue";
-import { Check, KeyRound, Pencil, Plus, Trash2 } from "lucide-vue-next";
+import { Check, KeyRound, Pencil, Plus, Trash2 } from "@/ui/ak-icons";
 import {
   Button,
   CidrWhitelistInput,

@@ -14,7 +14,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { Copy } from "lucide-vue-next";
+import { Copy } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { Button, FormField, Modal, SearchPicker, Switch } from "@/ui";
 import { useRead, useWrite } from "@/lib/hooks";

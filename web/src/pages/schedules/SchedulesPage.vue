@@ -11,7 +11,7 @@
  * the next answer loads so the table never flashes empty.
  */
 import { computed, ref, watch } from "vue";
-import { CalendarClock } from "lucide-vue-next";
+import { CalendarClock } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { useDebouncedTermSearch, useRead, useSetTitle, useTagsFilter } from "@/lib/hooks";
 import {

@@ -15,7 +15,7 @@ export { default as ResourceTags } from "./ResourceTags.vue";
  * `UpdateResourceMeta`, so a tag never needs the config form to be saved.
  */
 import { computed, ref } from "vue";
-import { MinusCircle, Plus } from "lucide-vue-next";
+import { MinusCircle, Plus } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { UsableResource } from "@/lib/targets";
 import { tagColor } from "@/lib/color";

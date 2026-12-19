@@ -7,7 +7,7 @@
  * (`ProcedureHeader`) and the table (`ProcedureTable`).
  */
 import type { Component } from "vue";
-import { ListOrdered } from "lucide-vue-next";
+import { ListOrdered } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { useListItem, useRead } from "@/lib/hooks";
 import type { RequiredResourceComponents } from "./bundle-types";

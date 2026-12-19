@@ -10,7 +10,7 @@
  */
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { HardDrive, Info, Trash2 } from "lucide-vue-next";
+import { HardDrive, Info, Trash2 } from "@/ui/ak-icons";
 import { useExecute, usePermissions, useRead, useSetTitle } from "@/lib/hooks";
 import { fmtBytes } from "@/lib/formatting";
 import { useI18n } from "@/i18n";

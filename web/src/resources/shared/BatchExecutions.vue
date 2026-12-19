@@ -15,7 +15,7 @@ export { default as BatchExecutions } from "./BatchExecutions.vue";
  * Ported from `komodo-main/ui/src/resources/batch-executions.tsx`.
  */
 import { computed, ref } from "vue";
-import { ChevronDown, Play, Trash2 } from "lucide-vue-next";
+import { ChevronDown, Play, Trash2 } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { UsableResource } from "@/lib/targets";
 import { batchFailed, batchPermissionNeeded } from "@/lib/batch";

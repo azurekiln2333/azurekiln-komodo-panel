@@ -16,7 +16,7 @@ export { default as ResourceSelector } from "./ResourceSelector.vue";
  * `update:selected` so it works with either binding style.
  */
 import { computed, ref, watch } from "vue";
-import { ChevronDown, X } from "lucide-vue-next";
+import { ChevronDown, X } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { UsableResource } from "@/lib/targets";
 import { resourceSelectorParams, SELECTOR_LIMIT } from "@/lib/resource-options";

@@ -9,9 +9,9 @@ export { default as ResourceIcon } from "./ResourceIcon.vue";
 <script setup lang="ts">
 /**
  * Icon of a resource type, using the per-type registry's `Icon` component
- * when the resource folder supplies one, and a built-in Lucide fallback
- * otherwise. Every resource icon is a crisp SVG component — never a text
- * glyph or emoji.
+ * when the resource folder supplies one, and a built-in solid `.ak-ico`
+ * fallback otherwise. Every resource icon is a crisp `.ak-ico` mask — never
+ * a text glyph or emoji.
  */
 import { computed } from "vue";
 import {
@@ -27,7 +27,7 @@ import {
   Rocket,
   Server,
   Wrench,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import type { UsableResource } from "@/lib/targets";
 import { useResourceComponents } from "./registry";
 
@@ -46,7 +46,7 @@ const components = useResourceComponents(
 );
 const iconComponent = computed(() => components.value?.Icon);
 
-/** Fallback icon per resource type (`lucide-vue-next` components). */
+/** Fallback icon per resource type (`@/ui/ak-icons` solid components). */
 const FALLBACKS = {
   Server,
   Swarm: Network,

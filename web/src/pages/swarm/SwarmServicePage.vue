@@ -12,7 +12,7 @@
  */
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
-import { Braces, ListTodo, ScrollText } from "lucide-vue-next";
+import { Braces, ListTodo, ScrollText } from "@/ui/ak-icons";
 import { useRead, useSetTitle } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { PageFrame, PageGuard, Tabs, type TabItem } from "@/ui";

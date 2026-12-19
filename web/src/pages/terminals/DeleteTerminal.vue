@@ -4,7 +4,7 @@
  * dedicated terminal page. Ported from `komodo-main/ui/src/pages/terminals/delete.tsx`.
  */
 import { computed, ref } from "vue";
-import { Trash2 } from "lucide-vue-next";
+import { Trash2 } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

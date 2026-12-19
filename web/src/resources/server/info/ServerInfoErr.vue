@@ -8,7 +8,7 @@
  * be listed also carries an `err` and gets the same badge.
  */
 import { computed, ref } from "vue";
-import { TriangleAlert } from "lucide-vue-next";
+import { TriangleAlert } from "@/ui/ak-icons";
 import { useServer } from "../hooks";
 
 const props = defineProps<{ id: string }>();

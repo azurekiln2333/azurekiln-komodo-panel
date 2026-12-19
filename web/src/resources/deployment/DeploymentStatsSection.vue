@@ -7,7 +7,7 @@
  * Mirrors the `Stats` semantics of `komodo-main/ui/src/resources/deployment/tabs.tsx`.
  */
 import { computed } from "vue";
-import { Activity, HardDrive, MemoryStick, Network, RefreshCcw } from "lucide-vue-next";
+import { Activity, HardDrive, MemoryStick, Network, RefreshCcw } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { useRead } from "@/lib/hooks";
 import { Button, EmptyState, StatBar } from "@/ui";

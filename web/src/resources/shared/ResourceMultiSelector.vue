@@ -18,7 +18,7 @@ export { default as ResourceMultiSelector } from "./ResourceMultiSelector.vue";
  *
  */
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { X } from "lucide-vue-next";
+import { X } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { UsableResource } from "@/lib/targets";
 import { fmtResourceType } from "@/lib/formatting";

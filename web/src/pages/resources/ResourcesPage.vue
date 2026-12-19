@@ -10,7 +10,7 @@
  * A `:type` naming no resource (a typo) renders `ResourceNotFound`.
  */
 import { computed, ref, watch } from "vue";
-import { Download, Search } from "lucide-vue-next";
+import { Download, Search } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import type { Types } from "@/api/komodo-client";
 import {

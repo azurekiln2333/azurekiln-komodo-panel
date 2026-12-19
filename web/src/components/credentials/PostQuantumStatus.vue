@@ -9,7 +9,7 @@
  * then Core accepts the Ed25519 signature alone.
  */
 import { computed } from "vue";
-import { Copy, ShieldCheck, ShieldAlert } from "lucide-vue-next";
+import { Copy, ShieldCheck, ShieldAlert } from "@/ui/ak-icons";
 import { CopyButton, Pill } from "@/ui";
 import { useI18n } from "@/i18n";
 

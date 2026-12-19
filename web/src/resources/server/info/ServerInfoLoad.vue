@@ -8,7 +8,7 @@
  * Server's logical core count (unknown cores leave the bars uncoloured).
  */
 import { computed, ref } from "vue";
-import { Gauge } from "lucide-vue-next";
+import { Gauge } from "@/ui/ak-icons";
 import { StatBar } from "@/ui";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

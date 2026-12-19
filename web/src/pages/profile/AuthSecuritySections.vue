@@ -23,7 +23,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Unlink,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import {
   Button,
   ConfirmModal,

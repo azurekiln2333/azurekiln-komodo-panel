@@ -10,7 +10,7 @@
  */
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
-import { Braces, FilePen, Layers, ListTodo } from "lucide-vue-next";
+import { Braces, FilePen, Layers, ListTodo } from "@/ui/ak-icons";
 import { useRead, useSetTitle } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { PageFrame, PageGuard, StatusBadge, Tabs, type StatusTone, type TabItem } from "@/ui";

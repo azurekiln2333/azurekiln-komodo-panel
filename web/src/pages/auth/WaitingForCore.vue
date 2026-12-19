@@ -6,7 +6,7 @@
  * backoff the `useUser` root query applies.
  */
 import { computed } from "vue";
-import { Moon, ServerCrash, Sun } from "lucide-vue-next";
+import { Moon, ServerCrash, Sun } from "@/ui/ak-icons";
 import { Button, IconButton } from "@/ui";
 import { useI18n } from "@/i18n";
 import { useTheme } from "@/lib/theme";

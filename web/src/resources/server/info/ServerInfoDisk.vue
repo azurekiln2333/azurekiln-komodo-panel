@@ -8,7 +8,7 @@
  * Stats tab never disagree.
  */
 import { computed, ref } from "vue";
-import { HardDrive } from "lucide-vue-next";
+import { HardDrive } from "@/ui/ak-icons";
 import { StatBar } from "@/ui";
 import { useI18n } from "@/i18n";
 import { fmtPercent } from "@/lib/formatting";

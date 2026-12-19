@@ -19,7 +19,7 @@ import {
   Pencil,
   Plus,
   Trash2,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import {
   Button,
   CidrWhitelistInput,

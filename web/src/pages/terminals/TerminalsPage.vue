@@ -10,7 +10,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
-import { Terminal as TerminalIcon, X, Zap } from "lucide-vue-next";
+import { Terminal as TerminalIcon, X, Zap } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useRead,

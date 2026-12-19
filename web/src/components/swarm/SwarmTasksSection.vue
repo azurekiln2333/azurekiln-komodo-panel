@@ -5,7 +5,7 @@
  * Mirrors `komodo-main/ui/src/components/swarm/tasks-section.tsx`.
  */
 import { computed } from "vue";
-import { ListTodo } from "lucide-vue-next";
+import { ListTodo } from "@/ui/ak-icons";
 import type { SwarmTaskListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

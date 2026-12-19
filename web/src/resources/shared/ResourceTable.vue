@@ -17,7 +17,7 @@ export { default as ResourceTable } from "./ResourceTable.vue";
  * page and come back empty.
  */
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { Download } from "lucide-vue-next";
+import { Download } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useCanCreate,

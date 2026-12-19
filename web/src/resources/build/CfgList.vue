@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { X } from "lucide-vue-next";
+import { X } from "@/ui/ak-icons";
 import { useResourceT } from "./use-resource-t";
 
 /**

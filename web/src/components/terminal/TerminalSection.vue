@@ -11,7 +11,7 @@
  */
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
-import { RefreshCw, Trash2, ExternalLink, Terminal as TerminalIcon, Zap } from "lucide-vue-next";
+import { RefreshCw, Trash2, ExternalLink, Terminal as TerminalIcon, Zap } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { useRead, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

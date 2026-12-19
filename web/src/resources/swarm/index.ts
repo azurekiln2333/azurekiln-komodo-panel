@@ -6,7 +6,7 @@
  * any Swarm-specific page code.
  */
 import { computed, h, type Component, type ComputedRef } from "vue";
-import { Network } from "lucide-vue-next";
+import { Network } from "@/ui/ak-icons";
 import type { SwarmListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

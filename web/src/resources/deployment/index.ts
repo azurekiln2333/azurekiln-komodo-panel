@@ -6,7 +6,7 @@
  * render without Deployment-specific page code.
  */
 import { computed, h, type Component, type ComputedRef } from "vue";
-import { Rocket } from "lucide-vue-next";
+import { Rocket } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { DeploymentListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";

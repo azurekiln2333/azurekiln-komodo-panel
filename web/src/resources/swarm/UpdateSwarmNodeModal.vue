@@ -6,7 +6,7 @@
  * Mirrors `komodo-main/ui/src/resources/swarm/docker/nodes/update.tsx`.
  */
 import { computed, ref, watch } from "vue";
-import { Pencil } from "lucide-vue-next";
+import { Pencil } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useExecute, usePermissions, useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

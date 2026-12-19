@@ -7,7 +7,7 @@
  */
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { Trash2 } from "lucide-vue-next";
+import { Trash2 } from "@/ui/ak-icons";
 import { useExecute, usePermissions, waitForUpdate, requestErrorMessage } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
 import { useI18n } from "@/i18n";

@@ -9,7 +9,7 @@
  * focusable button so it is reachable from the keyboard too.
  */
 import { computed } from "vue";
-import { Globe } from "lucide-vue-next";
+import { Globe } from "@/ui/ak-icons";
 import { CopyButton } from "@/ui";
 import { useI18n } from "@/i18n";
 import { useServer } from "../hooks";

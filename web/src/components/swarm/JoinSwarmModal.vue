@@ -8,7 +8,7 @@
  * `InspectSwarm` additionally needs Inspect.
  */
 import { computed, ref } from "vue";
-import { UserPlus } from "lucide-vue-next";
+import { UserPlus } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { usePermissions } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

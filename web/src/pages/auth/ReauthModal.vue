@@ -16,7 +16,7 @@
  * provider is the only way to prove who they are.
  */
 import { computed, nextTick, ref, watch } from "vue";
-import { KeyRound, ShieldCheck } from "lucide-vue-next";
+import { KeyRound, ShieldCheck } from "@/ui/ak-icons";
 import { Button, FormField, Modal } from "@/ui";
 import { useI18n } from "@/i18n";
 import {

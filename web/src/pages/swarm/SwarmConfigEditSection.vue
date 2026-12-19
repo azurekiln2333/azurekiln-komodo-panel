@@ -10,7 +10,7 @@
  *  - the Reset button discards the draft
  */
 import { computed, ref, watch } from "vue";
-import { History, Save } from "lucide-vue-next";
+import { History, Save } from "@/ui/ak-icons";
 import { useExecute, useLocalDraft, usePermissions, useRead, waitForUpdate, requestErrorMessage } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
 import { useI18n } from "@/i18n";

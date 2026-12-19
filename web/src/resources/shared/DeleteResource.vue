@@ -16,7 +16,7 @@ export { default as DeleteResource } from "./DeleteResource.vue";
  */
 import { computed, ref, type Ref } from "vue";
 import { useRouter } from "vue-router";
-import { Trash2 } from "lucide-vue-next";
+import { Trash2 } from "@/ui/ak-icons";
 import type { UsableResource } from "@/lib/targets";
 import { usableResourcePath } from "@/lib/targets";
 import { usePermissions, useRead, useWrite } from "@/lib/hooks";

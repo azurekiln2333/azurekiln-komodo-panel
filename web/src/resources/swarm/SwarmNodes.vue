@@ -8,7 +8,7 @@
  * `RemoveSwarmNodes` batch capability noted in the panel brief.
  */
 import { computed, ref } from "vue";
-import { ListTodo, Trash2, UserPlus } from "lucide-vue-next";
+import { ListTodo, Trash2, UserPlus } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { SwarmNodeListItem } from "@/api/komodo-client/types";
 import { useRead, useExecute, usePermissions, waitForUpdate, requestErrorMessage } from "@/lib/hooks";

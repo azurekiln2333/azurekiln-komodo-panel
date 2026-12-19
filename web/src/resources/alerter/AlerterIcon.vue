@@ -1,7 +1,7 @@
 /** Alerter icon, tinted by enabled state (`Good` / `Critical`). */
 <script setup lang="ts">
 import { computed } from "vue";
-import { Bell } from "lucide-vue-next";
+import { Bell } from "@/ui/ak-icons";
 import { useAlerter } from "./index";
 
 const props = withDefaults(

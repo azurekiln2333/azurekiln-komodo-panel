@@ -19,7 +19,7 @@
  */
 import { computed, ref, watch, type Component } from "vue";
 import { useRouter } from "vue-router";
-import { Download, Pencil, Trash2 } from "lucide-vue-next";
+import { Download, Pencil, Trash2 } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import {
   resourceTypeOfPath,

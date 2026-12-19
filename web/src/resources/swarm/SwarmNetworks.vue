@@ -6,7 +6,7 @@
  * one, and Komodo's `ListSwarmNetworks` returns `NetworkListItem[]`.
  */
 import { computed } from "vue";
-import { Network } from "lucide-vue-next";
+import { Network } from "@/ui/ak-icons";
 import type { NetworkListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

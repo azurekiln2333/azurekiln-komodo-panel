@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { Play } from "lucide-vue-next";
+import { Play } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { StatusBadge } from "@/ui";
 import { useListItem } from "@/lib/hooks";

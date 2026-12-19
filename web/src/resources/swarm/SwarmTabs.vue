@@ -20,7 +20,7 @@ import {
   Rocket,
   Server as ServerIcon,
   Settings,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { usePermissions, useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

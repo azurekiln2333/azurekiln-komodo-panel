@@ -13,7 +13,7 @@
  * top, the sections stacked below, everything inside `EntityPage`.
  */
 import { computed, ref } from "vue";
-import { Key, LogOut, ShieldCheck } from "lucide-vue-next";
+import { Key, LogOut, ShieldCheck } from "@/ui/ak-icons";
 import {
   ConfirmModal,
   EmptyState,

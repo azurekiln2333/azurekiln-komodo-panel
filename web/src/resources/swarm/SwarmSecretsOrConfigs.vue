@@ -5,7 +5,7 @@
  * the Create modal and batch `RemoveSwarm*` actions.
  */
 import { computed, ref } from "vue";
-import { FileCog, KeyRound, Plus, Trash2 } from "lucide-vue-next";
+import { FileCog, KeyRound, Plus, Trash2 } from "@/ui/ak-icons";
 import { useRead, useExecute, usePermissions, waitForUpdate, requestErrorMessage } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
 import { useI18n } from "@/i18n";

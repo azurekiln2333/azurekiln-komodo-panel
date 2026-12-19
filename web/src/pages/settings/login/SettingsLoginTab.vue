@@ -13,7 +13,7 @@
  * write hooks hand that to `ReauthModal`.
  */
 import { computed } from "vue";
-import { KeyRound, Plus, ShieldCheck } from "lucide-vue-next";
+import { KeyRound, Plus, ShieldCheck } from "@/ui/ak-icons";
 import { Button, DataTable, EmptyState, Panel, Pill, SectionCard, type DataTableColumn } from "@/ui";
 import { useI18n } from "@/i18n";
 import { authClient } from "@/lib/auth-state";

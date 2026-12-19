@@ -12,7 +12,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { Terminal as TerminalIcon } from "lucide-vue-next";
+import { Terminal as TerminalIcon } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useRead, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";

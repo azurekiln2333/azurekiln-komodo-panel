@@ -19,7 +19,7 @@ export { default as NewResourceModal } from "./NewResourceModal.vue";
  */
 import { computed, ref, watch, type Ref } from "vue";
 import { useRouter } from "vue-router";
-import { Copy, Plus } from "lucide-vue-next";
+import { Copy, Plus } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { UsableResource } from "@/lib/targets";
 import { usableResourcePath } from "@/lib/targets";

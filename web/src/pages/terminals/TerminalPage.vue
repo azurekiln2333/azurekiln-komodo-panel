@@ -12,7 +12,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { Play, Terminal as TerminalIcon, X, RotateCcw } from "lucide-vue-next";
+import { Play, Terminal as TerminalIcon, X, RotateCcw } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { komodoClient, useRead, useSetTitle } from "@/lib/hooks";
 import { containerLink, stackServiceLink } from "@/lib/links";

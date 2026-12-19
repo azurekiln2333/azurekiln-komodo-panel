@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 /** A repo name linked to its provider page when the URL is known. */
-import { GitBranch } from "lucide-vue-next";
+import { GitBranch } from "@/ui/ak-icons";
 withDefaults(defineProps<{ repo?: string; href?: string }>(), {
   repo: "",
   href: "",
