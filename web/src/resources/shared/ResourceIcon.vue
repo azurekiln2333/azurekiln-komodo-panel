@@ -9,28 +9,27 @@ export { default as ResourceIcon } from "./ResourceIcon.vue";
 <script setup lang="ts">
 /**
  * Icon of a resource type, using the per-type registry's `Icon` component
- * when the resource folder supplies one, and a built-in fallback glyph
- * otherwise (the shared engine must render before Wave 3 wires all 11
- * resource folders).
+ * when the resource folder supplies one, and a built-in Lucide fallback
+ * otherwise. Every resource icon is a crisp SVG component — never a text
+ * glyph or emoji.
  */
 import { computed } from "vue";
 import {
   Bell,
-  Boxes,
   CircleHelp,
-  Container,
   GitBranch,
   Hammer,
   Layers,
   ListOrdered,
-  PlayCircle,
+  Network,
+  Play,
   RefreshCw,
+  Rocket,
   Server,
-  Ship,
+  Wrench,
 } from "lucide-vue-next";
 import type { UsableResource } from "@/lib/targets";
 import { useResourceComponents } from "./registry";
-import { isIconGlyph } from "./types";
 
 const props = withDefaults(
   defineProps<{
@@ -45,28 +44,20 @@ const props = withDefaults(
 const components = useResourceComponents(
   () => props.type as UsableResource,
 );
-const registryIcon = computed(() => components.value?.Icon);
+const iconComponent = computed(() => components.value?.Icon);
 
-/** A folder may ship a glyph (`📁`) instead of an icon component. */
-const iconGlyph = computed(() =>
-  isIconGlyph(registryIcon.value) ? registryIcon.value : undefined,
-);
-const iconComponent = computed(() =>
-  isIconGlyph(registryIcon.value) ? undefined : registryIcon.value,
-);
-
-/** Fallback glyph per resource type (`lucide-vue-next` components). */
+/** Fallback icon per resource type (`lucide-vue-next` components). */
 const FALLBACKS = {
   Server,
-  Swarm: Ship,
+  Swarm: Network,
   Stack: Layers,
-  Deployment: Container,
+  Deployment: Rocket,
   Build: Hammer,
   Repo: GitBranch,
   Procedure: ListOrdered,
-  Action: PlayCircle,
+  Action: Play,
   ResourceSync: RefreshCw,
-  Builder: Boxes,
+  Builder: Wrench,
   Alerter: Bell,
 } as const;
 
@@ -78,10 +69,9 @@ const fallback = computed(
 
 <template>
   <span class="resource-icon" :class="{ 'no-color': noColor }">
-    <span v-if="iconGlyph" class="resource-icon-glyph">{{ iconGlyph }}</span>
     <component
       :is="iconComponent"
-      v-else-if="iconComponent"
+      v-if="iconComponent"
       :id="id"
       :size="size"
       :no-color="noColor"
@@ -99,10 +89,5 @@ const fallback = computed(
 
 .resource-icon.no-color {
   color: inherit;
-}
-
-.resource-icon-glyph {
-  line-height: 1;
-  font-size: 0.95em;
 }
 </style>

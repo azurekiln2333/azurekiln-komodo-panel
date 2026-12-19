@@ -53,7 +53,8 @@ export function useStack(id: StackId) {
 export function useFullStack(
   id: StackId,
 ): ComputedRef<StackWithListItemInfo | undefined> {
-  return computed(() => useStack(id).data.value);
+  const query = useStack(id);
+  return computed(() => query.data.value);
 }
 
 /**

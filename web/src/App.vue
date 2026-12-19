@@ -36,6 +36,7 @@ import WaitingForCore from "@/pages/auth/WaitingForCore.vue";
 import ToastStack from "@/ui/ToastStack.vue";
 
 import { useAuthState } from "@/lib/auth-state.ts";
+import { useI18n } from "@/i18n";
 import {
   isRefusedToken,
   sendableJwt,
@@ -49,6 +50,7 @@ import { useTheme } from "@/lib/theme.ts";
 
 const route = useRoute();
 const router = useRouter();
+const { t } = useI18n();
 
 // ---- root side effects: theme, cache reset, WebSocket manager ---------------
 useTheme();
@@ -107,14 +109,14 @@ const failureMessage = computed(() => {
   const failure = failureReason.value ?? error.value;
   if (!failure) return undefined;
   const status = (failure as { status?: number }).status;
-  if (status === 1) return "Core can't be reached.";
+  if (status === 1) return t("app.coreUnreachable");
   const message = (failure as { result?: { error?: unknown } }).result?.error;
   if (typeof message === "string" && message) {
     return message.length > MAX_FAILURE_LENGTH
       ? `${message.slice(0, MAX_FAILURE_LENGTH)}...`
       : message;
   }
-  return "Core didn't answer.";
+  return t("app.coreNoAnswer");
 });
 
 const showWaiting = computed(

@@ -10,7 +10,8 @@ import { useFullResourceSync } from "./index";
 
 const props = defineProps<{ id: string }>();
 const { t } = useI18n();
-const info = computed(() => useFullResourceSync(props.id).value?.info);
+const sync = useFullResourceSync(props.id);
+const info = computed(() => sync.value?.info);
 </script>
 
 <template>

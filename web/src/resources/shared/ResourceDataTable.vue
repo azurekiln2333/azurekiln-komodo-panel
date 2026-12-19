@@ -109,7 +109,7 @@ function onSelected(keys: Array<string | number>) {
     :loading="loading"
     :empty-title="emptyTitle ?? t('common.empty')"
     :empty-message="emptyMessage"
-    :label="`${type}s`"
+    :label="t(`nav.${type}`)"
     @update:sort="onSort"
     @update:selected="onSelected"
   >

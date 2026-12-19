@@ -13,11 +13,12 @@
  * The contract is deliberately *structural* and only as strict as the
  * consumers need: each bundle is built by a different wave, with its own
  * local `bundle-types.ts`, so the members here accept the union of the
- * shapes those folders actually produce (`Icon` as a component *or* a
- * glyph string, `Info` / `Executions` as a component or a labelled map,
- * lookup hooks returning a value or a `ComputedRef`). The shared engine
- * normalizes both shapes at the registry boundary (`./registry`), so a
- * page never has to care which one a folder chose.
+ * shapes those folders actually produce (`Info` / `Executions` as a
+ * component or a labelled map, lookup hooks returning a value or a
+ * `ComputedRef`). The shared engine normalizes both shapes at the
+ * registry boundary (`./registry`), so a page never has to care which
+ * one a folder chose. Every resource `Icon` is a real Vue component
+ * (Lucide SVG, never a text glyph).
  */
 import type { Component } from "vue";
 import type { Types } from "@/api/komodo-client";
@@ -50,10 +51,8 @@ export type ResourceComponentSlot =
   | ResourceComponent
   | Record<string, ResourceComponent>;
 
-/** The glyph a folder may use instead of an icon component. */
-export type ResourceIconGlyph = string;
-
-export type ResourceIconValue = ResourceComponent | ResourceIconGlyph;
+/** A resource icon is always a real component (Lucide SVG), never a text glyph. */
+export type ResourceIconValue = ResourceComponent;
 
 /** Components optionally supplied by each per-type resource folder. */
 export interface RequiredResourceComponents<
@@ -76,8 +75,8 @@ export interface RequiredResourceComponents<
   Delete?: ResourceComponent;
   /** Dropdown menu of batch executions for the selected rows. */
   BatchExecutions?: ResourceComponent;
-  /** Icon for the resource (`id`, `size`, `noColor`), or a glyph string. */
-  Icon?: ResourceComponent | string;
+  /** Icon for the resource (`id`, `size`, `noColor`). Always a component. */
+  Icon?: ResourceComponent;
   /** State badge (`id`). */
   State?: ResourceComponent;
   /** Config body (`id`). */
@@ -162,18 +161,4 @@ export function componentSlotEntries(
   if (!slot) return [];
   if (isComponent(slot)) return [["Default", slot]];
   return Object.entries(slot);
-}
-
-/**
- * A glyph icon (`📁`, `🔨`) is rendered as text, not through `<component>`:
- * this is the check `ResourceIcon` makes on the registry's `Icon`.
- *
- * A folder may ship a glyph where the contract asks for a component (the
- * Build / Repo / Procedure / Action bundles do), so the icon is read as
- * `unknown` and narrowed here rather than widening the contract: a string
- * in `Icon` would make `resourceIcon()` in `@/resources` unassignable to
- * `Component | undefined` for every caller.
- */
-export function isIconGlyph(icon: unknown): icon is ResourceIconGlyph {
-  return typeof icon === "string";
 }

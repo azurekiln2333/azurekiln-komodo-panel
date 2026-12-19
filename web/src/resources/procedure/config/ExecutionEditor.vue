@@ -415,7 +415,22 @@ const props = withDefaults(
 );
 
 const t = useResourceT();
-const admin = computed(() => !!useUser().data.value?.admin);
+const currentUser = useUser();
+const admin = computed(() => !!currentUser.data.value?.admin);
+
+/** The Stack's services, when this execution targets one. */
+const stackServicesQuery = useRead(
+  "ListStackServices",
+  () => ({ stack: (props.params?.stack as string | undefined) ?? "" }),
+  { enabled: () => !!props.params?.stack },
+);
+const stackServices = computed(
+  () => stackServicesQuery.data.value ?? [],
+);
+
+/** Alerts that can be sent to (`SendAlert`). */
+const alerterListQuery = useRead("ListAlerters", {});
+const alerterList = computed(() => alerterListQuery.data.value ?? []);
 
 function update(patch: Record<string, unknown>) {
   props.setParams({ ...(props.params ?? {}), ...patch });
@@ -571,15 +586,6 @@ const batchNoun = computed(() => {
 /* ------------------------------------------------------------------ *
  * Stack services / containers
  * ------------------------------------------------------------------ */
-const stackServices = computed(
-  () =>
-    useRead(
-      "ListStackServices",
-      { stack: (props.params?.stack as string | undefined) ?? "" },
-      { enabled: () => !!props.params?.stack },
-    ).data.value ?? [],
-);
-
 const selectedService = computed(
   () => (props.params?.service as string | undefined) ?? "",
 );
@@ -710,7 +716,6 @@ const alerters = computed(
 const alertersRequired = computed(
   () => !admin.value && alerters.value.length === 0,
 );
-const alerterList = computed(() => useRead("ListAlerters", {}).data.value ?? []);
 const detailsOpen = ref(false);
 const detailsDraft = ref("");
 

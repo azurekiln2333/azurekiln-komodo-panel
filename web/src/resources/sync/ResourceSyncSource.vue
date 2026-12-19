@@ -8,7 +8,8 @@ import FileSource from "@/components/common/FileSource.vue";
 import { useResourceSync } from "./index";
 
 const props = defineProps<{ id: string }>();
-const info = computed(() => useResourceSync(props.id)?.info);
+const sync = useResourceSync(props.id);
+const info = computed(() => sync?.info);
 </script>
 
 <template>

@@ -18,16 +18,16 @@
  * Normalization
  * -------------
  * The eleven resource folders landed independently across parallel waves, so
- * their bundles differ in detail (some ship `Icon` as a glyph string, some use
- * a standalone `Info.vue` component instead of the shared `{[key]: Component}`
- * map, some declare `useFull` on a `Ref`). `normalizeBundle` adapts each raw
- * bundle to the single shared contract at registration time, instead of
- * forcing eleven unrelated folders to agree on one internal shape. No runtime
- * behaviour is altered: glyph strings render as text, standalone `Info`
- * components become the `Default` info entry, and `Ref` values are unwrapped.
+ * their bundles differ in detail (some use a standalone `Info.vue` component
+ * instead of the shared `{[key]: Component}` map, some declare `useFull` on a
+ * `Ref`). `normalizeBundle` adapts each raw bundle to the single shared
+ * contract at registration time, instead of forcing eleven unrelated folders
+ * to agree on one internal shape. No runtime behaviour is altered: standalone
+ * `Info` components become the `Default` info entry, and `Ref` values are
+ * unwrapped. Every resource `Icon` is a real component (Lucide SVG).
  */
 
-import { defineComponent, h, unref, type Component } from "vue";
+import { unref, type Component } from "vue";
 import type {
   RequiredResourceComponents,
   ResourceComponentMap,
@@ -57,16 +57,6 @@ import { ServerComponents } from "@/resources/server";
 import { StackComponents } from "@/resources/stack";
 import { SwarmComponents } from "@/resources/swarm";
 
-/** Render a text glyph (`"🔨"`, `"📜"`, …) as a component. */
-function glyphComponent(glyph: string): Component {
-  return defineComponent({
-    name: "ResourceGlyphIcon",
-    setup() {
-      return () => h("span", { class: "resource-icon-glyph", "aria-hidden": "true" }, glyph);
-    },
-  });
-}
-
 /** Wrap a standalone `Info` component as the contract's `{[key]: Component}` map. */
 function infoMap(component: Component): Record<string, Component> {
   return { Default: component };
@@ -80,10 +70,6 @@ function infoMap(component: Component): Record<string, Component> {
  */
 function normalizeBundle(raw: unknown): RequiredResourceComponents {
   const bundle = { ...(raw as Record<string, unknown>) };
-
-  if (typeof bundle.Icon === "string") {
-    bundle.Icon = glyphComponent(bundle.Icon);
-  }
 
   if (bundle.Info && typeof bundle.Info === "function") {
     bundle.Info = infoMap(bundle.Info as Component);
@@ -147,10 +133,8 @@ export function resourceComponents(type: string | null | undefined): RequiredRes
 /**
  * The icon component of a resource type (the `Icon` of its bundle).
  *
- * A folder may ship a glyph string instead of a component (Build / Repo /
- * Procedure / Action): the glyph is rendered as text by `ResourceIcon` via
- * `isIconGlyph`, so it must be allowed through the return type rather than
- * widened away.
+ * Every folder ships a real Vue component (Lucide SVG); there is no text
+ * glyph path anymore.
  */
 export function resourceIcon(type: string | null | undefined): ResourceIconValue | undefined {
   return resourceComponents(type)?.Icon;

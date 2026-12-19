@@ -74,14 +74,14 @@ import { fmtTimestamp, getRunUpdateQuery, useResourceT } from "./resource-kit";
 const props = defineProps<{ id: string }>();
 const t = useResourceT();
 
+const updatesQuery = useRead("ListUpdates", {
+  query: getRunUpdateQuery(
+    { type: "Action", id: props.id },
+    Types.Operation.RunAction,
+  ),
+});
 const updates = computed(
-  () =>
-    useRead("ListUpdates", {
-      query: getRunUpdateQuery(
-        { type: "Action", id: props.id },
-        Types.Operation.RunAction,
-      ),
-    }).data.value?.updates ?? [],
+  () => updatesQuery.data.value?.updates ?? [],
 );
 
 /** A run whose Update is not yet Complete has no output written yet. */
@@ -97,11 +97,15 @@ const finished = computed(() =>
   ),
 );
 
+const fullUpdateQuery = useRead(
+  "GetUpdate",
+  () => ({ id: finished.value?.id ?? "" }),
+  {
+    enabled: () => !!finished.value?.id,
+  },
+);
 const fullUpdate = computed(
-  () =>
-    useRead("GetUpdate", { id: finished.value?.id ?? "" }, {
-      enabled: () => !!finished.value?.id,
-    }).data.value ?? undefined,
+  () => fullUpdateQuery.data.value ?? undefined,
 );
 
 const log = computed(() => actionRunLog(fullUpdate.value));

@@ -5,8 +5,15 @@
  * Checks:
  *   1. key sets of zh-CN.ts, zh-TW.ts and en.ts are 100% identical
  *   2. no locale contains an empty / whitespace-only string value
- *   3. every static `t('key')` / `t("key")` reference in web/src/**\/*.{ts,vue}
- *      resolves in all three locales
+ *   3. every static `t('key')` / `t("key")` / `tf('key', fallback)` /
+ *      `translate('key')` reference in web/src/**\/*.{ts,vue} resolves in all
+ *      three locales — keys may hold spaces, punctuation or escaped quotes
+ *   4. every placeholder (`{name}`) a key uses exists in all three locales,
+ *      so a translation can never drop an interpolation token
+ *
+ * The `tf(key, fallback)` helper in `web/src/lib/i18n-fallback.ts` renders its
+ * inline fallback while a key is missing; auditing it means a fallback can
+ * never outlive the wave that was supposed to translate it.
  *
  * Usage:
  *   node scripts/audit-i18n.mjs [--allow-partial] [--json]
@@ -31,7 +38,42 @@ export const LOCALES = Object.freeze(["zh-CN", "zh-TW", "en"]);
 const SOURCE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".vue"]);
 const SKIP_DIRS = new Set(["node_modules", "dist", ".git", ".vite", "coverage"]);
 
-const T_CALL = /\bt\(\s*(['"])((?:\\.|(?!\1)[^\\])*)\1/g;
+/**
+ * Complete list of static `t(...)` / `tf(...)` call sites.
+ *
+ * `tf` (from `@/lib/i18n-fallback`) is the transitional translator: the key
+ * plus an inline English fallback. Both resolve against the same dictionaries,
+ * so both must be audited, or a `tf(...)` key can silently rot into a raw key
+ * rendered in the UI.
+ *
+ * The key literal may contain spaces, punctuation and backslash-escaped
+ * quotes (`t('… Periphery \'private_key\' …')`), so the pattern captures the
+ * whole escaped literal and decodes it before comparing it with the locale
+ * keys (which hold the decoded text).
+ */
+const T_CALL =
+  /(^|[^\w$.])(t|tf|translate)\(\s*(['"])((?:\\.|(?!\3)[^\\])*)\3/g;
+
+/** Decode the JS escape sequences a key literal may carry. */
+export function decodeKeyLiteral(raw) {
+  return raw.replace(/\\(u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)/g, (_, escape) => {
+    if (escape === "n") return "\n";
+    if (escape === "t") return "\t";
+    if (escape === "r") return "\r";
+    if (escape === "b") return "\b";
+    if (escape === "f") return "\f";
+    if (escape === "v") return "\v";
+    if (escape === "0") return "\0";
+    if (escape.startsWith("u{")) return String.fromCodePoint(parseInt(escape.slice(2, -1), 16));
+    if (escape.startsWith("u") && escape.length === 5) {
+      return String.fromCharCode(parseInt(escape.slice(1), 16));
+    }
+    if (escape.startsWith("x") && escape.length === 3) {
+      return String.fromCharCode(parseInt(escape.slice(1), 16));
+    }
+    return escape;
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Parsing
@@ -135,7 +177,9 @@ export function parseLocaleObject(source) {
           if (text[c] === char) {
             const rest = /^\s*:\s*/.exec(text.slice(c + 1));
             if (rest) {
-              key = k;
+              // The key holds the decoded text, exactly like `t("…")` does at
+              // runtime, so escaped quotes match a call site's decoded literal.
+              key = decodeKeyLiteral(k);
               cursor = c + 1 + rest[0].length;
             }
           }
@@ -168,7 +212,7 @@ export function parseLocaleObject(source) {
               value += text[c];
               c += 1;
             }
-            result.set(dotted, { value, line: lineOf(i) });
+            result.set(dotted, { value: decodeKeyLiteral(value), line: lineOf(i) });
             i = c + 1;
             continue;
           }
@@ -187,16 +231,34 @@ export function parseLocaleObject(source) {
   return result;
 }
 
-/** Collect static `t('...')` references from source text. */
-export function collectKeysFromSource(source) {
-  const keys = new Set();
+/**
+ * Collect static translation references from source text.
+ *
+ * Returns a Map<key, { calls: Set<"t"|"tf"|"translate">, literals: Set<string> }>
+ * where `literals` holds the raw (escaped) literal for diagnostics.
+ */
+export function collectReferencesFromSource(source) {
+  const references = new Map();
   const text = stripComments(source);
   for (const match of text.matchAll(T_CALL)) {
-    const key = match[2];
-    if (!key || /[${}]/.test(key)) continue; // dynamic key, cannot be verified statically
-    keys.add(key);
+    const call = match[2];
+    const raw = match[4];
+    // Dynamic key (`t(`a.b.${x}`)`): unverifiable statically, skip it.
+    if (!raw || /[${}]/.test(raw)) continue;
+    const key = decodeKeyLiteral(raw);
+    if (!references.has(key)) {
+      references.set(key, { calls: new Set(), literals: new Set() });
+    }
+    const entry = references.get(key);
+    entry.calls.add(call);
+    entry.literals.add(raw);
   }
-  return keys;
+  return references;
+}
+
+/** Backwards compatible helper: just the key set. */
+export function collectKeysFromSource(source) {
+  return new Set(collectReferencesFromSource(source).keys());
 }
 
 // ---------------------------------------------------------------------------
@@ -250,7 +312,16 @@ function padStart(value, width) {
 }
 
 function printReport(report) {
-  const { localeRows, unionSize, parity, emptyEntries, sourceKeys, missingRefs, notes } = report;
+  const {
+    localeRows,
+    unionSize,
+    parity,
+    emptyEntries,
+    sourceKeys,
+    missingRefs,
+    placeholderMismatches,
+    notes,
+  } = report;
   const line = "─".repeat(64);
 
   process.stdout.write("\nAzureKiln Komodo Panel — i18n parity audit\n");
@@ -264,13 +335,20 @@ function printReport(report) {
   }
   process.stdout.write(`${line}\n`);
   process.stdout.write(`${padEnd("Union of all locales", 22)}${padStart(unionSize, 8)}\n`);
-  process.stdout.write(`${padEnd("t() references found", 22)}${padStart(sourceKeys, 8)}\n`);
+  process.stdout.write(`${padEnd("t()/tf() references found", 22)}${padStart(sourceKeys, 8)}\n`);
   process.stdout.write(`${line}\n`);
 
   for (const note of notes) process.stdout.write(`• ${note}\n`);
 
-  if (parity && emptyEntries.length === 0 && missingRefs.length === 0) {
-    process.stdout.write("\n✓ All three locales are in parity with zero empty strings and zero missing keys.\n\n");
+  if (
+    parity &&
+    emptyEntries.length === 0 &&
+    missingRefs.length === 0 &&
+    placeholderMismatches.length === 0
+  ) {
+    process.stdout.write(
+      "\n✓ All three locales are in parity with zero empty strings, zero missing keys and matching placeholders.\n\n",
+    );
     return;
   }
 
@@ -293,9 +371,20 @@ function printReport(report) {
   }
 
   if (missingRefs.length) {
-    process.stdout.write(`\n✗ t() references missing from a locale (${missingRefs.length}):\n`);
+    process.stdout.write(`\n✗ t()/tf() references missing from a locale (${missingRefs.length}):\n`);
     for (const entry of missingRefs) {
-      process.stdout.write(`    - ${entry.key}  (used in ${entry.file}) -> missing: ${entry.missing.join(", ")}\n`);
+      process.stdout.write(
+        `    - [${entry.calls.join("/")}] ${entry.key}  (used in ${entry.file}) -> missing: ${entry.missing.join(", ")}\n`,
+      );
+    }
+  }
+
+  if (placeholderMismatches.length) {
+    process.stdout.write(`\n✗ Placeholder mismatches (${placeholderMismatches.length}):\n`);
+    for (const entry of placeholderMismatches) {
+      process.stdout.write(
+        `    - ${entry.key}: ${entry.locale} is missing {${entry.placeholders.join("}, {")}}\n`,
+      );
     }
   }
   process.stdout.write("\n");
@@ -352,25 +441,64 @@ export async function runAudit({ allowPartial = false, log = () => {} } = {}) {
     parity = false;
   }
 
-  // Source references.
+  // Source references: both `t(...)` and `tf(...)` (the inline-fallback helper
+  // in web/src/lib/i18n-fallback.ts) must resolve in every locale.
   const files = await collectSourceFiles(WEB_SRC);
-  const sourceKeys = new Map(); // key -> Set(files)
+  const sourceKeys = new Map(); // key -> { files:Set, calls:Set }
   for (const file of files) {
     const text = await readIfExists(file);
     if (!text) continue;
-    for (const key of collectKeysFromSource(text)) {
-      const rel = path.relative(REPO_ROOT, file).replace(/\\/g, "/");
-      if (!sourceKeys.has(key)) sourceKeys.set(key, new Set());
-      sourceKeys.get(key).add(rel);
+    const rel = path.relative(REPO_ROOT, file).replace(/\\/g, "/");
+    for (const [key, reference] of collectReferencesFromSource(text)) {
+      if (!sourceKeys.has(key)) {
+        sourceKeys.set(key, { files: new Set(), calls: new Set() });
+      }
+      const entry = sourceKeys.get(key);
+      entry.files.add(rel);
+      for (const call of reference.calls) entry.calls.add(call);
     }
   }
-  log(`scanned ${files.length} frontend source file(s), ${sourceKeys.size} distinct t() key(s)`);
+  log(
+    `scanned ${files.length} frontend source file(s), ${sourceKeys.size} distinct t()/tf() key(s)`,
+  );
 
   const missingRefs = [];
-  for (const [key, usedIn] of sourceKeys) {
+  for (const [key, entry] of sourceKeys) {
     const missing = LOCALES.filter((locale) => !localeMaps.get(locale).has(key));
     if (missing.length) {
-      missingRefs.push({ key, missing, file: [...usedIn].sort()[0] });
+      missingRefs.push({
+        key,
+        missing,
+        file: [...entry.files].sort()[0],
+        calls: [...entry.calls].sort(),
+      });
+    }
+  }
+
+  // Placeholder parity: every `{token}` a zh-CN entry interpolates must exist
+  // in the zh-TW / en entry too, otherwise a language switch silently drops a
+  // value out of the sentence.
+  const placeholderMismatches = [];
+  const placeholdersOf = (value) => {
+    const tokens = new Set();
+    for (const match of String(value ?? "").matchAll(/\{(\w+)\}/g)) {
+      tokens.add(match[1]);
+    }
+    return tokens;
+  };
+  for (const [key, entry] of localeMaps.get("zh-CN")) {
+    if (entry.value === null) continue;
+    const expected = placeholdersOf(entry.value);
+    if (expected.size === 0) continue;
+    for (const locale of LOCALES) {
+      if (locale === "zh-CN") continue;
+      const other = localeMaps.get(locale).get(key);
+      if (!other || other.value === null) continue;
+      const actual = placeholdersOf(other.value);
+      const missing = [...expected].filter((token) => !actual.has(token));
+      if (missing.length) {
+        placeholderMismatches.push({ key, locale, placeholders: missing.sort() });
+      }
     }
   }
 
@@ -384,10 +512,16 @@ export async function runAudit({ allowPartial = false, log = () => {} } = {}) {
     emptyEntries,
     sourceKeys: sourceKeys.size,
     missingRefs,
+    placeholderMismatches,
     notes,
   };
 
-  const pass = parity && emptyEntries.length === 0 && missingRefs.length === 0 && union.size > 0;
+  const pass =
+    parity &&
+    emptyEntries.length === 0 &&
+    missingRefs.length === 0 &&
+    placeholderMismatches.length === 0 &&
+    union.size > 0;
   if (!pass && allowPartial) {
     notes.push("--allow-partial: reporting problems without failing");
     return { code: 0, report, fatal: null };
@@ -422,6 +556,7 @@ if (isDirectExecution) {
       localeRows: report.localeRows.map(({ locale, keys, empty, missingVsUnion }) => ({ locale, keys, empty, missingVsUnion })),
       empty: report.emptyEntries,
       missingRefs: report.missingRefs,
+      placeholderMismatches: report.placeholderMismatches,
       notes: report.notes,
     }, null, 2)}\n`);
   } else {

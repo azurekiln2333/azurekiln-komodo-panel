@@ -64,6 +64,7 @@ withDefaults(
 
 .entity-main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 16px;
   min-width: 0;
@@ -71,6 +72,7 @@ withDefaults(
 
 .entity-aside {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 16px;
   min-width: 0;

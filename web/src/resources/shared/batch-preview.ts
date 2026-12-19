@@ -7,10 +7,22 @@
  * Ported from `komodo-main/ui/src/resources/batch-preview.tsx`, without the
  * Resource Sync run / commit previews (those live in the sync folder).
  */
-import { computed, ref, type ComputedRef, type Ref } from "vue";
+import {
+  computed,
+  ref,
+  watch,
+  type ComputedRef,
+  type Ref,
+} from "vue";
 import { Types } from "@/api/komodo-client";
 import { batchPermissionNeeded, batchPermissionRefusal } from "@/lib/batch";
-import { komodoClient, useIsAuthenticated, useRead, useUser } from "@/lib/hooks";
+import {
+  komodoClient,
+  sendableJwt,
+  useIsAuthenticated,
+  useJwt,
+  useUser,
+} from "@/lib/hooks";
 import type { UsableResource } from "@/lib/targets";
 
 /**
@@ -51,6 +63,10 @@ export interface BatchPreview {
   loading: boolean;
 }
 
+type PermissionAnswer =
+  | Types.PermissionLevelAndSpecifics
+  | Types.PermissionLevel;
+
 /**
  * Why Core would refuse `request` on each of these resources (by name) for
  * the user's permission on it. Nothing is asked for an admin.
@@ -62,6 +78,7 @@ export function useBatchPreview(
 ): ComputedRef<BatchPreview> {
   const user = useUser().data;
   const authenticated = useIsAuthenticated();
+  const jwt = useJwt();
 
   const admin = computed(() => user.value?.admin);
 
@@ -73,15 +90,53 @@ export function useBatchPreview(
     request() ? batchPermissionNeeded(request()!) : undefined,
   );
 
-  /** One permission read per selected resource, only for a non-admin. */
-  const permissions = computed(() =>
-    (admin.value === false ? names.value : []).map((name) =>
-      useRead(
-        "GetPermission",
-        { target: { type, id: name } },
-        { enabled: () => authenticated.value },
-      ),
-    ),
+  /**
+   * One permission read per selected resource, only for a non-admin.
+   *
+   * A plain client read cached here, keyed by resource name: `useRead`
+   * inside a `computed` would register a new query observer on every
+   * re-evaluation. `permissionSeq` bumps on every answer so the returned
+   * computed re-evaluates with the cache.
+   */
+  const answers = ref(new Map<string, PermissionAnswer | null>());
+  const permissionSeq = ref(0);
+  const requested = new Set<string>();
+
+  function requestPermission(name: string) {
+    if (!name || requested.has(name)) return;
+    const token = jwt.value;
+    if (!sendableJwt(token)) return;
+    requested.add(name);
+    komodoClient(token)
+      .read("GetPermission", { target: { type, id: name } })
+      .then(
+        (answer) => {
+          const next = new Map(answers.value);
+          next.set(name, answer as PermissionAnswer);
+          answers.value = next;
+          permissionSeq.value += 1;
+        },
+        () => {
+          // No answer: Core's refusal tells, and a later ask retries.
+          const next = new Map(answers.value);
+          next.set(name, null);
+          answers.value = next;
+          permissionSeq.value += 1;
+          requested.delete(name);
+        },
+      )
+      .finally(() => {
+        permissionSeq.value += 1;
+      });
+  }
+
+  watch(
+    [admin, authenticated, names, jwt],
+    () => {
+      if (admin.value !== false || !authenticated.value) return;
+      for (const name of names.value) requestPermission(name);
+    },
+    { immediate: true },
   );
 
   return computed(() => {
@@ -99,15 +154,17 @@ export function useBatchPreview(
     const req = needed.value;
     if (!req) return { refused, blocked: false, loading: false };
 
-    names.value.forEach((name, index) => {
-      const query = permissions.value[index];
-      const permission = query?.data.value as
-        | Types.PermissionLevelAndSpecifics
-        | Types.PermissionLevel
-        | undefined;
+    void permissionSeq.value;
+
+    names.value.forEach((name) => {
+      const permission = answers.value.get(name);
       if (permission === undefined) {
-        // Not answered yet (eg. the resource is gone): Core's refusal tells.
-        if (query && !query.isFetching.value) loading = true;
+        // Not answered yet: still loading while the request is in flight.
+        if (requested.has(name)) loading = true;
+        return;
+      }
+      if (permission === null) {
+        // Core didn't answer (eg. the resource is gone): its refusal tells.
         return;
       }
       const level =

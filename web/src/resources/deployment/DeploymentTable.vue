@@ -11,6 +11,7 @@ import type { DeploymentListItem } from "@/api/komodo-client/types";
 import { useI18n } from "@/i18n";
 import { StatusBadge, type StatusTone } from "@/ui";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
+import ResourceTags from "@/resources/shared/ResourceTags.vue";
 import SwarmTableSection from "@/components/swarm/SwarmTableSection.vue";
 import { deploymentStateIntention } from "@/resources/deployment/deployment-color";
 import { fmtDeploymentImage } from "@/resources/deployment/docker-image";
@@ -124,10 +125,7 @@ const imageLabel = (row: DeploymentListItem) =>
       />
     </template>
     <template #cell-Tags="{ row }">
-      <span class="deploy-table__tags">
-        <span v-for="tag in row.tags ?? []" :key="tag" class="deploy-table__tag">{{ tag }}</span>
-        <span v-if="!(row.tags ?? []).length" class="muted">{{ t("common.none") }}</span>
-      </span>
+      <ResourceTags type="Deployment" :id="row.id" :tags="row.tags ?? []" />
     </template>
   </SwarmTableSection>
 </template>
@@ -148,19 +146,6 @@ const imageLabel = (row: DeploymentListItem) =>
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.deploy-table__tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.deploy-table__tag {
-  padding: 1px 7px;
-  font-size: 0.74rem;
-  color: var(--text-2);
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
 }
 .muted {
   color: var(--muted);

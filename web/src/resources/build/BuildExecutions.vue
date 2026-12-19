@@ -35,13 +35,13 @@ const t = useResourceT();
 
 const perms = usePermissions({ type: "Build", id: props.id });
 const invalidate = useInvalidate();
+const actionState = useRead(
+  "GetBuildActionState",
+  { build: props.id },
+  { refetchInterval: 5_000 },
+);
 const building = computed(
-  () =>
-    useRead(
-      "GetBuildActionState",
-      { build: props.id },
-      { refetchInterval: 5_000 },
-    ).data.value?.building ?? false,
+  () => actionState.data.value?.building ?? false,
 );
 
 const { mutate: run, isPending: runPending } = useExecute(

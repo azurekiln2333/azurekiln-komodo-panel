@@ -9,6 +9,7 @@ import type { SwarmListItem } from "@/api/komodo-client/types";
 import { useI18n } from "@/i18n";
 import { StatusBadge } from "@/ui";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
+import ResourceTags from "@/resources/shared/ResourceTags.vue";
 import SwarmTableSection from "@/components/swarm/SwarmTableSection.vue";
 import { swarmStateIntention } from "@/components/swarm/color";
 import { intentionTone } from "@/components/swarm/tone";
@@ -80,28 +81,12 @@ const rowKey = (row: SwarmListItem) => row.id;
       <span class="mono">{{ row.info?.server_ids?.length ?? 0 }}</span>
     </template>
     <template #cell-Tags="{ row }">
-      <span class="swarm-tags">
-        <span v-for="tag in row.tags ?? []" :key="tag" class="swarm-tags__tag">{{ tag }}</span>
-        <span v-if="!(row.tags ?? []).length" class="muted">{{ t("common.none") }}</span>
-      </span>
+      <ResourceTags type="Swarm" :id="row.id" :tags="row.tags ?? []" />
     </template>
   </SwarmTableSection>
 </template>
 
 <style scoped>
-.swarm-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.swarm-tags__tag {
-  padding: 1px 7px;
-  font-size: 0.74rem;
-  color: var(--text-2);
-  background: var(--panel-2);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
 .mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
   font-size: 0.86em;

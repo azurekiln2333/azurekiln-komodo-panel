@@ -1,7 +1,9 @@
 <template>
   <header class="action-header">
     <div class="action-header__lead">
-      <span class="action-header__icon" aria-hidden="true">📜</span>
+      <span class="action-header__icon" aria-hidden="true">
+        <Play :size="18" aria-hidden="true" />
+      </span>
       <div>
         <h1 class="action-header__name">{{ action?.name ?? props.id }}</h1>
         <div class="action-header__meta">
@@ -26,6 +28,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { Play } from "lucide-vue-next";
 import type { Types } from "@/api/komodo-client";
 import { StatusBadge } from "@/ui";
 import { useListItem } from "@/lib/hooks";

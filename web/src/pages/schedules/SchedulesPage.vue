@@ -11,6 +11,7 @@
  * the next answer loads so the table never flashes empty.
  */
 import { computed, ref, watch } from "vue";
+import { CalendarClock } from "lucide-vue-next";
 import { useI18n } from "@/i18n";
 import { useDebouncedTermSearch, useRead, useSetTitle, useTagsFilter } from "@/lib/hooks";
 import {
@@ -23,13 +24,16 @@ import {
   type DataTableSort,
 } from "@/ui";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
-import TagBadge from "@/components/common/TagBadge.vue";
+import ResourceTags from "@/resources/shared/ResourceTags.vue";
 import TagsFilter from "@/components/common/TagsFilter.vue";
 import ScheduleEnableSwitch from "./ScheduleEnableSwitch.vue";
 import { Types } from "@/api/komodo-client";
 
 const { t } = useI18n();
 useSetTitle(t("Schedules"));
+
+/** The page size `ListSchedules` pages by. */
+const PAGE_SIZE = 50;
 
 const page = ref(0);
 const { search, terms } = useDebouncedTermSearch({ onUpdate: () => (page.value = 0) });
@@ -53,13 +57,14 @@ watch([terms, tags, () => sort.value.sort_by, () => sort.value.sort_desc], () =>
 
 const schedulesQuery = useRead(
   "ListSchedules",
-  {
+  () => ({
     tags: tags.value.length ? tags.value : undefined,
     terms: terms.value,
     page: page.value,
+    limit: PAGE_SIZE,
     sort_by: sort.value.sort_by,
     sort_desc: sort.value.sort_desc,
-  },
+  }),
   {
     refetchInterval: 15_000,
     // Keep the previous rows visible while fetching after a query key
@@ -69,6 +74,9 @@ const schedulesQuery = useRead(
 );
 
 const schedules = computed(() => schedulesQuery.data.value ?? []);
+
+/** Whether a further page may exist (mirrors `ResourcesPage`). */
+const hasNextPage = computed(() => schedules.value.length >= PAGE_SIZE);
 
 const columns = computed<DataTableColumn[]>(() => [
   { key: "name", label: t("Target"), sortable: true },
@@ -183,13 +191,19 @@ function onSort(next: DataTableSort | null) {
 
 <template>
   <PageFrame :title="t('Schedules')" :description="t('See an overview of your scheduled Actions and Procedures.')">
-    <template #icon><span aria-hidden="true">⏰</span></template>
+    <template #icon>
+      <CalendarClock :size="20" aria-hidden="true" />
+    </template>
 
     <div class="schedules">
       <div class="schedules__toolbar">
         <SearchInput v-model="search" :placeholder="t('Search schedules…')" />
         <TagsFilter :model-value="tags" @update:model-value="setTags" />
-        <ListPagination v-model:page="page" :count="schedules.length" />
+        <ListPagination
+          v-model:page="page"
+          :page-size="PAGE_SIZE"
+          :has-next-page="hasNextPage"
+        />
       </div>
 
       <DataTable
@@ -240,15 +254,41 @@ function onSort(next: DataTableSort | null) {
         </template>
 
         <template #cell-tags="{ row }">
-          <span class="row-tags">
-            <TagBadge
-              v-for="tag in rowTags(row)"
-              :key="tag"
-              :name="tag"
-            />
-          </span>
+          <ResourceTags
+            :type="rowTargetType(row) as never"
+            :id="rowTargetId(row)"
+            :tags="rowTags(row)"
+          />
         </template>
       </DataTable>
     </div>
   </PageFrame>
 </template>
+
+<style scoped>
+.schedules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.schedules__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.schedules__toolbar > :deep(.pagination) {
+  margin-left: auto;
+}
+
+.schedules__expression {
+  display: inline-block;
+  margin-right: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+</style>

@@ -3,6 +3,7 @@
  */
 <script setup lang="ts">
 import { computed } from "vue";
+import { Bell } from "lucide-vue-next";
 import { useI18n } from "@/i18n";
 import { StatusBadge } from "@/ui";
 import { useAlerter } from "./index";
@@ -17,7 +18,9 @@ const enabled = computed(() => !!alerter?.info?.enabled);
 <template>
   <header class="alerter-header">
     <div class="alerter-header__lead">
-      <span class="alerter-header__icon" aria-hidden="true">⚡</span>
+      <span class="alerter-header__icon" aria-hidden="true">
+        <Bell :size="18" aria-hidden="true" />
+      </span>
       <div>
         <h1 class="alerter-header__name">{{ alerter?.name ?? props.id }}</h1>
         <div class="alerter-header__meta">

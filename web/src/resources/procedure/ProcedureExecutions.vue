@@ -33,11 +33,13 @@ const props = defineProps<{ id: string }>();
 const t = useResourceT();
 
 const perms = usePermissions({ type: "Procedure", id: props.id });
+const actionState = useRead(
+  "GetProcedureActionState",
+  { procedure: props.id },
+  { refetchInterval: 5_000 },
+);
 const running = computed(
-  () =>
-    !!useRead("GetProcedureActionState", { procedure: props.id }, {
-      refetchInterval: 5_000,
-    }).data.value?.running,
+  () => !!actionState.data.value?.running,
 );
 
 /**

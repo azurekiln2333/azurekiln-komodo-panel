@@ -7,6 +7,7 @@
  * template author and an operator can coexist on one browser profile.
  */
 import { computed } from "vue";
+import { LayoutTemplate } from "lucide-vue-next";
 import { useI18n } from "@/i18n";
 
 const props = withDefaults(
@@ -34,7 +35,7 @@ function onChange(event: Event) {
 <template>
   <label class="template-query" :for="id">
     <span class="template-query-badge" :class="{ include: !isExclude }">
-      {{ isExclude ? "T̶" : "T" }}
+      <LayoutTemplate :size="14" aria-hidden="true" />
     </span>
     <select
       :id="id"
@@ -61,15 +62,11 @@ function onChange(event: Event) {
 .template-query-badge {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
+  width: 20px;
   height: 20px;
-  padding: 0 4px;
   border-radius: var(--radius-xs);
   background: var(--panel-3);
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
 }
 
 .template-query-badge.include {

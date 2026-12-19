@@ -46,9 +46,8 @@ const integration = computed(() =>
   (props.gitProvider ?? "").includes("gitlab") ? "Gitlab" : "Github",
 );
 
-const baseUrl = computed(
-  () => useRead("GetCoreInfo", {}, { refetchInterval: false }).data.value?.webhook_base_url,
-);
+const coreInfo = useRead("GetCoreInfo", {}, { refetchInterval: false });
+const baseUrl = computed(() => coreInfo.data.value?.webhook_base_url);
 const webhookUrl = computed(() =>
   baseUrl.value
     ? `${baseUrl.value}/listener/${integration.value.toLowerCase()}/stack/${encodeURIComponent(props.stackId)}/deploy`

@@ -12,7 +12,7 @@ import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { MoghAuth } from "@/api/komodo-client";
 import { useI18n } from "@/i18n";
-import { useRead, useUser } from "@/lib/hooks";
+import { komodoClient, useUser } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
 
 const { t } = useI18n();
@@ -59,6 +59,16 @@ interface AccountEntry {
 
 const accounts = ref<AccountEntry[]>([]);
 
+/**
+ * Resolved names of the other stored accounts.
+ *
+ * One plain `GetUsername` per unknown user id, cached here: a `useRead`
+ * inside a `computed` would register a new query observer on every
+ * re-evaluation, and this component mounts on every page.
+ */
+const usernames = ref<Map<string, string>>(new Map());
+const requested = new Set<string>();
+
 function refreshAccounts() {
   const tokens = MoghAuth.LOGIN_TOKENS;
   // `accounts()` is the store's real API (this tab's user first); there is no
@@ -68,7 +78,10 @@ function refreshAccounts() {
 
   accounts.value = stored.map(({ user_id }) => ({
     userId: user_id,
-    username: user_id === currentId ? (user.value?.username ?? user_id) : user_id,
+    username:
+      user_id === currentId
+        ? (user.value?.username ?? user_id)
+        : (usernames.value.get(user_id) ?? user_id),
     current: user_id === currentId,
   }));
 }
@@ -139,27 +152,46 @@ const ids = computed(() => {
     .filter((id) => id && id !== currentId);
 });
 
-const lookups = computed(() =>
-  ids.value.map((id) => ({
-    id,
-    query: useRead("GetUsername", { user_id: id }, { enabled: !!id }) as unknown as {
-      data?: unknown;
-    },
-  })),
-);
+/**
+ * Assign an answer to `usernames` through a fresh `Map`: a plain `set` on
+ * the same Map would not trip the ref's `watch`.
+ */
+function setUsername(id: string, username: string) {
+  const next = new Map(usernames.value);
+  next.set(id, username);
+  usernames.value = next;
+}
+
+async function resolveUsername(id: string) {
+  if (!id || requested.has(id)) return;
+  requested.add(id);
+  try {
+    const { username } = await komodoClient().read("GetUsername", {
+      user_id: id,
+    });
+    if (username) setUsername(id, username);
+  } catch {
+    // The id stays shown until a later refresh asks again.
+    requested.delete(id);
+  }
+}
 
 watch(
-  () => lookups.value.map((entry) => entry.query.data),
-  () => {
-    accounts.value = accounts.value.map((account) => {
-      if (account.current) return account;
-      const entry = lookups.value.find((item) => item.id === account.userId);
-      const data = unwrap<{ username?: string }>(entry?.query.data);
-      return data?.username ? { ...account, username: data.username } : account;
-    });
+  ids,
+  (nextIds) => {
+    for (const id of nextIds) void resolveUsername(id);
   },
-  { deep: true },
+  { immediate: true },
 );
+
+watch(usernames, (resolved) => {
+  if (resolved.size === 0) return;
+  accounts.value = accounts.value.map((account) => {
+    if (account.current) return account;
+    const username = resolved.get(account.userId);
+    return username ? { ...account, username } : account;
+  });
+});
 </script>
 
 <template>

@@ -425,12 +425,14 @@ test("resources/index.ts imports only modules that exist", () => {
 });
 
 test("the registry normalizes bundle shape differences at registration", () => {
-  // Eleven folders landed in parallel: `Icon` may be a glyph string, `Info` a
-  // standalone component, and `useFull` may hand back a `Ref`. The registry is
-  // the one place allowed to reconcile that.
+  // Eleven folders landed in parallel: `Info` may be a standalone component
+  // and `useFull` may hand back a `Ref`. The registry is the one place
+  // allowed to reconcile that. Icons are always real components (Lucide SVG),
+  // so the old text-glyph adapter is gone.
   assert.ok(registrySource.includes("function normalizeBundle("));
-  assert.ok(registrySource.includes("function glyphComponent("));
   assert.ok(registrySource.includes("unref("));
+  assert.ok(!registrySource.includes("function glyphComponent("));
+  assert.ok(!registrySource.includes("bundle.Icon = "));
 });
 
 // ============== cross file: resource pages reachable from the sidebar ==============

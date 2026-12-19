@@ -26,7 +26,7 @@ globalThis.window = {
   removeEventListener() {},
 };
 
-const { effectScope, ref } = await import("vue");
+const { effectScope, ref, computed } = await import("vue");
 const {
   toValue,
   stableJson,
@@ -44,6 +44,9 @@ const {
   refetchQueries,
   setQueryData,
   clearAllQueries,
+  ensureQueryEntry,
+  getObserverCountForTest,
+  getListenerCountForTest,
 } = await import("../../web/src/lib/query.ts");
 const {
   SOCKET_INVALIDATE_INTERVAL_MS,
@@ -824,4 +827,162 @@ test("useQuery returns the documented reactive surface", async () => {
   assert.equal(typeof query.refetch, "function");
   await query.refetch();
   scope.stop();
+});
+
+// ============== per-hash ownership (freeze regression) ==============
+
+test("per-hash subscription: updating key A does not wake observers of key B", async () => {
+  let aCalls = 0;
+  let bCalls = 0;
+  const a = observe({
+    queryKey: ["ListAlphaFreeze"],
+    queryFn: async () => ++aCalls,
+  });
+  const b = observe({
+    queryKey: ["ListBetaFreeze"],
+    queryFn: async () => ++bCalls,
+  });
+  await settle();
+  assert.equal(aCalls, 1);
+  assert.equal(bCalls, 1);
+
+  setQueryData(["ListAlphaFreeze"], 42);
+  await settle();
+  assert.equal(a.query.data.value, 42);
+  assert.equal(b.query.data.value, 1, "B was untouched by A's write");
+  assert.equal(bCalls, 1, "B did not refetch");
+  a.scope.stop();
+  b.scope.stop();
+});
+
+test("useQuery watch does not refetch when hash and enabled are unchanged", async () => {
+  let calls = 0;
+  const tick = ref(0);
+  const { scope, query } = observe({
+    queryKey: () => ["StableKey", { tick: tick.value >= 0 ? 1 : 1 }],
+    enabled: () => tick.value >= 0,
+    queryFn: async () => ++calls,
+  });
+  await settle();
+  assert.equal(calls, 1);
+  tick.value = 1;
+  tick.value = 2;
+  await settle();
+  assert.equal(calls, 1, "an unrelated ref change never re-runs the fetch");
+  assert.equal(query.data.value, 1);
+  scope.stop();
+});
+
+test("ensureQueryEntry shares entries and fetchQuery dedups concurrent callers", async () => {
+  let calls = 0;
+  const key = ["ListDedupFreeze", { query: { names: ["x"] } }];
+  const one = ensureQueryEntry(key);
+  const two = ensureQueryEntry(key);
+  assert.equal(one, two, "same key returns the same entry");
+  const opts = {
+    queryFn: async () => {
+      calls += 1;
+      await sleep(10);
+      return ["x"];
+    },
+  };
+  const [first, second, third] = await Promise.all([
+    fetchQuery(key, opts),
+    fetchQuery(key, opts),
+    fetchQuery(key, opts),
+  ]);
+  assert.equal(calls, 1, "concurrent non-forced calls share one request");
+  assert.deepEqual(first, ["x"]);
+  // A joining call answers with what the entry held at that moment.
+  assert.equal(second, undefined);
+  assert.equal(third, undefined);
+  assert.deepEqual(one.data.value, ["x"]);
+});
+
+// ============== useListItem: reactive-free lookup ==============
+
+test("lookupListItem inside computed leaks zero observers and zero listeners", async () => {
+  const { lookupListItem } = await import(
+    "../../web/src/lib/list-item-lookup.ts"
+  );
+
+  let requested = 0;
+  const fetchList = async (id) => {
+    requested += 1;
+    await sleep(5);
+    return [{ id, name: "nightly" }];
+  };
+
+  const scope = effectScope();
+  const item = scope.run(() =>
+    computed(() =>
+      lookupListItem({
+        type: "Action",
+        id: "action-1",
+        authenticated: true,
+        fetchList,
+      }),
+    ),
+  );
+
+  const observersBefore = getObserverCountForTest();
+  const listenersBefore = getListenerCountForTest();
+  const namesKey = ["ListActions", { query: { names: ["action-1"] } }];
+
+  for (let i = 0; i < 50; i += 1) {
+    // Every cache update re-evaluates the computed lookup.
+    setQueryData(namesKey, [{ id: "action-1", name: `nightly-${i}` }]);
+    assert.equal(item.value?.name, `nightly-${i}`);
+    assert.equal(
+      getObserverCountForTest(),
+      observersBefore,
+      `no observer leaked on re-evaluation ${i}`,
+    );
+    assert.equal(
+      getListenerCountForTest(),
+      listenersBefore,
+      `no listener leaked on re-evaluation ${i}`,
+    );
+  }
+
+  await sleep(30);
+  assert.equal(requested, 0, "an answered list sent no request");
+  scope.stop();
+  clearAllQueries();
+});
+
+test("lookupListItem fetches at most once for concurrent lookups", async () => {
+  const { lookupListItem } = await import(
+    "../../web/src/lib/list-item-lookup.ts"
+  );
+
+  let requested = 0;
+  const fetchList = async (id) => {
+    requested += 1;
+    await sleep(10);
+    return [{ id, name: `name-${id}` }];
+  };
+
+  for (let i = 0; i < 20; i += 1) {
+    assert.equal(
+      lookupListItem({
+        type: "Stack",
+        id: "stack-1",
+        authenticated: true,
+        fetchList,
+      }),
+      undefined,
+    );
+  }
+  await sleep(40);
+
+  const resolved = lookupListItem({
+    type: "Stack",
+    id: "stack-1",
+    authenticated: true,
+    fetchList,
+  });
+  assert.equal(resolved?.name, "name-stack-1");
+  assert.equal(requested, 1, "20 lookups collapse into one request");
+  clearAllQueries();
 });

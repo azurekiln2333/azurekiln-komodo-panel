@@ -87,6 +87,7 @@
   --chart-danger: var(--danger);
   --chart-accent: var(--accent);
   --chart-idle: var(--border-strong);
+  --chart-unknown: var(--faint);
   --chart-grid: var(--border);
   --chart-track: var(--panel-3);
 

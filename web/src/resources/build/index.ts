@@ -1,4 +1,5 @@
 import type { Component } from "vue";
+import { Hammer } from "lucide-vue-next";
 import type { Types } from "@/api/komodo-client";
 import { useListItem, useRead } from "@/lib/hooks";
 import type { RequiredResourceComponents } from "./bundle-types";
@@ -78,7 +79,7 @@ export const BuildComponents = {
   } as unknown as Component,
 
   /** The resource's own page icon. */
-  Icon: "🔨",
+  Icon: Hammer as Component,
 
   Table: BuildTable,
   State: BuildState,

@@ -6,7 +6,7 @@
  * any Swarm-specific page code.
  */
 import { computed, h, type Component, type ComputedRef } from "vue";
-import { Layers } from "lucide-vue-next";
+import { Network } from "lucide-vue-next";
 import type { SwarmListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -27,7 +27,7 @@ import { useSwarm, useFullSwarm } from "@/resources/swarm/use-swarm";
 
 const { t } = useI18n();
 
-/** The Swarm `Icon` component: a Layers glyph tinted by the Swarm's state. */
+/** The Swarm `Icon` component: a Network glyph tinted by the Swarm's state. */
 const SwarmIcon: Component = (props: {
   id?: string;
   size?: number | string;
@@ -41,7 +41,7 @@ const SwarmIcon: Component = (props: {
         ? swarmIntentionColor(swarmStateIntention(swarm.value.info.state))
         : "var(--muted)",
   );
-  return h(Layers as Component, {
+  return h(Network as Component, {
     size: props.size ?? 16,
     color: color.value,
     "stroke-width": 1.8,

@@ -118,16 +118,21 @@ const missing = computed(
   () => !!resourceType.value && !resource.value && !itemQuery.isPending.value,
 );
 
-/** The bundle's `useFull` (a ref for most bundles, a value for a few). */
-const fullLookup = computed(() => {
+/**
+ * The full resource lookup of this page's type. Created once (the page is
+ * keyed by its route path, so `type` / `id` are stable for the life of the
+ * component): calling `useFull` inside a `computed` would register a new
+ * query observer on every re-evaluation.
+ */
+const fullLookup = (() => {
   const useFull = components.value?.useFull;
   if (!useFull || !id.value) return undefined;
   return useFull(id.value) as unknown;
-});
+})();
 
 /** The full resource (config + info), when the bundle supplies it. */
 const fullResource = computed<Record<string, unknown> | undefined>(() => {
-  const raw = fullLookup.value as
+  const raw = fullLookup as
     | Record<string, unknown>
     | { value?: Record<string, unknown> }
     | undefined;
@@ -470,7 +475,12 @@ const crumbs = computed(() => [
   ...(underSettings.value
     ? [{ label: t("settings.title"), to: "/settings" }]
     : []),
-  { label: `${typeLabel.value}s`, to: listPath.value },
+  {
+    label: resourceType.value
+      ? t(`nav.${resourceType.value}`)
+      : typeLabel.value,
+    to: listPath.value,
+  },
   { label: name.value },
 ]);
 </script>
@@ -712,6 +722,7 @@ const crumbs = computed(() => [
 
 .rp-meta {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
@@ -789,6 +800,7 @@ const crumbs = computed(() => [
 
 .rp-config-fallback {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 20px 0;
 }

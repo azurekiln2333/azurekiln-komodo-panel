@@ -22,7 +22,7 @@
               class="btn btn-ghost modal-close"
               @click="close"
             >
-              ✕
+              <X :size="14" aria-hidden="true" />
             </button>
           </header>
           <div class="modal-body">
@@ -39,6 +39,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, watch } from "vue";
+import { X } from "lucide-vue-next";
 
 /**
  * A teleported, transitioned dialog: Escape and backdrop click close it,

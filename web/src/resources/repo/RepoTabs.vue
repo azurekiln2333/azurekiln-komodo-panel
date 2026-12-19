@@ -97,26 +97,25 @@ function writeStoredView(next: RepoTab) {
   }
 }
 
-const repo = computed(() => {
-  const data = useRead("GetRepo", { repo: props.id }, { refetchInterval: 30_000 })
-    .data;
-  return data.value as Types.Repo | undefined;
-});
+const repoQuery = useRead("GetRepo", { repo: props.id }, { refetchInterval: 30_000 });
+const repo = computed(
+  () => repoQuery.data.value as Types.Repo | undefined,
+);
 
 /* Linked resources probe: the Resources tab is disabled when all three
  * lists answered empty, so a remembered Resources view isn't swapped in
  * before the data is known. */
-const specific = computed(() => ({ linked_repos: [props.id] }));
+const specific = () => ({ linked_repos: [props.id] });
 const stacks = useRead("ListStacks", {
-  query: { specific: specific.value },
+  query: { specific: specific() },
   limit: 1,
 } as never).data;
 const builds = useRead("ListBuilds", {
-  query: { specific: specific.value },
+  query: { specific: specific() },
   limit: 1,
 } as never).data;
 const syncs = useRead("ListResourceSyncs", {
-  query: { specific: specific.value },
+  query: { specific: specific() },
   limit: 1,
 } as never).data;
 
@@ -162,25 +161,27 @@ function alertId(alert: Types.Alert): string {
 }
 
 /* Alerts / Updates: the recent entries targeting this Repo. */
+const alertsQuery = useRead(
+  "ListAlerts",
+  { query: { "target.type": "Repo", "target.id": props.id } as never, limit: 10 } as never,
+  { enabled: computed(() => view.value === "alerts") },
+);
 const alerts = computed(
   () =>
-    (useRead(
-      "ListAlerts",
-      { query: { "target.type": "Repo", "target.id": props.id } as never, limit: 10 } as never,
-      { enabled: computed(() => view.value === "alerts") },
-    ).data.value as Types.ListAlertsResponse | undefined)?.alerts ?? [],
+    (alertsQuery.data.value as Types.ListAlertsResponse | undefined)?.alerts ?? [],
 );
 
+const updatesQuery = useRead(
+  "ListUpdates",
+  {
+    query: getUpdateQuery({ type: "Repo", id: props.id }),
+    limit: 10,
+  } as never,
+  { enabled: computed(() => view.value === "updates") },
+);
 const updates = computed(
   () =>
-    (useRead(
-      "ListUpdates",
-      {
-        query: getUpdateQuery({ type: "Repo", id: props.id }),
-        limit: 10,
-      } as never,
-      { enabled: computed(() => view.value === "updates") },
-    ).data.value as Types.ListUpdatesResponse | undefined)?.updates ?? [],
+    (updatesQuery.data.value as Types.ListUpdatesResponse | undefined)?.updates ?? [],
 );
 </script>
 

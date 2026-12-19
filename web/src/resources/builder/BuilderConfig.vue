@@ -10,7 +10,8 @@ import ServerBuilderConfig from "./ServerBuilderConfig.vue";
 import UrlBuilderConfig from "./UrlBuilderConfig.vue";
 
 const props = defineProps<{ id: string }>();
-const type = computed(() => useFullBuilder(props.id).value?.config?.type);
+const builder = useFullBuilder(props.id);
+const type = computed(() => builder.value?.config?.type);
 </script>
 
 <template>

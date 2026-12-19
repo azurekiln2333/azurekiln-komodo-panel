@@ -15,6 +15,7 @@ import { useI18n } from "@/i18n";
 import { fmtBytes } from "@/lib/formatting";
 import ServerVersion from "../ServerVersion.vue";
 import ServerIcon from "../ServerIcon.vue";
+import StatProgressCell from "./StatProgressCell.vue";
 import { serverThresholds } from "../hooks";
 import { tr } from "../labels";
 
@@ -105,60 +106,45 @@ function onSort(sort: DataTableSort | null) {
     </template>
 
     <template #cell-Cpu="{ row }">
-      <div class="stat-cell">
-        <span
-          v-if="cpuPercent(serverAt(row)) !== undefined"
-          class="stat-value"
-          :class="
-            tone(
-              cpuPercent(serverAt(row)),
-              serverThresholds(serverAt(row)).cpuWarning,
-              serverThresholds(serverAt(row)).cpuCritical,
-            )
-          "
-        >
-          {{ cpuPercent(serverAt(row))!.toFixed(1) }}%
-        </span>
-        <span v-else class="muted">—</span>
-      </div>
+      <StatProgressCell
+        :percent="cpuPercent(serverAt(row))"
+        :tone="
+          tone(
+            cpuPercent(serverAt(row)),
+            serverThresholds(serverAt(row)).cpuWarning,
+            serverThresholds(serverAt(row)).cpuCritical,
+          )
+        "
+        :label="t('stats.cpu')"
+      />
     </template>
 
     <template #cell-Memory="{ row }">
-      <div class="stat-cell">
-        <span
-          v-if="memPercent(serverAt(row)) !== undefined"
-          class="stat-value"
-          :class="
-            tone(
-              memPercent(serverAt(row)),
-              serverThresholds(serverAt(row)).memWarning,
-              serverThresholds(serverAt(row)).memCritical,
-            )
-          "
-        >
-          {{ memPercent(serverAt(row))!.toFixed(1) }}%
-        </span>
-        <span v-else class="muted">—</span>
-      </div>
+      <StatProgressCell
+        :percent="memPercent(serverAt(row))"
+        :tone="
+          tone(
+            memPercent(serverAt(row)),
+            serverThresholds(serverAt(row)).memWarning,
+            serverThresholds(serverAt(row)).memCritical,
+          )
+        "
+        :label="t('stats.memory')"
+      />
     </template>
 
     <template #cell-Disk="{ row }">
-      <div class="stat-cell">
-        <span
-          v-if="diskPercent(serverAt(row)) !== undefined"
-          class="stat-value"
-          :class="
-            tone(
-              diskPercent(serverAt(row)),
-              serverThresholds(serverAt(row)).diskWarning,
-              serverThresholds(serverAt(row)).diskCritical,
-            )
-          "
-        >
-          {{ diskPercent(serverAt(row))!.toFixed(1) }}%
-        </span>
-        <span v-else class="muted">—</span>
-      </div>
+      <StatProgressCell
+        :percent="diskPercent(serverAt(row))"
+        :tone="
+          tone(
+            diskPercent(serverAt(row)),
+            serverThresholds(serverAt(row)).diskWarning,
+            serverThresholds(serverAt(row)).diskCritical,
+          )
+        "
+        :label="t('stats.disk')"
+      />
     </template>
 
     <template #cell-LoadAverage="{ row }">
@@ -212,26 +198,11 @@ function onSort(sort: DataTableSort | null) {
   text-decoration: underline;
 }
 
-.stat-cell {
-  display: inline-flex;
-  min-width: 62px;
-}
-
+/* The Network readout is the only plain-text stat left in this table; the
+   CPU / Memory / Disk cells carry their own scoped styles. */
 .stat-value {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-}
-
-.stat-value.ok {
-  color: var(--ok);
-}
-
-.stat-value.warn {
-  color: var(--warn);
-}
-
-.stat-value.danger {
-  color: var(--danger);
 }
 
 .load-cell {

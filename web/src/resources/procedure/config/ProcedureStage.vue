@@ -69,7 +69,7 @@
             role="menuitem"
             @click="run(() => emit('remove'))"
           >
-            ✕ {{ t("resources.procedure.removeStage") }}
+            <X :size="14" aria-hidden="true" /> {{ t("resources.procedure.removeStage") }}
           </button>
         </div>
       </div>
@@ -127,7 +127,7 @@
                 :disabled="disabled"
                 @click="removeAt(index)"
               >
-                ✕
+                <X :size="14" aria-hidden="true" />
               </button>
             </div>
           </td>
@@ -148,6 +148,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
+import { X } from "lucide-vue-next";
 import type { Types } from "@/api/komodo-client";
 import { Switch } from "@/ui";
 import { defaultEnabledExecution } from "../procedure-lib";

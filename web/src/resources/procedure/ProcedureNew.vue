@@ -71,11 +71,11 @@ const error = ref("");
 const router = useRouter();
 const invalidate = useInvalidate();
 
+const templatesQuery = useRead("ListProcedures", {
+  query: { templates: Types.TemplatesQueryBehavior.Only },
+});
 const templates = computed(
-  () =>
-    useRead("ListProcedures", {
-      query: { templates: Types.TemplatesQueryBehavior.Only },
-    }).data.value ?? [],
+  () => templatesQuery.data.value ?? [],
 );
 
 const { mutateAsync: createProcedure, isPending: creating } = useWrite(

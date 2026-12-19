@@ -63,7 +63,6 @@ export type { BatchPreview } from "./batch-preview";
 
 export {
   componentSlotEntries,
-  isIconGlyph,
 } from "./types";
 export type {
   AnyResourceQuery,
@@ -71,7 +70,6 @@ export type {
   ResourceComponent,
   ResourceComponentMap,
   ResourceComponentSlot,
-  ResourceIconGlyph,
   ResourceTypeDependent,
   UsableResource,
 } from "./types";

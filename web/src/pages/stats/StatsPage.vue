@@ -325,6 +325,24 @@ function fmtPercent(value: number | undefined): string {
   return value == null ? "—" : `${value.toFixed(1)}%`;
 }
 
+/**
+ * Colour band for a usage cell: `ok` under 75%, `warn` 75–89%, `danger` at 90%
+ * and above. Mirrors `StatBar`'s default `warnAt` / `dangerAt` so the table and
+ * the summary bars above it never disagree.
+ */
+function usageTone(percent: number | undefined): "ok" | "warn" | "danger" {
+  if (percent == null || !Number.isFinite(percent)) return "ok";
+  if (percent >= 90) return "danger";
+  if (percent >= 75) return "warn";
+  return "ok";
+}
+
+/** Keeps a bar inside its track for out-of-range readings. */
+function clampPct(percent: number | undefined): number {
+  if (percent == null || !Number.isFinite(percent)) return 0;
+  return Math.min(100, Math.max(0, percent));
+}
+
 /* The granularity picker offers the fixed Komodo timelengths. */
 const GRANULARITIES = [
   Types.Timelength.FifteenSeconds,
@@ -521,13 +539,40 @@ const granularityModel = computed({
             <StatusBadge :label="(row as ServerRow).state" />
           </template>
           <template #cell-cpu="{ row }">
-            {{ fmtPercent((row as ServerRow).cpu) }}
+            <div class="stats-usage">
+              <span class="stats-usage__value">{{ fmtPercent((row as ServerRow).cpu) }}</span>
+              <div
+                v-if="(row as ServerRow).cpu != null"
+                class="progress"
+                :class="usageTone((row as ServerRow).cpu)"
+              >
+                <i :style="{ width: clampPct((row as ServerRow).cpu) + '%' }" />
+              </div>
+            </div>
           </template>
           <template #cell-mem="{ row }">
-            {{ fmtPercent((row as ServerRow).mem) }}
+            <div class="stats-usage">
+              <span class="stats-usage__value">{{ fmtPercent((row as ServerRow).mem) }}</span>
+              <div
+                v-if="(row as ServerRow).mem != null"
+                class="progress"
+                :class="usageTone((row as ServerRow).mem)"
+              >
+                <i :style="{ width: clampPct((row as ServerRow).mem) + '%' }" />
+              </div>
+            </div>
           </template>
           <template #cell-disk="{ row }">
-            {{ fmtPercent((row as ServerRow).disk) }}
+            <div class="stats-usage">
+              <span class="stats-usage__value">{{ fmtPercent((row as ServerRow).disk) }}</span>
+              <div
+                v-if="(row as ServerRow).disk != null"
+                class="progress"
+                :class="usageTone((row as ServerRow).disk)"
+              >
+                <i :style="{ width: clampPct((row as ServerRow).disk) + '%' }" />
+              </div>
+            </div>
           </template>
           <template #cell-load="{ row }">
             {{
@@ -555,9 +600,25 @@ const granularityModel = computed({
   margin: 0;
 }
 
+/* Inline percentage + usage bar used by the comparison table's cpu/mem/disk
+ * cells. The bar reuses the global `.progress` track and tone classes so it
+ * matches the StatBars in the summary row above. */
+.stats-usage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  min-width: 96px;
+}
+
+.stats-usage__value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+}
+
 .stats-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 12px;
   align-items: stretch;
 }
@@ -578,14 +639,17 @@ const granularityModel = computed({
 
 .stats-charts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
   gap: 12px;
 }
 
 .chart-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius);

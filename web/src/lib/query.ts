@@ -96,9 +96,23 @@ export interface QueryRetryDelayFn {
 }
 
 const cache = new Map<string, QueryCacheEntry>();
+/** Global listeners (used by `useConfigCanWrite`). */
 const listeners = new Set<() => void>();
+/** Per-entry listeners: updating key A never wakes an observer of key B. */
+const entryListeners = new Map<string, Set<() => void>>();
 
-function notify() {
+function notifyEntry(hash: string) {
+  const perEntry = entryListeners.get(hash);
+  if (perEntry) {
+    for (const listener of [...perEntry]) listener();
+  }
+  for (const listener of [...listeners]) listener();
+}
+
+function notifyAll() {
+  for (const perEntry of [...entryListeners.values()]) {
+    for (const listener of [...perEntry]) listener();
+  }
   for (const listener of [...listeners]) listener();
 }
 
@@ -110,7 +124,55 @@ export function subscribeQueryCache(listener: () => void): () => void {
   };
 }
 
-function createEntry<T>(hash: string, key: QueryKey): QueryCacheEntry<T> {
+/** Subscribe to cache changes of one entry hash. */
+export function subscribeQueryEntry(hash: string, listener: () => void): () => void {
+  let set = entryListeners.get(hash);
+  if (!set) {
+    set = new Set();
+    entryListeners.set(hash, set);
+  }
+  set.add(listener);
+  return () => {
+    const current = entryListeners.get(hash);
+    if (!current) return;
+    current.delete(listener);
+    if (current.size === 0) entryListeners.delete(hash);
+  };
+}
+
+/**
+ * The cache entry for `key`, created (empty) when it doesn't exist yet.
+ * Reading `entry.data` is reactive: Vue tracks the shallowRef assignment.
+ */
+export function ensureQueryEntry<T = unknown>(key: QueryKey): QueryCacheEntry<T> {
+  const hash = hashQueryKey(key);
+  const existing = cache.get(hash) as QueryCacheEntry<T> | undefined;
+  if (existing) return existing;
+  return createEntry<T>(hash, key);
+}
+
+/**
+ * The first resource in a cached `List<Type>s` entry which satisfies
+ * `predicate`, so a lookup never triggers a request when a list the page
+ * already loaded carries the resource.
+ */
+export function findCachedListItem<T>(
+  type: string,
+  predicate: (item: T) => boolean,
+): T | undefined {
+  const prefix = `List${type}s`;
+  for (const entry of cache.values()) {
+    if (entry.key[0] !== prefix) continue;
+    if (entry.status.value !== "success") continue;
+    const data = entry.data.value as T[] | undefined;
+    if (!Array.isArray(data) || data.length === 0) continue;
+    const found = data.find((item) => predicate(item));
+    if (found !== undefined) return found;
+  }
+  return undefined;
+}
+
+export function createEntry<T>(hash: string, key: QueryKey): QueryCacheEntry<T> {
   const entry: QueryCacheEntry<T> = {
     hash,
     key,
@@ -125,6 +187,22 @@ function createEntry<T>(hash: string, key: QueryKey): QueryCacheEntry<T> {
   };
   cache.set(hash, entry as QueryCacheEntry);
   return entry;
+}
+
+/**
+ * Whether key `hash` has an observer that is currently enabled.
+ * Unobserved entries can be marked stale without triggering refetches.
+ */
+function hasEnabledObserver(hash: string): boolean {
+  for (const observer of observers) {
+    if (observer.hash !== hash) continue;
+    try {
+      if (observer.isEnabled()) return true;
+    } catch {
+      // An observer whose enabled getter throws is treated as off.
+    }
+  }
+  return false;
 }
 
 /** An entry by key, whether or not anything observes it. */
@@ -176,12 +254,15 @@ export interface FetchQueryOptions<T> {
   onError?: (error: unknown) => void;
 }
 
+/** One in-flight fetch per entry hash, shared by concurrent callers. */
+const inFlight = new Map<string, Promise<unknown>>();
+
 /**
  * Send one request into the cache for `key`. A call while the same
  * entry is already fetching joins it (`force` restarts it instead).
  * Retries are honoured with backoff before the error is stored.
  */
-export async function fetchQuery<T>(
+export function fetchQuery<T>(
   key: QueryKey,
   options: FetchQueryOptions<T>,
   force = false,
@@ -189,46 +270,59 @@ export async function fetchQuery<T>(
   const hash = hashQueryKey(key);
   let entry = cache.get(hash) as QueryCacheEntry<T> | undefined;
   if (!entry) entry = createEntry<T>(hash, key);
-  if (entry.isFetching.value && !force) return entry.data.value;
+
+  const pending = inFlight.get(hash) as Promise<T | undefined> | undefined;
+  if (pending && !force) return Promise.resolve(entry.data.value);
+  if (entry.isFetching.value && !force) {
+    return Promise.resolve(entry.data.value);
+  }
 
   entry.isFetching.value = true;
-  entry.failureReason.value = undefined;
+  if (entry.failureReason.value !== undefined) entry.failureReason.value = undefined;
 
-  for (let attempt = 0; ; attempt += 1) {
-    try {
-      const data = await options.queryFn();
-      entry.data.value = data;
-      entry.error.value = undefined;
-      entry.status.value = "success";
-      entry.failureCount.value = 0;
-      entry.failureReason.value = undefined;
-      entry.dataUpdateCount += 1;
-      entry.updatedAt = Date.now();
-      entry.isFetching.value = false;
-      notify();
-      options.onSuccess?.(data);
-      return data;
-    } catch (error) {
-      if (shouldRetry(options.retry, attempt, error)) {
-        const delay = options.retryDelay
-          ? options.retryDelay(attempt, error)
-          : Math.min(1_000 * 2 ** attempt, 15_000);
-        entry.failureCount.value = attempt + 1;
-        entry.failureReason.value = error;
-        notify();
-        await sleep(delay);
-        continue;
+  const runFetch = async (): Promise<T | undefined> => {
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        const data = await options.queryFn();
+        if (entry.data.value !== data) entry.data.value = data;
+        if (entry.error.value !== undefined) entry.error.value = undefined;
+        if (entry.status.value !== "success") entry.status.value = "success";
+        if (entry.failureCount.value !== 0) entry.failureCount.value = 0;
+        if (entry.failureReason.value !== undefined) entry.failureReason.value = undefined;
+        entry.dataUpdateCount += 1;
+        entry.updatedAt = Date.now();
+        if (entry.isFetching.value) entry.isFetching.value = false;
+        inFlight.delete(hash);
+        notifyEntry(hash);
+        options.onSuccess?.(data);
+        return data;
+      } catch (error) {
+        if (shouldRetry(options.retry, attempt, error)) {
+          const delay = options.retryDelay
+            ? options.retryDelay(attempt, error)
+            : Math.min(1_000 * 2 ** attempt, 15_000);
+          if (entry.failureCount.value !== attempt + 1) entry.failureCount.value = attempt + 1;
+          if (entry.failureReason.value !== error) entry.failureReason.value = error;
+          notifyEntry(hash);
+          await sleep(delay);
+          continue;
+        }
+        if (entry.error.value !== error) entry.error.value = error;
+        if (entry.status.value !== "error") entry.status.value = "error";
+        if (entry.failureCount.value !== attempt + 1) entry.failureCount.value = attempt + 1;
+        if (entry.failureReason.value !== error) entry.failureReason.value = error;
+        if (entry.isFetching.value) entry.isFetching.value = false;
+        inFlight.delete(hash);
+        notifyEntry(hash);
+        options.onError?.(error);
+        return undefined;
       }
-      entry.error.value = error;
-      entry.status.value = "error";
-      entry.failureCount.value = attempt + 1;
-      entry.failureReason.value = error;
-      entry.isFetching.value = false;
-      notify();
-      options.onError?.(error);
-      return undefined;
     }
-  }
+  };
+
+  const promise = runFetch();
+  inFlight.set(hash, promise as Promise<unknown>);
+  return promise;
 }
 
 // ============== OBSERVERS & POLLING ==============
@@ -352,14 +446,20 @@ export function useQuery<T>(options: UseQueryOptions<T>): UseQueryReturn<T> {
   const syncFromEntry = (entry: QueryCacheEntry<T> | undefined) => {
     if (!entry) return;
     if (entry.data.value !== undefined) {
-      data.value = entry.data.value;
+      if (data.value !== entry.data.value) data.value = entry.data.value;
       shown = entry.data.value;
     }
-    error.value = entry.error.value;
-    failureCount.value = entry.failureCount.value;
-    failureReason.value = entry.failureReason.value;
-    isFetching.value = entry.isFetching.value;
-    if (entry.status.value === "success") isPending.value = false;
+    if (error.value !== entry.error.value) error.value = entry.error.value;
+    if (failureCount.value !== entry.failureCount.value) {
+      failureCount.value = entry.failureCount.value;
+    }
+    if (failureReason.value !== entry.failureReason.value) {
+      failureReason.value = entry.failureReason.value;
+    }
+    if (isFetching.value !== entry.isFetching.value) {
+      isFetching.value = entry.isFetching.value;
+    }
+    if (entry.status.value === "success" && isPending.value) isPending.value = false;
   };
 
   const run = async (force: boolean): Promise<void> => {
@@ -406,19 +506,29 @@ export function useQuery<T>(options: UseQueryOptions<T>): UseQueryReturn<T> {
   };
   observers.add(observer);
 
-  const stopCache = subscribeQueryCache(() => {
-    if (disposed) return;
-    syncFromEntry(cache.get(activeHash) as QueryCacheEntry<T> | undefined);
-  });
+  // Per-entry subscription: only the entry this observer follows wakes it.
+  let stopCache: () => void = () => {};
+  const subscribeHash = (hash: string) => {
+    stopCache();
+    stopCache = subscribeQueryEntry(hash, () => {
+      if (disposed) return;
+      syncFromEntry(cache.get(activeHash) as QueryCacheEntry<T> | undefined);
+    });
+  };
+  subscribeHash(activeHash);
 
   const stopWatch = watch(
     readState,
-    ([hash, enabled]) => {
-      if (disposed || !enabled) {
-        if (!enabled) isFetching.value = false;
+    ([hash, enabled], previous) => {
+      if (disposed) return;
+      if (!enabled) {
+        if (isFetching.value) isFetching.value = false;
         return;
       }
-      if (hash !== activeHash) {
+      const hashChanged = hash !== activeHash;
+      const becameEnabled = previous !== undefined && previous[1] === false;
+      if (!hashChanged && !becameEnabled) return;
+      if (hashChanged) {
         // Keep the table's rows on screen through the change.
         const placeholder = options.placeholderData;
         if (placeholder === "keepPrevious") {
@@ -427,6 +537,7 @@ export function useQuery<T>(options: UseQueryOptions<T>): UseQueryReturn<T> {
           data.value = placeholder;
         }
         activeHash = hash;
+        subscribeHash(hash);
       }
       void run(true);
     },
@@ -493,12 +604,12 @@ export function invalidateQueries(...prefixes: QueryKey[]): void {
     const observer = observerFor(entry.hash);
     if (observer) {
       void observer.refresh();
-    } else {
+    } else if (!hasEnabledObserver(entry.hash)) {
       // Unobserved: marked stale so the next observation refetches.
-      entry.status.value = "pending";
+      if (entry.status.value !== "pending") entry.status.value = "pending";
+      notifyEntry(entry.hash);
     }
   }
-  notify();
 }
 
 /** Refetch observed queries, optionally only those under `prefix`. */
@@ -526,12 +637,12 @@ export function setQueryData<T>(key: QueryKey, value: T): void {
     (cache.get(hash) as QueryCacheEntry<T> | undefined) ??
     createEntry<T>(hash, key);
   entry.data.value = value;
-  entry.error.value = undefined;
-  entry.status.value = "success";
-  entry.failureCount.value = 0;
+  if (entry.error.value !== undefined) entry.error.value = undefined;
+  if (entry.status.value !== "success") entry.status.value = "success";
+  if (entry.failureCount.value !== 0) entry.failureCount.value = 0;
   entry.dataUpdateCount += 1;
   entry.updatedAt = Date.now();
-  notify();
+  notifyEntry(hash);
 }
 
 /** The keys currently cached (debugging and tests). */
@@ -542,5 +653,25 @@ export function queryCacheKeys(): QueryKey[] {
 /** Drop every query: called on user switch / sign out. */
 export function clearAllQueries(): void {
   cache.clear();
-  notify();
+  inFlight.clear();
+  notifyAll();
+}
+
+// ============== DIAGNOSTICS (tests) ==============
+
+/** Registered `useQuery` observers (regression: must stay bounded). */
+export function getObserverCountForTest(): number {
+  return observers.size;
+}
+
+/** Per-entry cache listeners currently registered. */
+export function getListenerCountForTest(): number {
+  let count = listeners.size;
+  for (const set of entryListeners.values()) count += set.size;
+  return count;
+}
+
+/** In-flight fetch promises currently tracked. */
+export function getInFlightCountForTest(): number {
+  return inFlight.size;
 }

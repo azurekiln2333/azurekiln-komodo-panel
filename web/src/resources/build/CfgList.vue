@@ -16,7 +16,7 @@
         :aria-label="t('resources.common.remove')"
         @click="remove(index)"
       >
-        ✕
+        <X :size="14" aria-hidden="true" />
       </button>
     </div>
     <button
@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import { X } from "lucide-vue-next";
 import { useResourceT } from "./use-resource-t";
 
 /**

@@ -7,6 +7,7 @@
  * `Failed`), and its only execution is `RunAction`.
  */
 import type { Component } from "vue";
+import { Play } from "lucide-vue-next";
 import type { Types } from "@/api/komodo-client";
 import { useListItem, useRead } from "@/lib/hooks";
 import ActionBatchExecutions from "./ActionBatchExecutions.vue";
@@ -93,7 +94,7 @@ export const ActionComponents = {
     },
   } as unknown as Component,
 
-  Icon: "📜",
+  Icon: Play as Component,
   New: ActionNew,
   BatchExecutions: ActionBatchExecutions,
   Table: ActionTable,
