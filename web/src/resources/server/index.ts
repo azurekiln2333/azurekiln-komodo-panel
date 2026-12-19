@@ -13,6 +13,7 @@
  */
 import type { Component } from "vue";
 import type { Types } from "@/api/komodo-client";
+import { useI18n } from "@/i18n";
 import { useListItem, useRead } from "@/lib/hooks";
 import type { RequiredResourceComponents } from "./bundle-types";
 import ServerTable from "./table/ServerTable.vue";
@@ -80,7 +81,8 @@ export * from "./executions";
  */
 const ServerDescriptionComponent = {
   setup() {
-    return () => "Connect servers for alerting, building, and deploying.";
+    const { t } = useI18n();
+    return () => t("resources.server.description");
   },
 } as unknown as Component;
 

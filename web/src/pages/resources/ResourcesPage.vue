@@ -62,14 +62,22 @@ const typeLabel = computed(() =>
     : t("resources.notFound"),
 );
 
+/**
+ * The localized plural name of the type (`Servers`, `服务器`), for the page
+ * title: proper per-locale plurals rather than a hardcoded English `s`.
+ */
+const pluralLabel = computed(() =>
+  resourceType.value
+    ? t(`nav.${resourceType.value}`)
+    : t("resources.notFound"),
+);
+
 /** The list path of this type, for breadcrumbs and the empty state. */
 const listPath = computed(() =>
   resourceType.value ? `/${usableResourcePath(resourceType.value)}` : "/",
 );
 
-useSetTitle(() =>
-  resourceType.value ? `${typeLabel.value}s` : t("resources.notFound"),
-);
+useSetTitle(() => pluralLabel.value);
 
 /** Whether the user may create this resource type. */
 const canCreate = computed(() =>
@@ -283,7 +291,7 @@ const tableProps = computed<Record<string, unknown>>(() => {
           <ResourceIcon :type="resourceType" :size="24" />
         </span>
         <div class="rp-head-text">
-          <h1 class="rp-title">{{ typeLabel }}s</h1>
+          <h1 class="rp-title">{{ pluralLabel }}</h1>
           <p v-if="descriptionComponent" class="rp-desc">
             <component :is="descriptionComponent" />
           </p>
@@ -399,6 +407,7 @@ const tableProps = computed<Record<string, unknown>>(() => {
 
 .rp-head-text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   min-width: 0;
 }
@@ -453,6 +462,7 @@ const tableProps = computed<Record<string, unknown>>(() => {
 
 .rp-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   min-width: 0;
 }

@@ -475,7 +475,12 @@ const crumbs = computed(() => [
   ...(underSettings.value
     ? [{ label: t("settings.title"), to: "/settings" }]
     : []),
-  { label: `${typeLabel.value}s`, to: listPath.value },
+  {
+    label: resourceType.value
+      ? t(`nav.${resourceType.value}`)
+      : typeLabel.value,
+    to: listPath.value,
+  },
   { label: name.value },
 ]);
 </script>
@@ -717,6 +722,7 @@ const crumbs = computed(() => [
 
 .rp-meta {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
@@ -794,6 +800,7 @@ const crumbs = computed(() => [
 
 .rp-config-fallback {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 20px 0;
 }

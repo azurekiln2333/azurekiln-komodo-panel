@@ -53,7 +53,7 @@ const diskText = computed(() => {
   return t("stats.inUse", {
     used: `${used.toFixed(1)} GB`,
     total: `${total.toFixed(1)} GB`,
-  }) + ` · ${free.toFixed(1)} GB free`;
+  }) + " · " + t("stats.freeSpace", { free: free.toFixed(1) });
 });
 
 const load = computed(() => props.stats?.load_average);
@@ -160,7 +160,7 @@ const network = computed(() => {
 .current-grid {
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   align-items: start;
 }
 
@@ -168,6 +168,7 @@ const network = computed(() => {
 .network,
 .sample {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   padding: 10px 12px;
   border: 1px solid var(--border);
