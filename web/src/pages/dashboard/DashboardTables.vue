@@ -18,11 +18,13 @@ import {
 import TagsFilter from "@/components/common/TagsFilter.vue";
 import { ResourceIcon } from "@/resources/shared/ResourceIcon.vue";
 import { ResourceLink } from "@/resources/shared/ResourceLink.vue";
+import { ResourceTags } from "@/resources/shared/ResourceTags.vue";
 import {
   DataTable,
   SearchInput,
   StatusBadge,
   type DataTableColumn,
+  type StatusTone,
 } from "@/ui";
 import NoResources from "./NoResources.vue";
 
@@ -76,6 +78,48 @@ interface Row {
   name: string;
   state?: string;
   tags: string[];
+}
+
+/**
+ * Core reports status strings in several casings (`Ok`, `running`, `NotOk`,
+ * `not_deployed`). Map them onto the dashboard's translated bucket labels plus
+ * a semantic tone, so the table reads in the active locale instead of showing
+ * raw enum values.
+ */
+const STATE_BUCKETS: Record<string, { key: string; tone: StatusTone }> = {
+  ok: { key: "dashboard.statusOk", tone: "running" },
+  healthy: { key: "dashboard.statusOk", tone: "running" },
+  notok: { key: "dashboard.statusUnhealthy", tone: "error" },
+  unhealthy: { key: "dashboard.statusUnhealthy", tone: "error" },
+  failed: { key: "dashboard.statusUnhealthy", tone: "error" },
+  dead: { key: "dashboard.statusUnhealthy", tone: "error" },
+  error: { key: "dashboard.statusUnhealthy", tone: "error" },
+  disabled: { key: "dashboard.statusDisabled", tone: "idle" },
+  running: { key: "dashboard.statusRunning", tone: "running" },
+  stopped: { key: "dashboard.statusStopped", tone: "idle" },
+  down: { key: "dashboard.statusStopped", tone: "idle" },
+  not_deployed: { key: "dashboard.statusStopped", tone: "idle" },
+  building: { key: "dashboard.statusBuilding", tone: "building" },
+  deploying: { key: "dashboard.statusBuilding", tone: "building" },
+  cloning: { key: "dashboard.statusBuilding", tone: "building" },
+  pulling: { key: "dashboard.statusBuilding", tone: "building" },
+  syncing: { key: "dashboard.statusBuilding", tone: "building" },
+  pending: { key: "Pending", tone: "warning" },
+  unknown: { key: "dashboard.statusUnknown", tone: "unknown" },
+};
+
+/** Normalise a Core status string: lowercase, strip separators for lookup. */
+function stateLookupKey(state: string): string {
+  return state.trim().toLowerCase().replace(/[-\s]+/g, "_");
+}
+
+function stateBucket(
+  state: string,
+): { label: string; tone: StatusTone } {
+  const key = stateLookupKey(state);
+  const bucket = STATE_BUCKETS[key] ?? STATE_BUCKETS[key.replace(/_/g, "")];
+  if (!bucket) return { label: state, tone: "unknown" };
+  return { label: t(bucket.key), tone: bucket.tone };
 }
 
 /** Shape a list item for `DataTable`: keep the fields the columns need. */
@@ -184,21 +228,18 @@ const sections = computed<TableSection[]>(() => {
         <template #cell-state="{ row }">
           <StatusBadge
             v-if="(row as Row).state"
-            :label="String((row as Row).state)"
+            :label="stateBucket(String((row as Row).state)).label"
+            :tone="stateBucket(String((row as Row).state)).tone"
           />
           <span v-else class="muted">—</span>
         </template>
 
         <template #cell-tags="{ row }">
-          <span class="dashboard-tables__tags">
-            <span
-              v-for="tag in (row as Row).tags"
-              :key="tag"
-              class="dashboard-tables__tag"
-            >
-              {{ tag }}
-            </span>
-          </span>
+          <ResourceTags
+            :type="section.type"
+            :id="(row as Row).id"
+            :tags="(row as Row).tags"
+          />
         </template>
       </DataTable>
     </section>
@@ -280,20 +321,6 @@ const sections = computed<TableSection[]>(() => {
 
 .dashboard-tables__all:hover {
   text-decoration: underline;
-}
-
-.dashboard-tables__tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.dashboard-tables__tag {
-  padding: 0 7px;
-  border-radius: var(--radius-xs);
-  background: var(--panel-3);
-  color: var(--muted);
-  font-size: 11px;
 }
 
 @media (prefers-reduced-motion: reduce) {

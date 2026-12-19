@@ -160,7 +160,7 @@
 
 .dt th,
 .dt td {
-  padding: 10px 12px;
+  padding: 11px 14px;
   text-align: left;
   vertical-align: middle;
   border-bottom: 1px solid var(--border);
@@ -310,8 +310,10 @@
 
 .pagination {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 4px;
+  flex-shrink: 0;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -321,7 +323,7 @@
   min-width: 30px;
   height: 30px;
   padding: 0 8px;
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-2);
@@ -418,8 +420,18 @@
   cursor: not-allowed;
 }
 
+/*
+ * Underline tabs (the default, non-segmented bar) carry NO filled background:
+ * the state is the accent text colour plus the 2px bottom bar. Only the
+ * segmented control keeps the filled `--accent-fixed` pill.
+ */
+.tabs-bar.is-segmented .tab.active {
+  background: var(--accent-fixed);
+}
+
 .tabs-bar:not(.is-segmented) .tab.active {
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
 }
 
 .tabs-bar:not(.is-segmented) .tab.active::after {
@@ -843,9 +855,9 @@ button.tag-badge:hover {
 
 .donut {
   display: grid;
-  grid-template-columns: minmax(84px, 108px) minmax(0, 1fr);
+  grid-template-columns: minmax(76px, 88px) minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
   max-width: 100%;
   container-type: inline-size;
@@ -898,14 +910,14 @@ button.tag-badge:hover {
 .donut-center .donut-total {
   color: var(--text);
   font-family: var(--mono);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .donut-center .donut-total-label {
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
 }
 
@@ -974,7 +986,7 @@ button.tag-badge:hover {
 .donut-empty {
   display: grid;
   place-items: center;
-  min-height: 84px;
+  min-height: 76px;
   color: var(--muted);
   font-size: 12.5px;
 }

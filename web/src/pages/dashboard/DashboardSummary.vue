@@ -78,11 +78,11 @@ const donutItems = computed<DonutItem[]>(() =>
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  padding: 14px;
+  padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
