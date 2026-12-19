@@ -14,7 +14,8 @@ import { useBuilder } from "./index";
 
 const props = defineProps<{ id: string }>();
 const { t } = useI18n();
-const info = computed(() => useBuilder(props.id)?.info);
+const builder = useBuilder(props.id);
+const info = computed(() => builder?.info);
 
 const serverIds = computed(() =>
   info.value?.builder_type === "Server"

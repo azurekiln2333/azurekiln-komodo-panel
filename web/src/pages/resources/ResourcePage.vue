@@ -118,16 +118,21 @@ const missing = computed(
   () => !!resourceType.value && !resource.value && !itemQuery.isPending.value,
 );
 
-/** The bundle's `useFull` (a ref for most bundles, a value for a few). */
-const fullLookup = computed(() => {
+/**
+ * The full resource lookup of this page's type. Created once (the page is
+ * keyed by its route path, so `type` / `id` are stable for the life of the
+ * component): calling `useFull` inside a `computed` would register a new
+ * query observer on every re-evaluation.
+ */
+const fullLookup = (() => {
   const useFull = components.value?.useFull;
   if (!useFull || !id.value) return undefined;
   return useFull(id.value) as unknown;
-});
+})();
 
 /** The full resource (config + info), when the bundle supplies it. */
 const fullResource = computed<Record<string, unknown> | undefined>(() => {
-  const raw = fullLookup.value as
+  const raw = fullLookup as
     | Record<string, unknown>
     | { value?: Record<string, unknown> }
     | undefined;

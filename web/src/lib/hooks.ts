@@ -50,6 +50,7 @@ import {
   termMatchesTypeKeyword,
 } from "./utils.ts";
 import { shownDraft, clearLocalDrafts, userDraftKey } from "./drafts.ts";
+import { lookupListItem } from "./list-item-lookup.ts";
 import {
   NO_GRANT,
   askedAgain,
@@ -1328,21 +1329,31 @@ export function useListItemQuery(
   });
 }
 
-/**
- * Look up a single resource list item by id (or name, with `useName`).
- * Concurrent lookups are transparently batched into a single
- * `List<Type>s` call per resource type.
- */
 export function useListItem<T extends UsableResource>(
   type: T,
   id: string | undefined,
   useName?: boolean,
   refetchInterval?: number | false,
 ): ReadResponses[`List${T}s`][number] | undefined {
-  const { data } = useListItemQuery(type, id, refetchInterval);
-  return (data.value as Types.ResourceListItem<unknown>[] | undefined)?.find(
-    (r) => (useName ? r.name === id : r.id === id),
-  ) as ReadResponses[`List${T}s`][number] | undefined;
+  return lookupListItem<Types.ResourceListItem<unknown>>({
+    type,
+    id,
+    useName,
+    refetchInterval,
+    authenticated: isAuthenticatedSync(),
+    fetchList: (wanted) => batchedListItemFetch(type, wanted),
+  }) as ReadResponses[`List${T}s`][number] | undefined;
+}
+
+/**
+ * Synchronous authenticated check for the pure lookup path: reads the
+ * same reactive refs as `useIsAuthenticated` without building a computed.
+ */
+function isAuthenticatedSync(): boolean {
+  if (isTokenDoubted.value) return false;
+  const data = getQueryData<Types.User>(USER_QUERY_KEY);
+  if (data === undefined) return false;
+  return !isRefusedToken(getQueryError(USER_QUERY_KEY));
 }
 
 export type ResourceMap = {
