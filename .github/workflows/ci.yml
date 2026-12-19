@@ -1,0 +1,201 @@
+name: Panel CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: panel-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, audit, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check server syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for source in server/*.js; do node --check "$source"; done
+      - name: Typecheck front end
+        run: npm run typecheck
+      - name: Audit Komodo API coverage
+        run: node scripts/audit-api-coverage.mjs
+      - name: Audit translations
+        run: node scripts/audit-i18n.mjs
+      - name: Test
+        run: npm test
+      - name: Build front end
+        run: npm run build
+      - name: Smoke-test the built panel on 19204
+        run: node scripts/smoke-test-19204.mjs
+
+  docker:
+    name: Build and smoke-test container image
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify deploy and source-build Compose contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -f docker-compose.yml config -q
+          docker compose -f docker-compose.yml -f docker-compose.build.yml config -q
+      - name: Build image
+        run: docker build --pull -t komodo-panel:ci .
+      - name: Report actual image size
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker image inspect komodo-panel:ci --format 'image={{.Id}} size_bytes={{.Size}} os={{.Os}} arch={{.Architecture}}'
+          bytes=$(docker image inspect komodo-panel:ci --format '{{.Size}}')
+          mib=$(awk -v bytes="$bytes" 'BEGIN { printf "%.2f", bytes / 1048576 }')
+          printf 'komodo-panel:ci image bytes=%s\n' "$bytes"
+          printf 'komodo-panel:ci image MiB=%s\n' "$mib"
+          {
+            echo '### komodo-panel:ci'
+            echo "- size: ${bytes} bytes (${mib} MiB)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Run container and probe it
+        shell: bash
+        run: |
+          set -euo pipefail
+          wait_healthy() {
+            local state
+            for _ in $(seq 1 30); do
+              state=$(docker inspect --format '{{.State.Health.Status}}' "$1")
+              if [[ "$state" == healthy ]]; then echo "$1 healthy"; return 0; fi
+              if [[ "$state" == unhealthy ]]; then break; fi
+              sleep 1
+            done
+            docker inspect --format '{{json .State.Health}}' "$1"
+            return 1
+          }
+          docker run -d --name komodo-panel-ci \
+            --health-interval=1s --health-start-period=1s \
+            -p 127.0.0.1:19204:19204 komodo-panel:ci
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:19204/panel/health > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:19204/panel/health | tee "$RUNNER_TEMP/health.json"
+          curl -fsS http://127.0.0.1:19204/panel/runtime-config | tee "$RUNNER_TEMP/runtime-config.json"
+          curl -fsS http://127.0.0.1:19204/ | grep -q '<div id="app">'
+          docker exec komodo-panel-ci sh -c 'test "$(id -u)" = 1000 && test "$(id -g)" = 1000'
+          docker exec komodo-panel-ci sh -c 'test ! -e /usr/bin/npm && test ! -e /usr/local/bin/npm && test ! -e /usr/bin/yarn && test ! -e /usr/local/bin/corepack && test ! -e /app/node_modules'
+          wait_healthy komodo-panel-ci
+          docker logs komodo-panel-ci
+          docker rm -f komodo-panel-ci
+
+  image:
+    name: Publish verified linux-amd64 image to GHCR
+    needs: [verify, docker]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: Log into GHCR with workflow token
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Resolve immutable and deployment tags
+        id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          {
+            echo "name=$image"
+            echo 'tags<<IMAGE_TAGS'
+            echo "$image:sha-${GITHUB_SHA}"
+            if [[ "$GITHUB_REF" == refs/heads/main ]]; then echo "$image:latest"; fi
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "$image:${GITHUB_REF_NAME}"; fi
+            echo IMAGE_TAGS
+          } >> "$GITHUB_OUTPUT"
+      - name: Publish only after every hosted validation gate
+        id: publish
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64
+          tags: ${{ steps.image.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Verify published digest
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+          DIGEST: ${{ steps.publish.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DIGEST" == sha256:* ]]
+          docker pull "$IMAGE@$DIGEST"
+          docker image inspect "$IMAGE@$DIGEST" --format 'image={{.Id}} size_bytes={{.Size}} os={{.Os}} arch={{.Architecture}}'
+          bytes=$(docker image inspect "$IMAGE@$DIGEST" --format '{{.Size}}')
+          mib=$(awk -v bytes="$bytes" 'BEGIN { printf "%.2f", bytes / 1048576 }')
+          docker run --rm --network none "$IMAGE@$DIGEST" sh -c 'test "$(id -u)" = 1000 && test "$(id -g)" = 1000'
+          docker run --rm --network none "$IMAGE@$DIGEST" sh -c 'test ! -e /usr/bin/npm && test ! -e /usr/local/bin/npm && test ! -e /usr/bin/yarn && test ! -e /usr/local/bin/corepack && test ! -e /app/node_modules'
+          printf 'verified image=%s@%s bytes=%s MiB=%s\n' "$IMAGE" "$DIGEST" "$bytes" "$mib"
+          {
+            echo '### Published image'
+            echo "- \`${IMAGE}@${DIGEST}\`"
+            echo "- platform: linux/amd64"
+            echo "- size: ${bytes} bytes (${mib} MiB)"
+            echo '- runtime check: UID 1000, no npm/yarn/corepack, no /app/node_modules'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Check anonymous deployment pull
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+          DIGEST: ${{ steps.publish.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          anon_config=$(mktemp -d "$RUNNER_TEMP/ghcr-anonymous-XXXXXX")
+          if DOCKER_CONFIG="$anon_config" docker pull "$IMAGE@$DIGEST" > "$RUNNER_TEMP/anon-pull.log" 2>&1; then
+            echo "- anonymous pull: passed" >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat "$RUNNER_TEMP/anon-pull.log"
+            {
+              echo '- anonymous pull: unavailable (package is private; grant public visibility'
+              echo '  under the package settings if anonymous `docker pull` is required)'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
