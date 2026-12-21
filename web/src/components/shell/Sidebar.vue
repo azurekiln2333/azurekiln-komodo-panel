@@ -136,6 +136,8 @@ function isActive(entry: NavEntry): boolean {
   return path === entry.to || path.startsWith(`${entry.to}/`);
 }
 
+const railCollapsed = computed(() => props.collapsed && !props.mobile);
+
 function onNavigate() {
   emit("navigate");
 }
@@ -184,7 +186,7 @@ function onNavigate() {
             <component :is="entry.icon" class="ak-nav-icon" :size="18" aria-hidden="true" />
             <span class="ak-nav-label">{{ entry.label }}</span>
             <span v-if="entry.count != null" class="ak-nav-count">{{ entry.count }}</span>
-            <span class="ak-nav-tip">{{ entry.label }}</span>
+            <span v-if="railCollapsed" class="ak-nav-tip" aria-hidden="true">{{ entry.label }}</span>
           </RouterLink>
         </div>
 
@@ -200,7 +202,7 @@ function onNavigate() {
           >
             <component :is="entry.icon" class="ak-nav-icon" :size="18" aria-hidden="true" />
             <span class="ak-nav-label">{{ entry.label }}</span>
-            <span class="ak-nav-tip">{{ entry.label }}</span>
+            <span v-if="railCollapsed" class="ak-nav-tip" aria-hidden="true">{{ entry.label }}</span>
           </RouterLink>
         </template>
       </template>

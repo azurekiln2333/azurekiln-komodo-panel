@@ -29,7 +29,6 @@ import {
   Loader2,
   Lock,
   LogIn,
-  Monitor,
   Moon,
   ScanLine,
   ShieldCheck,
