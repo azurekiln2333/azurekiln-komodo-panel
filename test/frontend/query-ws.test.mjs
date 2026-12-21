@@ -169,9 +169,10 @@ test("fetchQuery joins an in-flight request instead of sending another", async (
   const [a, b] = await Promise.all([run(), run()]);
   assert.equal(calls, 1, "the second call joined the first");
   assert.equal(a, "server");
-  // A joining call answers with what the entry holds at that moment,
-  // which is nothing before the first answer lands.
-  assert.equal(b, undefined);
+  // A joining call is handed the in-flight request's own answer: a second
+  // caller (`App.vue`'s `useUser` after the socket manager started one)
+  // must never get `undefined` while the request it joined succeeded.
+  assert.equal(b, "server");
 
   // force restarts even while the first is in flight.
   let forced = 0;
@@ -509,6 +510,22 @@ test("clearAllQueries drops every entry", async () => {
   assert.equal(getQueryData(["Alpha"]), undefined);
   assert.equal(getQueryDataUpdateCount(["Alpha"]), 0);
   assert.equal(getQueryStatus(["Alpha"]), "pending");
+});
+
+test("a late answer from an old session cannot displace a new request", async () => {
+  const key = ["GetUser"];
+  const old = Promise.withResolvers();
+  const current = Promise.withResolvers();
+  const first = fetchQuery(key, { queryFn: () => old.promise });
+  clearAllQueries();
+  const second = fetchQuery(key, { queryFn: () => current.promise });
+  old.resolve("previous");
+  await first;
+  const joined = fetchQuery(key, { queryFn: async () => "duplicate" });
+  current.resolve("current");
+  assert.equal(await second, "current");
+  assert.equal(await joined, "current");
+  assert.equal(getQueryData(key), "current");
 });
 
 test("after clearAllQueries an observer refetches into a fresh entry", async () => {
@@ -893,9 +910,9 @@ test("ensureQueryEntry shares entries and fetchQuery dedups concurrent callers",
   ]);
   assert.equal(calls, 1, "concurrent non-forced calls share one request");
   assert.deepEqual(first, ["x"]);
-  // A joining call answers with what the entry held at that moment.
-  assert.equal(second, undefined);
-  assert.equal(third, undefined);
+  // Every joiner is handed the shared request's answer.
+  assert.deepEqual(second, ["x"]);
+  assert.deepEqual(third, ["x"]);
   assert.deepEqual(one.data.value, ["x"]);
 });
 
