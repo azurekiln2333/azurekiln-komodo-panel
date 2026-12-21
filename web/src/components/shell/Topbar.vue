@@ -146,6 +146,17 @@ const ToggleIcon = computed(() => {
 
 <style scoped>
 @media (max-width: 767px) {
+  .ak-topbar {
+    flex-basis: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ak-topbar-end {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
   .hide-sm {
     display: none;
   }
