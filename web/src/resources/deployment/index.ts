@@ -9,7 +9,7 @@ import { computed, h, type Component, type ComputedRef } from "vue";
 import { Rocket } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { DeploymentListItem } from "@/api/komodo-client/types";
-import { useRead } from "@/lib/hooks";
+import { useListItem, useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import type { RequiredResourceComponents } from "@/resources/deployment/bundle-types";
 import { deploymentStateIntention, deploymentIntentionColor } from "@/resources/deployment/deployment-color";
@@ -40,18 +40,14 @@ const DeploymentIcon: Component = (props: {
   size?: number | string;
   noColor?: boolean;
 }) => {
-  const deployment = useDeployment(props.id);
-  const color = computed(() => {
-    if (props.noColor) return undefined;
-    const info = deployment.value?.info;
-    if (!info?.state) return "var(--muted)";
-    return deploymentIntentionColor(
-      deploymentStateIntention(info.state, info.update_available),
-    );
-  });
+  const info = useListItem("Deployment", props.id)?.info;
   return h(Rocket, {
     size: typeof props.size === "number" ? props.size : 16,
-    color: color.value,
+    color: props.noColor
+      ? undefined
+      : info?.state
+        ? deploymentIntentionColor(deploymentStateIntention(info.state, info.update_available))
+        : "var(--muted)",
     "stroke-width": 1.8,
   });
 };

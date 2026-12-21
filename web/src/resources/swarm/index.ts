@@ -8,7 +8,7 @@
 import { computed, h, type Component, type ComputedRef } from "vue";
 import { Network } from "@/ui/ak-icons";
 import type { SwarmListItem } from "@/api/komodo-client/types";
-import { useRead } from "@/lib/hooks";
+import { useListItem, useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import type { RequiredResourceComponents } from "@/resources/shared/types";
 import SwarmTable from "@/resources/swarm/SwarmTable.vue";
@@ -33,17 +33,12 @@ const SwarmIcon: Component = (props: {
   size?: number | string;
   noColor?: boolean;
 }) => {
-  const swarm = useSwarm(props.id);
-  const color = computed(() =>
-    props.noColor
-      ? undefined
-      : swarm.value?.info.state
-        ? swarmIntentionColor(swarmStateIntention(swarm.value.info.state))
-        : "var(--muted)",
-  );
+  const state = useListItem("Swarm", props.id)?.info.state;
   return h(Network as Component, {
     size: props.size ?? 16,
-    color: color.value,
+    color: props.noColor
+      ? undefined
+      : state ? swarmIntentionColor(swarmStateIntention(state)) : "var(--muted)",
     "stroke-width": 1.8,
   });
 };

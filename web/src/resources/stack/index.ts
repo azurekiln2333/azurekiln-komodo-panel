@@ -9,7 +9,7 @@
 import { computed, h, type Component } from "vue";
 import { Layers } from "@/ui/ak-icons";
 import type { StackListItem } from "@/api/komodo-client/types";
-import { useRead } from "@/lib/hooks";
+import { useListItem, useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import StackTable from "@/resources/stack/StackTable.vue";
 import StackTabs from "@/resources/stack/StackTabs.vue";
@@ -41,9 +41,9 @@ const { t } = useI18n();
 
 /** The Stack `Icon` component: a Layers glyph tinted by the Stack's state. */
 const StackIcon: Component = (props: { id?: string; size?: number | string }) => {
-  const stack = useStackListItem(props.id ?? "");
-  const color = computed(() => {
-    const state = stack.value?.info.state;
+  const stack = useListItem("Stack", props.id) ?? useListItem("Stack", props.id, true);
+  const color = () => {
+    const state = stack?.info.state;
     switch (state) {
       case "running":
         return "var(--ok)";
@@ -58,10 +58,10 @@ const StackIcon: Component = (props: { id?: string; size?: number | string }) =>
       default:
         return "var(--muted)";
     }
-  });
+  };
   return h(Layers, {
     size: typeof props.size === "number" ? props.size : 16,
-    color: color.value,
+    color: color(),
     "stroke-width": 1.8,
   });
 };
