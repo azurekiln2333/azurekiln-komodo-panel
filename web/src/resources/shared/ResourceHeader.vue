@@ -10,7 +10,7 @@
  * `useResourceLinks`.
  */
 import { computed } from "vue";
-import { Link2 } from "lucide-vue-next";
+import { Link2 } from "@/ui/ak-icons";
 import type { UsableResource } from "@/lib/targets";
 import { usePermissions } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -83,7 +83,7 @@ const tags = computed(() => full.value?.tags ?? []);
       </ul>
 
       <div class="resource-header-tags">
-        <span v-if="!tags.length" class="small muted">
+        <span v-if="!tags.length" class="ak-small ak-muted">
           {{ t("resources.sectionTags") }}:
         </span>
         <ResourceTags

@@ -20,13 +20,13 @@
     <button
       v-if="!disabled"
       type="button"
-      class="btn btn-ghost procedure-add-stage"
+      class="ak-btn is-ghost procedure-add-stage"
       @click="insertStage(stages.length)"
     >
       + {{ t("resources.procedure.addStage") }}
     </button>
 
-    <p v-if="!stages.length" class="muted">
+    <p v-if="!stages.length" class="ak-muted">
       {{ t("resources.procedure.noStages") }}
     </p>
   </div>

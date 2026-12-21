@@ -8,7 +8,7 @@
  * Stats tab never disagree.
  */
 import { computed, ref } from "vue";
-import { HardDrive } from "lucide-vue-next";
+import { HardDrive } from "@/ui/ak-icons";
 import { StatBar } from "@/ui";
 import { useI18n } from "@/i18n";
 import { fmtPercent } from "@/lib/formatting";
@@ -73,13 +73,13 @@ const detail = computed(() => {
 
       <ul v-if="disks.length" class="server-info-disks">
         <li v-for="disk in disks" :key="disk.mount">
-          <span class="mono mount">{{ disk.mount }}</span>
-          <span class="muted">
+          <span class="ak-mono mount">{{ disk.mount }}</span>
+          <span class="ak-muted">
             {{ fmtPercent(usagePercent(disk.used_gb, disk.total_gb), 1) }}
           </span>
         </li>
       </ul>
-      <p v-else class="muted small">{{ t("common.empty") }}</p>
+      <p v-else class="ak-muted ak-small">{{ t("common.empty") }}</p>
     </span>
   </span>
 </template>

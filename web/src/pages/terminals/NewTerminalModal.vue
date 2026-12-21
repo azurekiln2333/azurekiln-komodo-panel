@@ -12,7 +12,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { Terminal as TerminalIcon } from "lucide-vue-next";
+import { Terminal as TerminalIcon } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useRead, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
@@ -220,7 +220,7 @@ function onModeChange(next: Types.ContainerTerminalMode) {
   >
     <div class="new-terminal-form">
       <FormField :label="t('terminals.type')">
-        <select v-model="type" class="select">
+        <select v-model="type" class="ak-select">
           <option v-for="item in TERMINAL_TYPES" :key="item" :value="item">
             {{ t(`terminals.${item.toLowerCase()}`) }}
           </option>
@@ -248,7 +248,7 @@ function onModeChange(next: Types.ContainerTerminalMode) {
           />
         </FormField>
         <FormField :label="t('terminals.container')">
-          <select v-model="container" class="select">
+          <select v-model="container" class="ak-select">
             <option value="">—</option>
             <option
               v-for="item in containerOptions"
@@ -271,7 +271,7 @@ function onModeChange(next: Types.ContainerTerminalMode) {
           />
         </FormField>
         <FormField :label="t('terminals.service')">
-          <select v-model="service" class="select">
+          <select v-model="service" class="ak-select">
             <option value="">—</option>
             <option
               v-for="item in stackServiceOptions"
@@ -298,7 +298,7 @@ function onModeChange(next: Types.ContainerTerminalMode) {
       <FormField :label="t('terminals.name')">
         <input
           v-model="name"
-          class="input"
+          class="ak-input"
           type="text"
           autocomplete="off"
           spellcheck="false"
@@ -309,7 +309,7 @@ function onModeChange(next: Types.ContainerTerminalMode) {
       <FormField v-if="showMode" :label="t('terminals.mode')">
         <select
           :value="mode"
-          class="select"
+          class="ak-select"
           @change="onModeChange(($event.target as HTMLSelectElement).value as Types.ContainerTerminalMode)"
         >
           <option value="exec">exec</option>
@@ -320,7 +320,7 @@ function onModeChange(next: Types.ContainerTerminalMode) {
       <FormField v-if="showCommand" :label="t('terminals.initPrompt')" :hint="t('terminals.initPromptHint')">
         <input
           v-model="command"
-          class="input mono"
+          class="ak-input ak-mono"
           type="text"
           autocomplete="off"
           spellcheck="false"

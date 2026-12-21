@@ -1,12 +1,14 @@
 <script setup lang="ts">
 /**
- * Search field with the magnifier affordance and a clear button.
+ * Search field with the magnifier affordance and a clear button. Built on
+ * `@azurekiln/webui`'s `.ak-search` / `.ak-search-icon` / `.ak-input`.
  *
  * `v-model:value` is the debounced value the caller filters on; `modelValue`
  * updates on every keystroke. Keeping both means a page can show a spinner
  * while the input already reflects the typed text.
  */
 import { useI18n } from "@/i18n";
+import { Search, X } from "@/ui/ak-icons";
 
 withDefaults(
   defineProps<{
@@ -43,22 +45,11 @@ function onEnter() {
 </script>
 
 <template>
-  <div class="input-wrap has-leading search-input">
-    <svg
-      class="leading-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.2-3.2" />
-    </svg>
+  <div class="ak-search ak-search-input">
+    <Search class="ak-search-icon" :size="16" aria-hidden="true" />
 
     <input
-      class="input"
+      class="ak-input"
       type="search"
       :value="modelValue"
       :placeholder="placeholder"
@@ -72,33 +63,24 @@ function onEnter() {
 
     <button
       v-if="clearable && modelValue"
-      class="icon-btn"
+      class="ak-icon-btn is-sm"
       type="button"
       :aria-label="t('common.clear')"
       :title="t('common.clear')"
       @click="clear"
     >
-      <svg
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      >
-        <path d="M18 6 6 18M6 6l12 12" />
-      </svg>
+      <X :size="14" aria-hidden="true" />
     </button>
   </div>
 </template>
 
 <style scoped>
-.search-input {
+.ak-search-input {
   max-width: 360px;
 }
 
 @media (max-width: 767px) {
-  .search-input {
+  .ak-search-input {
     max-width: none;
   }
 }

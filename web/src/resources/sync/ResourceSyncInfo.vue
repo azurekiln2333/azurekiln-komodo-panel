@@ -106,7 +106,7 @@ async function initializeFile(file: Types.SyncFileContents) {
       :key="`err-${keyOf(error)}`"
       :title="error.path"
     >
-      <p v-if="error.resource_path" class="muted">
+      <p v-if="error.resource_path" class="ak-muted">
         {{ t("Folder: {path}", { path: error.resource_path }) }}
       </p>
       <template #actions>
@@ -123,7 +123,7 @@ async function initializeFile(file: Types.SyncFileContents) {
       :key="`file-${keyOf(file)}`"
       :title="file.path"
     >
-      <p v-if="file.resource_path" class="muted">
+      <p v-if="file.resource_path" class="ak-muted">
         {{ t("Folder: {path}", { path: file.resource_path }) }}
       </p>
       <template #actions>
@@ -147,7 +147,7 @@ async function initializeFile(file: Types.SyncFileContents) {
         </template>
         <button
           type="button"
-          class="btn ghost sm"
+          class="ak-btn is-ghost is-sm"
           :aria-expanded="isShown(keyOf(file))"
           :aria-label="isShown(keyOf(file)) ? t('Collapse') : t('Expand')"
           @click="toggleShown(keyOf(file))"
@@ -171,7 +171,7 @@ async function initializeFile(file: Types.SyncFileContents) {
       />
     </SectionCard>
 
-    <p v-if="remoteContents.length === 0 && remoteErrors.length === 0" class="muted">
+    <p v-if="remoteContents.length === 0 && remoteErrors.length === 0" class="ak-muted">
       {{
         filesOnHost
           ? t("No files have been read from the host yet.")

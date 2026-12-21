@@ -17,10 +17,10 @@
     "test": "node --test test/server/*.test.mjs test/frontend/*.test.mjs"
   },
   "dependencies": {
+    "@azurekiln/webui": "https://github.com/azurekiln2333/azurekiln-webui/releases/download/v0.2.0/azurekiln-webui-0.2.0.tgz",
     "@xterm/addon-fit": "^0.10.0",
     "@xterm/xterm": "^5.5.0",
     "ansi-to-html": "^0.7.2",
-    "lucide-vue-next": "^0.511.0",
     "mogh_auth_client": "^12.1.0",
     "mogh_supporter": "^7.0.0",
     "monaco-editor": "^0.52.2",

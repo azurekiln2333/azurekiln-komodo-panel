@@ -3,7 +3,7 @@
  * Marks a resource created from a template. Ported from
  * `komodo-main/ui/src/components/template-marker.tsx`.
  */
-import { LayoutTemplate } from "lucide-vue-next";
+import { LayoutTemplate } from "@/ui/ak-icons";
 import type { UsableResource } from "@/lib/targets";
 import { useI18n } from "@/i18n";
 

@@ -13,7 +13,7 @@
  * `komodo-main/ui/src/resources/deployment/index.tsx`.
  */
 import { computed, ref } from "vue";
-import { ChevronDown } from "lucide-vue-next";
+import { ChevronDown } from "@/ui/ak-icons";
 import { useExecute, useInvalidate, useWrite } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { Button, ConfirmModal } from "@/ui";
@@ -183,7 +183,7 @@ const triggerLabel = computed(() =>
         {{ triggerLabel }}
       </Button>
 
-      <Transition name="dropdown-pop">
+      <Transition name="ak-dropdown-pop">
         <div v-if="menuOpen" class="deploy-batch__menu" role="menu">
           <button
             v-for="action in ACTIONS"
@@ -201,7 +201,7 @@ const triggerLabel = computed(() =>
       </Transition>
     </div>
 
-    <Transition name="fade">
+    <Transition name="ak-fade">
       <span v-if="results" class="deploy-batch__result small">
         {{
           results.failed
@@ -250,7 +250,7 @@ const triggerLabel = computed(() =>
   background: var(--panel);
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(12, 20, 33, 0.14);
+  box-shadow: var(--ak-shadow-pop);
 }
 
 .deploy-batch__item {

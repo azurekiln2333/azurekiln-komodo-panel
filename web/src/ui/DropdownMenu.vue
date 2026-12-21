@@ -1,6 +1,9 @@
 <script setup lang="ts">
 /**
- * Anchored dropdown menu with `<Transition name="dropdown-pop">`.
+ * Anchored dropdown menu with `<Transition name="ak-dropdown-pop">`.
+ *
+ * Styling comes from `@azurekiln/webui`: `.ak-menu-wrap`, `.ak-menu`,
+ * `.ak-menu-item` and `.ak-menu-divider`.
  *
  * Closes on outside pointer-down, Escape, or item activation; restores focus
  * to the trigger on Escape. `items` are declarative, but a default slot is
@@ -97,15 +100,15 @@ defineExpose({ open, close, toggle });
 </script>
 
 <template>
-  <div ref="wrap" class="dd-wrap">
-    <span ref="trigger" class="dd-trigger">
+  <div ref="wrap" class="ak-menu-wrap">
+    <span ref="trigger" class="ak-menu-trigger">
       <slot
         name="trigger"
         :open="open"
         :toggle="toggle"
       >
         <button
-          class="btn"
+          class="ak-btn is-secondary"
           type="button"
           :disabled="disabled"
           :aria-haspopup="true"
@@ -118,10 +121,10 @@ defineExpose({ open, close, toggle });
       </slot>
     </span>
 
-    <Transition name="dropdown-pop">
+    <Transition name="ak-dropdown-pop">
       <div
         v-if="open"
-        class="dd-menu"
+        class="ak-menu"
         :class="{ 'is-left': left }"
         role="menu"
         @keydown.esc="close(true)"
@@ -130,18 +133,18 @@ defineExpose({ open, close, toggle });
 
         <template v-if="items?.length">
           <template v-for="item in items" :key="item.key">
-            <hr v-if="item.separated" class="dd-sep" />
+            <hr v-if="item.separated" class="ak-menu-divider" />
             <button
-              class="dd-item"
-              :class="{ danger: item.danger }"
+              class="ak-menu-item"
+              :class="{ 'is-danger': item.danger }"
               type="button"
               role="menuitem"
               :disabled="item.disabled"
               @click="choose(item)"
             >
               <slot name="item-icon" :item="item" />
-              <span class="grow">{{ item.label }}</span>
-              <span v-if="item.hint" class="kbd">{{ item.hint }}</span>
+              <span class="ak-grow">{{ item.label }}</span>
+              <span v-if="item.hint" class="ak-kbd">{{ item.hint }}</span>
             </button>
           </template>
         </template>
@@ -151,7 +154,7 @@ defineExpose({ open, close, toggle });
 </template>
 
 <style scoped>
-.dd-trigger {
+.ak-menu-trigger {
   display: inline-flex;
   min-width: 0;
 }

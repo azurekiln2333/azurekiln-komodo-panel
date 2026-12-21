@@ -22,10 +22,10 @@ withDefaults(
 <template>
   <span
     v-if="!hideWhenEmpty || value"
-    class="copy-text"
+    class="ak-copy-text"
     :style="maxWidth ? { maxWidth } : undefined"
   >
-    <span class="copy-text-value" :class="{ truncate }">{{ value }}</span>
+    <span class="ak-copy-text-value" :class="{ 'ak-truncate': truncate }">{{ value }}</span>
     <CopyButton :content="value" size="sm" />
   </span>
 </template>

@@ -1,10 +1,10 @@
 <template>
-  <div v-if="label || $slots.default" class="field">
-    <label v-if="label" class="field-label" :for="id">{{ label }}</label>
+  <div v-if="label || $slots.default" class="ak-field">
+    <label v-if="label" class="ak-label" :for="id">{{ label }}</label>
     <textarea
       v-if="multiline"
       :id="id"
-      class="field-input field-textarea"
+      class="ak-textarea"
       :value="modelValue"
       :placeholder="placeholder"
       :disabled="disabled"
@@ -16,7 +16,7 @@
     <input
       v-else
       :id="id"
-      class="field-input"
+      class="ak-input"
       :type="type"
       :value="modelValue"
       :placeholder="placeholder"
@@ -24,7 +24,7 @@
       :readonly="readonly"
       @input="onInput"
     />
-    <p v-if="hint" class="field-hint">{{ hint }}</p>
+    <p v-if="hint" class="ak-hint">{{ hint }}</p>
   </div>
 </template>
 

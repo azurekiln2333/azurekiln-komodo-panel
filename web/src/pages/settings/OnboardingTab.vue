@@ -145,7 +145,7 @@ function askDelete(key: Types.OnboardingKey) {
       <DataTable :rows="rows" :columns="columns" row-key="public_key" :empty-text="t('common.empty')">
         <template #cell-name="{ row }">
           <input
-            class="input"
+            class="ak-input"
             :value="nameEdits[String(row.public_key ?? '')] ?? row.name ?? ''"
             @input="(e: Event) => { const k = keyOf(row); nameEdits[k.public_key] = (e.target as HTMLInputElement).value; }"
             @blur="onNameBlur(keyOf(row))"
@@ -187,7 +187,7 @@ function askDelete(key: Types.OnboardingKey) {
           />
         </template>
         <template #cell-expires="{ row }">
-          <span class="pill" :class="expiryBadge(keyOf(row)) === 'expired' ? 'danger' : expiryBadge(keyOf(row)) === 'active' ? 'accent' : ''">
+          <span class="ak-badge" :class="expiryBadge(keyOf(row)) === 'expired' ? 'danger' : expiryBadge(keyOf(row)) === 'active' ? 'accent' : ''">
             {{ row.expires ? fmtDateWithMinutes(new Date(Number(row.expires))) : t("settings.onboard.never") }}
           </span>
         </template>
@@ -206,10 +206,10 @@ function askDelete(key: Types.OnboardingKey) {
 
     <Modal :open="createOpen" :title="t('settings.onboard.newKey')" @update:open="(v: boolean) => (createOpen = v)">
       <FormField :label="t('settings.onboard.name')">
-        <input v-model="name" class="input" :placeholder="t('settings.onboard.optional')" />
+        <input v-model="name" class="ak-input" :placeholder="t('settings.onboard.optional')" />
       </FormField>
       <FormField :label="t('settings.onboard.preExistingKey')" :hint="t('settings.onboard.preExistingKeyHint')">
-        <input v-model="privateKey" class="input" type="password" :placeholder="t('settings.onboard.optional')" />
+        <input v-model="privateKey" class="ak-input" type="password" :placeholder="t('settings.onboard.optional')" />
       </FormField>
       <ExpirySelect :options="expiryOptions" :model-value="expires" @update:model-value="(v: number | null) => (expires = v)" />
       <FormField :label="t('settings.onboard.privileged')">
@@ -225,7 +225,7 @@ function askDelete(key: Types.OnboardingKey) {
     </Modal>
 
     <Modal :open="created" :title="t('settings.onboard.keyCreated')" @update:open="(v: boolean) => { if (!v) closeCreated(); }">
-      <p class="muted">{{ t("settings.onboard.revealMessage") }}</p>
+      <p class="ak-muted">{{ t("settings.onboard.revealMessage") }}</p>
       <RevealOnce :value="createdPrivateKey" />
       <template #footer>
         <Button primary @click="closeCreated">{{ t("common.done") }}</Button>

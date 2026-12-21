@@ -58,7 +58,7 @@ const lastSync = computed(() => {
         <div class="resource-sync-header__meta">
           <StatusBadge :label="t(sync?.info?.state ?? 'Unknown')" :tone="tone" />
           <FileSource :info="sync?.info" />
-          <span class="muted">{{ t("Last sync") }}: {{ lastSync }}</span>
+          <span class="ak-muted">{{ t("Last sync") }}: {{ lastSync }}</span>
         </div>
       </div>
     </div>

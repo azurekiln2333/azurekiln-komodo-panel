@@ -10,7 +10,7 @@
  */
 import { computed, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
-import { Terminal as TerminalIcon, X, Zap } from "lucide-vue-next";
+import { Terminal as TerminalIcon, X, Zap } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useRead,
@@ -121,7 +121,7 @@ function refreshList() {
     </template>
 
     <div class="terminals-toolbar">
-      <div class="input-wrap has-leading">
+      <div class="ak-input-wrap has-leading">
         <svg
           class="leading-icon"
           viewBox="0 0 24 24"
@@ -136,7 +136,7 @@ function refreshList() {
         </svg>
         <input
           :value="search"
-          class="input"
+          class="ak-input"
           type="search"
           :placeholder="t('common.searchPlaceholder')"
           @input="setSearch(($event.target as HTMLInputElement).value)"
@@ -144,7 +144,7 @@ function refreshList() {
         <button
           v-if="search"
           type="button"
-          class="icon-btn sm"
+          class="ak-icon-btn is-sm"
           :aria-label="t('common.clear')"
           @click="setSearch('')"
         >
@@ -191,19 +191,19 @@ function refreshList() {
       </template>
 
       <template #cell-command="{ row }">
-        <span class="mono small">
+        <span class="ak-mono ak-small">
           {{ (row as unknown as Types.Terminal).command }}
         </span>
       </template>
 
       <template #cell-stored_size_kb="{ row }">
-        <span class="mono small">
+        <span class="ak-mono ak-small">
           {{ Math.round((row as unknown as Types.Terminal).stored_size_kb) }} KiB
         </span>
       </template>
 
       <template #cell-created_at="{ row }">
-        <span class="small">
+        <span class="ak-small">
           {{
             fmtDateWithMinutes(
               Number((row as unknown as Types.Terminal).created_at),
@@ -247,7 +247,7 @@ function refreshList() {
   gap: 10px;
 }
 
-.terminals-toolbar .input-wrap {
+.terminals-toolbar .ak-input-wrap {
   min-width: 220px;
   flex: 0 1 320px;
 }

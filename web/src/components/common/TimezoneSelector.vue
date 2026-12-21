@@ -154,7 +154,7 @@ function onChange(event: Event) {
 <template>
   <select
     :id="id"
-    class="select timezone-select"
+    class="ak-select timezone-select"
     :value="timezone"
     :disabled="disabled"
     :aria-label="t('timezone.label')"

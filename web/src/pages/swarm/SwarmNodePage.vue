@@ -11,7 +11,7 @@
  */
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
-import { Braces, ListTodo, Pencil } from "lucide-vue-next";
+import { Braces, ListTodo, Pencil } from "@/ui/ak-icons";
 import { useRead, useSetTitle } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { PageFrame, PageGuard, StatusBadge, Tabs, type StatusTone, type TabItem } from "@/ui";
@@ -115,7 +115,7 @@ const loadError = computed(() =>
 
         <Tabs v-model:value="tab" :tabs="tabs" />
 
-        <Transition name="tab-fade" mode="out-in">
+        <Transition name="ak-tab-fade" mode="out-in">
           <div :key="tab" class="swarm-node__panel">
             <SwarmTasksSection
               v-if="tab === 'Tasks'"

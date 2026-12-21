@@ -9,7 +9,7 @@
  * focusable button so it is reachable from the keyboard too.
  */
 import { computed } from "vue";
-import { Globe } from "lucide-vue-next";
+import { Globe } from "@/ui/ak-icons";
 import { CopyButton } from "@/ui";
 import { useI18n } from "@/i18n";
 import { useServer } from "../hooks";
@@ -26,7 +26,7 @@ const publicIp = computed(() => server.value?.info.public_ip);
 <template>
   <span class="server-info-badge">
     <Globe :size="14" aria-hidden="true" />
-    <span :class="{ mono: !!publicIp }">
+    <span :class="{ 'ak-mono': !!publicIp }">
       {{ publicIp || tr("common.unknown") }}
     </span>
     <CopyButton
@@ -47,7 +47,7 @@ const publicIp = computed(() => server.value?.info.public_ip);
   font-size: 12px;
 }
 
-.mono {
+.ak-mono {
   font-family: var(--mono);
 }
 </style>

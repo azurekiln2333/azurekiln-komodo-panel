@@ -16,11 +16,11 @@
       </template>
 
       <template #cell-server="{ row }">
-        <span class="small">{{ rowOf(row).info.server_name || rowOf(row).info.server_id || "—" }}</span>
+        <span class="ak-small">{{ rowOf(row).info.server_name || rowOf(row).info.server_id || "—" }}</span>
       </template>
 
       <template #cell-builder="{ row }">
-        <span class="small">{{ rowOf(row).info.builder_name || rowOf(row).info.builder_id || "—" }}</span>
+        <span class="ak-small">{{ rowOf(row).info.builder_name || rowOf(row).info.builder_id || "—" }}</span>
       </template>
 
       <template #cell-repo="{ row }">
@@ -33,11 +33,11 @@
         >
           {{ rowOf(row).info.repo }}
         </a>
-        <span v-else class="small">{{ rowOf(row).info.repo || "—" }}</span>
+        <span v-else class="ak-small">{{ rowOf(row).info.repo || "—" }}</span>
       </template>
 
       <template #cell-branch="{ row }">
-        <code class="small">{{ rowOf(row).info.branch || "—" }}</code>
+        <code class="ak-small">{{ rowOf(row).info.branch || "—" }}</code>
       </template>
 
       <template #cell-hash="{ row }">

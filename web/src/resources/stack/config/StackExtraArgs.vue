@@ -86,7 +86,7 @@ function addSuggestion(suggestion: string) {
     <div v-if="values.length" class="stack-list-field__rows">
       <div v-for="(value, index) in values" :key="index" class="stack-list-field__row">
         <input
-          class="input mono"
+          class="ak-input ak-mono"
           type="text"
           :value="value"
           :placeholder="placeholder"
@@ -96,7 +96,7 @@ function addSuggestion(suggestion: string) {
           @input="setAt(index, ($event.target as HTMLInputElement).value)"
         />
         <IconButton v-if="!disabled" :label="t('common.remove')" danger @click="removeAt(index)">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </IconButton>
@@ -106,7 +106,7 @@ function addSuggestion(suggestion: string) {
     <div v-if="!disabled" class="stack-list-field__actions">
       <Button size="sm" variant="ghost" @click="add">
         <template #icon-left>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
         </template>
@@ -123,7 +123,7 @@ function addSuggestion(suggestion: string) {
             :key="suggestion"
             type="button"
             role="menuitem"
-            class="dd-item"
+            class="ak-menu-item"
             @click="addSuggestion(suggestion)"
           >
             {{ suggestion }}
@@ -166,7 +166,7 @@ function addSuggestion(suggestion: string) {
   gap: 6px;
 }
 
-.stack-list-field__row .input {
+.stack-list-field__row .ak-input {
   flex: 1 1 220px;
   min-width: 0;
 }

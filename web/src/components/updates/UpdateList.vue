@@ -68,7 +68,7 @@ const hasNextPage = computed(
 
 <template>
   <div class="update-list">
-    <div v-if="props.loading && !rows.length" class="update-list-loading muted small">
+    <div v-if="props.loading && !rows.length" class="update-list-loading ak-muted ak-small">
       {{ t("common.loading") }}
     </div>
 
@@ -82,7 +82,7 @@ const hasNextPage = computed(
       @open="emit('open', $event)"
     />
 
-    <div v-if="!rows.length && !props.loading" class="update-list-empty muted small">
+    <div v-if="!rows.length && !props.loading" class="update-list-empty ak-muted ak-small">
       {{ t("updates.noUpdates") }}
     </div>
 

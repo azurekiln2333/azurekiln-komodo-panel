@@ -13,7 +13,7 @@
           <ResourceLink type="Deployment" :id="(row as DeploymentRow).id" />
         </template>
         <template #cell-state="{ row }">
-          <span class="small">{{ (row as DeploymentRow).state }}</span>
+          <span class="ak-small">{{ (row as DeploymentRow).state }}</span>
         </template>
       </DataTable>
     </CfgGroup>

@@ -10,7 +10,7 @@
  */
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { HardDrive, Info, Trash2 } from "lucide-vue-next";
+import { HardDrive, Info, Trash2 } from "@/ui/ak-icons";
 import { useExecute, usePermissions, useRead, useSetTitle } from "@/lib/hooks";
 import { fmtBytes } from "@/lib/formatting";
 import { useI18n } from "@/i18n";
@@ -230,7 +230,7 @@ const crumbs = computed(() => [
           </span>
         </div>
 
-        <p class="small muted">
+        <p class="ak-small ak-muted">
           {{ unused ? tx("unusedHint") : inUse ? tx("usedHint") : "" }}
         </p>
       </header>
@@ -264,10 +264,10 @@ const crumbs = computed(() => [
             :empty-title="tx('noData')"
           >
             <template #cell-mountpoint="{ row }">
-              <span class="mono">{{ row.mountpoint }}</span>
+              <span class="ak-mono">{{ row.mountpoint }}</span>
             </template>
             <template #cell-created="{ row }">
-              <span class="mono muted">{{ row.created }}</span>
+              <span class="ak-mono ak-muted">{{ row.created }}</span>
             </template>
           </DataTable>
         </SectionCard>
@@ -293,7 +293,7 @@ const crumbs = computed(() => [
               <StatusBadge :label="String(row.state ?? '')" />
             </template>
             <template #cell-image="{ row }">
-              <span class="mono muted">{{ row.image }}</span>
+              <span class="ak-mono ak-muted">{{ row.image }}</span>
             </template>
           </DataTable>
         </SectionCard>

@@ -115,7 +115,7 @@ function addSuggestion(suggestion: string) {
         class="extra-args__row"
       >
         <input
-          class="input mono"
+          class="ak-input ak-mono"
           type="text"
           :value="row"
           :placeholder="placeholder"
@@ -127,7 +127,7 @@ function addSuggestion(suggestion: string) {
         />
         <button
           v-if="!disabled"
-          class="icon-btn danger"
+          class="ak-icon-btn is-danger"
           type="button"
           :aria-label="t('common.remove')"
           :title="t('common.remove')"
@@ -149,7 +149,7 @@ function addSuggestion(suggestion: string) {
     </div>
 
     <div v-if="!disabled" class="extra-args__actions">
-      <button class="btn sm add-arg-btn" type="button" @click="add">
+      <button class="ak-btn is-sm add-arg-btn" type="button" @click="add">
         <svg
           class="icon"
           viewBox="0 0 24 24"
@@ -166,7 +166,7 @@ function addSuggestion(suggestion: string) {
 
       <div v-if="suggestions.length" class="extra-args__picker">
         <button
-          class="btn sm"
+          class="ak-btn is-sm"
           type="button"
           aria-haspopup="listbox"
           :aria-expanded="pickerOpen"
@@ -212,7 +212,7 @@ function addSuggestion(suggestion: string) {
   min-width: 0;
 }
 
-.extra-args__row .input {
+.extra-args__row .ak-input {
   flex: 1;
   min-width: 0;
 }

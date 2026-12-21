@@ -5,7 +5,12 @@
  *
  * `loading` dims the card and shows a spinner in the head rather than
  * swapping the body out, so a refetch does not collapse the layout.
+ *
+ * Styling comes from `@azurekiln/webui`: `.ak-card`, `.ak-card-head`,
+ * `.ak-card-title`, `.ak-card-actions`.
  */
+import { Loader2 } from "@/ui/ak-icons";
+
 withDefaults(
   defineProps<{
     title?: string;
@@ -20,28 +25,21 @@ withDefaults(
 </script>
 
 <template>
-  <section class="section-card" :class="{ 'is-pending': loading }">
-    <header v-if="!hideHead && (title || $slots.actions || $slots.titleRight)" class="section-card-head">
+  <section class="ak-card" :class="{ 'is-pending': loading }">
+    <header
+      v-if="!hideHead && (title || $slots.actions || $slots.titleRight)"
+      class="ak-card-head"
+    >
       <slot name="title">
-        <h3 v-if="title">
+        <h3 v-if="title" class="ak-card-title">
           <slot name="icon" />
           {{ title }}
         </h3>
       </slot>
-      <span v-if="loading" class="head-spinner" role="status">
-        <svg
-          class="icon spin"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path d="M21 12a9 9 0 1 1-6.2-8.56" />
-        </svg>
+      <span v-if="loading" class="ak-head-spinner" role="status">
+        <Loader2 class="ak-spin" :size="16" aria-hidden="true" />
       </span>
-      <div v-if="$slots.actions || $slots.titleRight" class="actions">
+      <div v-if="$slots.actions || $slots.titleRight" class="ak-card-actions">
         <slot name="titleRight" />
         <slot name="actions" />
       </div>
@@ -52,8 +50,8 @@ withDefaults(
 </template>
 
 <style scoped>
-.head-spinner {
+.ak-head-spinner {
   display: inline-flex;
-  color: var(--muted);
+  color: var(--ak-muted);
 }
 </style>

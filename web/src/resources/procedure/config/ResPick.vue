@@ -1,6 +1,6 @@
 <template>
   <select
-    class="field-input field-select res-select"
+    class="ak-select res-select"
     :value="selected ?? ''"
     :disabled="disabled"
     :aria-label="type"

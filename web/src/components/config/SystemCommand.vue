@@ -71,7 +71,7 @@ function update(patch: Partial<SystemCommandValue>) {
       :description="t('systemCommand.pathHint')"
     >
       <input
-        class="input mono system-command-path"
+        class="ak-input ak-mono system-command-path"
         type="text"
         :value="value?.path ?? ''"
         :disabled="disabled"
@@ -103,7 +103,7 @@ function update(patch: Partial<SystemCommandValue>) {
         :placeholder="placeholder"
         @update:model-value="update({ command: $event })"
       />
-      <p class="hint">{{ hint }}</p>
+      <p class="ak-hint">{{ hint }}</p>
     </div>
   </div>
 </template>

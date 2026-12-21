@@ -2,7 +2,7 @@
   <div class="cfg-list">
     <div v-for="(item, index) in values" :key="index" class="cfg-list-row">
       <input
-        class="field-input"
+        class="ak-input"
         :value="item"
         :placeholder="placeholder"
         :disabled="disabled"
@@ -12,7 +12,7 @@
       <button
         v-if="!disabled"
         type="button"
-        class="btn btn-ghost cfg-list-remove"
+        class="ak-btn is-ghost cfg-list-remove"
         :aria-label="t('resources.common.remove')"
         @click="remove(index)"
       >
@@ -22,7 +22,7 @@
     <button
       v-if="!disabled"
       type="button"
-      class="btn btn-ghost cfg-list-add"
+      class="ak-btn is-ghost cfg-list-add"
       @click="emit('add')"
     >
       + {{ addLabel }}
@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { X } from "lucide-vue-next";
+import { X } from "@/ui/ak-icons";
 import { useResourceT } from "./use-resource-t";
 
 /**

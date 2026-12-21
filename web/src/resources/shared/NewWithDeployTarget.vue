@@ -103,8 +103,8 @@ function copyConfig(): Record<string, unknown> {
     "
   >
     <template #extra>
-      <label v-if="showServerPicker" class="field">
-        <span class="hint">{{ t("resources.types.Server") }}</span>
+      <label v-if="showServerPicker" class="ak-field">
+        <span class="ak-hint">{{ t("resources.types.Server") }}</span>
         <ResourceSelector
           type="Server"
           :selected="pickedServer"
@@ -113,8 +113,8 @@ function copyConfig(): Record<string, unknown> {
         />
       </label>
 
-      <label v-if="showSwarmPicker" class="field">
-        <span class="hint">{{ t("resources.types.Swarm") }}</span>
+      <label v-if="showSwarmPicker" class="ak-field">
+        <span class="ak-hint">{{ t("resources.types.Swarm") }}</span>
         <ResourceSelector
           type="Swarm"
           :selected="pickedSwarm"

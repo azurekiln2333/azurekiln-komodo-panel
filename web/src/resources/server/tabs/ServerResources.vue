@@ -13,7 +13,7 @@
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import { Boxes, GitBranch, Rocket } from "lucide-vue-next";
+import { Boxes, GitBranch, Rocket } from "@/ui/ak-icons";
 import { SectionCard, DataTable, type DataTableColumn, EmptyState } from "@/ui";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

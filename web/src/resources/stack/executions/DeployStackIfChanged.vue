@@ -35,7 +35,7 @@ const busy = computed(
     @click="mutate({ stack: id })"
   >
     <template #icon-left>
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16" />
       </svg>
     </template>

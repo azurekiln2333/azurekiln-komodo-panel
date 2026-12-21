@@ -59,7 +59,7 @@ function onSelect(event: Event) {
   <ConfigItem :label="t('Alert Types')" :description="t('Only send alerts of certain types.')">
     <div class="alert-types">
       <select
-        class="input alert-types__select"
+        class="ak-select alert-types__select"
         :value="''"
         :disabled="disabled"
         :aria-label="t('Add Filter')"
@@ -80,7 +80,7 @@ function onSelect(event: Event) {
           <button
             v-if="!disabled"
             type="button"
-            class="pill-remove"
+            class="ak-status-close"
             :aria-label="t('Remove {type}', { type: label(type) })"
             @click="remove(type)"
           >

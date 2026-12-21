@@ -9,7 +9,7 @@
  * thresholds.
  */
 import { computed, ref } from "vue";
-import { Cpu } from "lucide-vue-next";
+import { Cpu } from "@/ui/ak-icons";
 import { StatBar } from "@/ui";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

@@ -1,6 +1,6 @@
 <template>
   <select
-    class="field-input field-select"
+    class="ak-select"
     :value="modelValue"
     :disabled="disabled"
     @change="onChange"

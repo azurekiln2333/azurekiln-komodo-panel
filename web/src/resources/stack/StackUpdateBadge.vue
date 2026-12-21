@@ -32,11 +32,11 @@ const visible = computed(
 <template>
   <span
     v-if="visible"
-    class="pill sm accent stack-update-badge"
+    class="ak-badge is-sm is-primary stack-update-badge"
     :title="t('stacks.updateAvailableHint')"
   >
     <svg
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -55,7 +55,7 @@ const visible = computed(
   gap: 4px;
   white-space: nowrap;
 }
-.stack-update-badge .icon {
+.stack-update-badge .ak-icon {
   width: 12px;
   height: 12px;
 }

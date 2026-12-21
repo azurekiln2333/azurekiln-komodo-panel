@@ -85,17 +85,17 @@ async function submit() {
     @close="close"
   >
     <div class="stack-run-service">
-      <label class="field">
-        <span class="label">{{ t("stacks.runService.command") }}</span>
+      <label class="ak-field">
+        <span class="ak-label">{{ t("stacks.runService.command") }}</span>
         <input
           v-model="command"
-          class="input mono"
+          class="ak-input ak-mono"
           type="text"
           placeholder="sh -c 'echo hello'"
           spellcheck="false"
           autofocus
         />
-        <span class="hint">{{ t("stacks.runService.commandHint") }}</span>
+        <span class="ak-hint">{{ t("stacks.runService.commandHint") }}</span>
       </label>
 
       <div class="stack-run-service__grid">
@@ -107,36 +107,36 @@ async function submit() {
       </div>
 
       <div class="stack-run-service__grid-2">
-        <label class="field">
-          <span class="label">{{ t("stacks.runService.workdir") }}</span>
-          <input v-model="workdir" class="input mono" type="text" placeholder="/app" spellcheck="false" />
+        <label class="ak-field">
+          <span class="ak-label">{{ t("stacks.runService.workdir") }}</span>
+          <input v-model="workdir" class="ak-input ak-mono" type="text" placeholder="/app" spellcheck="false" />
         </label>
-        <label class="field">
-          <span class="label">{{ t("stacks.runService.user") }}</span>
-          <input v-model="user" class="input mono" type="text" placeholder="root" spellcheck="false" />
+        <label class="ak-field">
+          <span class="ak-label">{{ t("stacks.runService.user") }}</span>
+          <input v-model="user" class="ak-input ak-mono" type="text" placeholder="root" spellcheck="false" />
         </label>
       </div>
 
-      <label class="field">
-        <span class="label">{{ t("stacks.runService.entrypoint") }}</span>
-        <input v-model="entrypoint" class="input mono" type="text" placeholder="/bin/sh" spellcheck="false" />
+      <label class="ak-field">
+        <span class="ak-label">{{ t("stacks.runService.entrypoint") }}</span>
+        <input v-model="entrypoint" class="ak-input ak-mono" type="text" placeholder="/bin/sh" spellcheck="false" />
       </label>
 
-      <label class="field">
-        <span class="label">{{ t("stacks.runService.env") }}</span>
+      <label class="ak-field">
+        <span class="ak-label">{{ t("stacks.runService.env") }}</span>
         <textarea
           v-model="env"
-          class="input mono"
+          class="ak-textarea ak-mono"
           rows="3"
           placeholder="KEY=value"
           spellcheck="false"
         />
-        <span class="hint">{{ t("stacks.runService.envHint") }}</span>
+        <span class="ak-hint">{{ t("stacks.runService.envHint") }}</span>
       </label>
 
       <details class="stack-run-service__preview">
-        <summary class="small muted">{{ t("stacks.runService.preview") }}</summary>
-        <pre class="mono thin-scroll">{{ JSON.stringify(params, null, 2) }}</pre>
+        <summary class="ak-small ak-muted">{{ t("stacks.runService.preview") }}</summary>
+        <pre class="ak-mono ak-scroll">{{ JSON.stringify(params, null, 2) }}</pre>
       </details>
     </div>
 
@@ -156,18 +156,18 @@ async function submit() {
   min-width: 0;
 }
 
-.stack-run-service .field {
+.stack-run-service .ak-field {
   display: grid;
   gap: 5px;
 }
 
-.stack-run-service .label {
+.stack-run-service .ak-label {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-2);
 }
 
-.stack-run-service .hint {
+.stack-run-service .ak-hint {
   font-size: 12px;
   color: var(--muted);
 }

@@ -8,9 +8,14 @@
  *
  * `options` are `{ value, label, sublabel? }`; the selected value's label is
  * shown in the field, and `placeholder` when nothing is selected.
+ *
+ * Markup and motion come from `@azurekiln/webui`: `.ak-input` for the field,
+ * `.ak-menu` / `.ak-menu-item` for the popup, `ak-dropdown-pop` for the
+ * transition.
  */
 import { computed, nextTick, ref, watch } from "vue";
 import { useI18n } from "@/i18n";
+import { ChevronDown, X } from "@/ui/ak-icons";
 
 export interface PickerOption {
   value: string;
@@ -143,54 +148,47 @@ watch(open, (isOpen) => {
 </script>
 
 <template>
-  <div ref="wrap" class="picker">
+  <div ref="wrap" class="ak-picker">
     <button
       :id="id"
-      class="input picker-field"
-      :class="{ 'is-open': open, mono }"
+      class="ak-input ak-picker-field"
+      :class="{ 'is-open': open }"
       type="button"
       :disabled="disabled"
       :aria-haspopup="true"
       :aria-expanded="open"
       @click="open ? closePicker() : openPicker()"
     >
-      <span class="picker-value" :class="{ placeholder: !selected }">
+      <span
+        class="ak-picker-value"
+        :class="{ 'is-placeholder': !selected, 'ak-mono': mono }"
+      >
         {{ selected ? selected.label : (placeholder ?? t("common.select")) }}
       </span>
-      <span v-if="clearable && selected" class="picker-clear" role="button" :aria-label="t('common.clear')" @click.stop="clear">
-        <svg
-          class="icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </span>
-      <svg
-        v-else
-        class="icon picker-chevron"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+      <span
+        v-if="clearable && selected"
+        class="ak-picker-clear"
+        role="button"
+        :aria-label="t('common.clear')"
+        @click.stop="clear"
       >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
+        <X :size="14" aria-hidden="true" />
+      </span>
+      <ChevronDown
+        v-else
+        class="ak-picker-chevron"
+        :size="16"
+        aria-hidden="true"
+      />
     </button>
 
-    <Transition name="dropdown-pop">
-      <div v-if="open" class="picker-pop" role="listbox">
-        <div class="picker-search">
+    <Transition name="ak-dropdown-pop">
+      <div v-if="open" class="ak-menu ak-picker-pop" role="listbox">
+        <div class="ak-picker-search">
           <input
             ref="searchInput"
             v-model="query"
-            class="input sm"
+            class="ak-input is-sm"
             type="text"
             :placeholder="t('common.search')"
             :aria-label="t('common.search')"
@@ -198,14 +196,14 @@ watch(open, (isOpen) => {
           />
         </div>
 
-        <div ref="listEl" class="picker-list thin-scroll">
+        <div ref="listEl" class="ak-picker-list ak-scroll">
           <button
             v-for="(option, index) in filtered"
             :key="option.value"
-            class="picker-option"
+            class="ak-menu-item ak-picker-option"
             :class="{
-              selected: option.value === modelValue,
-              active: index === activeIndex,
+              'is-active': option.value === modelValue,
+              'is-focused': index === activeIndex,
             }"
             type="button"
             role="option"
@@ -215,13 +213,13 @@ watch(open, (isOpen) => {
             @mouseenter="activeIndex = index"
             @click="choose(option)"
           >
-            <span class="picker-option-label">{{ option.label }}</span>
-            <span v-if="option.sublabel" class="picker-option-sub mono">
+            <span class="ak-picker-option-label">{{ option.label }}</span>
+            <span v-if="option.sublabel" class="ak-picker-option-sub ak-mono">
               {{ option.sublabel }}
             </span>
           </button>
 
-          <p v-if="!filtered.length" class="picker-empty small muted">
+          <p v-if="!filtered.length" class="ak-picker-empty ak-small ak-muted">
             {{ emptyLabel ?? t("common.noResults") }}
           </p>
         </div>
@@ -231,13 +229,13 @@ watch(open, (isOpen) => {
 </template>
 
 <style scoped>
-.picker {
+.ak-picker {
   position: relative;
   display: block;
   min-width: 0;
 }
 
-.picker-field {
+.ak-picker-field {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -246,11 +244,11 @@ watch(open, (isOpen) => {
   cursor: pointer;
 }
 
-.picker-field:disabled {
+.ak-picker-field:disabled {
   cursor: not-allowed;
 }
 
-.picker-value {
+.ak-picker-value {
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -258,34 +256,34 @@ watch(open, (isOpen) => {
   white-space: nowrap;
 }
 
-.picker-value.placeholder {
-  color: var(--faint);
+.ak-picker-value.is-placeholder {
+  color: var(--ak-faint);
 }
 
-.picker-field .icon {
-  color: var(--muted);
+.ak-picker-chevron {
+  color: var(--ak-muted);
   transition: transform 140ms ease;
 }
 
-.picker-field.is-open .picker-chevron {
+.ak-picker-field.is-open .ak-picker-chevron {
   transform: rotate(180deg);
 }
 
-.picker-clear {
+.ak-picker-clear {
   display: inline-grid;
   place-items: center;
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  color: var(--muted);
+  color: var(--ak-muted);
 }
 
-.picker-clear:hover {
-  background: var(--panel-3);
-  color: var(--text);
+.ak-picker-clear:hover {
+  background: var(--ak-surface-2);
+  color: var(--ak-text);
 }
 
-.picker-pop {
+.ak-picker-pop {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -293,18 +291,14 @@ watch(open, (isOpen) => {
   width: 100%;
   min-width: 240px;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: var(--shadow-pop);
 }
 
-.picker-search {
+.ak-picker-search {
   padding: 8px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--ak-border);
 }
 
-.picker-list {
+.ak-picker-list {
   display: grid;
   gap: 2px;
   max-height: 260px;
@@ -312,56 +306,41 @@ watch(open, (isOpen) => {
   padding: 6px;
 }
 
-.picker-option {
+.ak-picker-option {
   display: grid;
   gap: 1px;
   width: 100%;
   min-width: 0;
-  padding: 7px 9px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text);
-  font-size: 13px;
-  text-align: left;
-  cursor: pointer;
 }
 
-.picker-option.active,
-.picker-option:hover:not(:disabled) {
-  background: var(--hover);
+.ak-picker-option.is-focused {
+  background: var(--ak-hover);
 }
 
-.picker-option.selected {
-  background: var(--accent-weak);
-  color: var(--accent-text);
+.ak-picker-option.is-active {
+  color: var(--ak-accent);
   font-weight: 600;
 }
 
-.picker-option:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.picker-option-label {
+.ak-picker-option-label {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.picker-option-sub {
-  color: var(--muted);
+.ak-picker-option-sub {
+  color: var(--ak-muted);
   font-size: 11px;
 }
 
-.picker-empty {
+.ak-picker-empty {
   padding: 12px 8px;
   text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .picker-field .icon {
+  .ak-picker-chevron {
     transition: none;
   }
 }

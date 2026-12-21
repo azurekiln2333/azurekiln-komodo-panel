@@ -88,7 +88,7 @@ function onSort(sort: DataTableSort | null) {
     </template>
 
     <template #cell-Resources="{ row }">
-      <span class="mono small">{{ counts?.[serverAt(row).id] ?? 0 }}</span>
+      <span class="ak-mono ak-small">{{ counts?.[serverAt(row).id] ?? 0 }}</span>
     </template>
 
     <template #cell-Region="{ row }">

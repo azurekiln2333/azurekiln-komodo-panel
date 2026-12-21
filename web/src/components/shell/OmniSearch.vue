@@ -15,6 +15,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { useRouter } from "vue-router";
 import { useI18n } from "@/i18n";
 import { useRead } from "@/lib/hooks";
+import { Search } from "@/ui/ak-icons";
 import { SIDEBAR_RESOURCES, usableResourcePath } from "@/lib/targets";
 import type { UsableResource } from "@/lib/targets";
 
@@ -230,30 +231,19 @@ function go(item: OmniResult) {
 
 <template>
   <Teleport to="body">
-    <Transition name="modal-pop">
+    <Transition name="ak-modal-pop">
       <div
         v-if="open"
-        class="omni-backdrop"
+        class="ak-omni-backdrop"
         @click.self="close"
       >
-        <section class="omni-panel" role="dialog" aria-modal="true" :aria-label="t('search.title')">
-          <div class="omni-input-row">
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.2-3.2" />
-            </svg>
+        <section class="ak-omni-panel" role="dialog" aria-modal="true" :aria-label="t('search.title')">
+          <div class="ak-omni-input-row">
+            <Search class="ak-ico" :size="18" aria-hidden="true" />
             <input
               ref="inputEl"
               v-model="query"
-              class="omni-input"
+              class="ak-omni-input"
               type="text"
               :placeholder="t('search.placeholder')"
               :aria-label="t('search.placeholder')"
@@ -261,12 +251,13 @@ function go(item: OmniResult) {
               spellcheck="false"
               @keydown="onInputKey"
             />
-            <span class="kbd">esc</span>
+            <span class="ak-kbd">esc</span>
           </div>
 
-          <div class="omni-options">
-            <label class="checkbox small">
+          <div class="ak-omni-options">
+            <label class="ak-check">
               <input
+                class="ak-checkbox"
                 type="checkbox"
                 :checked="clearOnClose"
                 @change="persistClearOnClose(($event.target as HTMLInputElement).checked)"
@@ -275,27 +266,27 @@ function go(item: OmniResult) {
             </label>
           </div>
 
-          <div ref="listEl" class="omni-list thin-scroll">
+          <div ref="listEl" class="ak-omni-list ak-scroll">
             <template v-if="flat.length">
-              <div v-for="group in grouped" :key="group.group" class="omni-group">
-                <div class="omni-group-label">{{ group.group }}</div>
+              <div v-for="group in grouped" :key="group.group" class="ak-omni-group-wrap">
+                <div class="ak-omni-group">{{ group.group }}</div>
                 <button
                   v-for="item in group.items"
                   :key="item.id"
-                  class="omni-item"
+                  class="ak-omni-item"
                   :class="{ 'is-active': flat.indexOf(item) === activeIndex }"
                   type="button"
                   :data-index="flat.indexOf(item)"
                   @mouseenter="activeIndex = flat.indexOf(item)"
                   @click="go(item)"
                 >
-                  <span class="omni-item-title">{{ item.title }}</span>
-                  <span v-if="item.kind" class="omni-item-kind">{{ item.kind }}</span>
+                  <span class="ak-omni-item-title">{{ item.title }}</span>
+                  <span v-if="item.kind" class="ak-omni-item-kind">{{ item.kind }}</span>
                 </button>
               </div>
             </template>
 
-            <p v-else class="omni-empty">{{ t("search.nothingFound") }}</p>
+            <p v-else class="ak-omni-empty">{{ t("search.nothingFound") }}</p>
           </div>
         </section>
       </div>

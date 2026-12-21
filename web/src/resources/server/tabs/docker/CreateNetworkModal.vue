@@ -77,7 +77,7 @@ function submit() {
       <input
         :id="`new-network-${serverId}`"
         v-model="name"
-        class="input mono"
+        class="ak-input ak-mono"
         type="text"
         placeholder="my-network"
         autocomplete="off"
@@ -90,7 +90,7 @@ function submit() {
 
     <template #footer>
       <button
-        class="btn"
+        class="ak-btn"
         type="button"
         :disabled="isPending"
         @click="emit('update:open', false)"
@@ -98,14 +98,14 @@ function submit() {
         {{ t("common.cancel") }}
       </button>
       <button
-        class="btn primary"
+        class="ak-btn is-primary"
         type="button"
         :disabled="isPending || !canSubmit"
         @click="submit"
       >
         <svg
           v-if="isPending"
-          class="icon spin"
+          class="ak-icon ak-spin"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

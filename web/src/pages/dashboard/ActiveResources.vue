@@ -8,7 +8,7 @@
  * so the Dashboard stays calm when there is no work in flight.
  */
 import { computed } from "vue";
-import { Circle, Activity } from "lucide-vue-next";
+import { Circle, Activity } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -159,7 +159,7 @@ const activeCount = computed(() => entries.value.length);
       </span>
     </template>
 
-    <TransitionGroup name="fade" tag="div" class="dashboard-active__grid">
+    <TransitionGroup name="ak-fade" tag="div" class="dashboard-active__grid">
       <div v-for="entry in entries" :key="entry.key" class="dashboard-active__item">
         <ResourceLink
           v-if="entry.type !== 'System'"

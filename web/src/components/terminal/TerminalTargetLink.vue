@@ -62,7 +62,7 @@ const stackPath = computed(() => {
     </template>
 
     <template v-else>
-      <span class="muted">{{ t("common.unknown") }}</span>
+      <span class="ak-muted">{{ t("common.unknown") }}</span>
     </template>
   </span>
 </template>

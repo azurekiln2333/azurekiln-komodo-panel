@@ -61,7 +61,7 @@ watch(active, (next) => {
     :message="tr('docker.serverUnreachableHint')"
   >
     <template #actions>
-      <RouterLink to="/servers" class="btn">{{ t("nav.servers") }}</RouterLink>
+      <RouterLink to="/servers" class="ak-btn">{{ t("nav.servers") }}</RouterLink>
     </template>
   </EmptyState>
 
@@ -72,7 +72,7 @@ watch(active, (next) => {
       :aria-label="t('docker.title')"
     />
 
-    <Transition name="tab-fade" mode="out-in">
+    <Transition name="ak-tab-fade" mode="out-in">
       <ServerContainers v-if="active === 'Containers'" :id="id" />
       <ServerImages v-else-if="active === 'Images'" :id="id" />
       <ServerNetworks v-else-if="active === 'Networks'" :id="id" />

@@ -128,7 +128,7 @@ function askDelete(tag: Types.Tag) {
       </template>
       <template #cell-color="{ row }">
         <select
-          class="select tag-color-select"
+          class="ak-select tag-color-select"
           :value="tagRow(row).color ?? 'Slate'"
           :disabled="!canEdit(tagRow(row))"
           @change="(e: Event) => updateColor.mutate({ tag: oidOf(tagRow(row)) ?? tagRow(row).name, color: (e.target as HTMLSelectElement).value as Types.TagColor })"
@@ -161,7 +161,7 @@ function askDelete(tag: Types.Tag) {
 
     <Modal :open="createOpen" :title="t('settings.tags.newTag')" @update:open="(v: boolean) => (createOpen = v)">
       <FormField :label="t('settings.tags.name')">
-        <input v-model="newName" class="input" :placeholder="t('settings.tags.namePlaceholder')" />
+        <input v-model="newName" class="ak-input" :placeholder="t('settings.tags.namePlaceholder')" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="createOpen = false">{{ t("common.cancel") }}</Button>
@@ -173,13 +173,13 @@ function askDelete(tag: Types.Tag) {
 
     <Modal :open="renameOpen" :title="t('settings.tags.rename')" @update:open="(v: boolean) => (renameOpen = v)">
       <FormField :label="t('settings.tags.name')">
-        <input v-model="renameValue" class="input" />
+        <input v-model="renameValue" class="ak-input" />
       </FormField>
-      <p class="muted small tag-detail-hint">
+      <p class="ak-muted ak-small tag-detail-hint">
         {{ t("settings.tags.detailTitle") }}:
         <TagChip v-if="detail" :tag="detail" />
-        <span class="mono">{{ detail?.name ?? renameValue }}</span>
-        <span v-if="detail?.color" class="mono">· {{ detail.color }}</span>
+        <span class="ak-mono">{{ detail?.name ?? renameValue }}</span>
+        <span v-if="detail?.color" class="ak-mono">· {{ detail.color }}</span>
       </p>
       <template #footer>
         <Button variant="secondary" @click="renameOpen = false">{{ t("common.cancel") }}</Button>

@@ -8,7 +8,7 @@
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import { HelpCircle } from "lucide-vue-next";
+import { HelpCircle } from "@/ui/ak-icons";
 import SwarmLinkIcon from "@/components/swarm/SwarmLinkIcon.vue";
 import { swarmResourcePath, type SwarmResourceType } from "@/components/swarm/types";
 import { useI18n } from "@/i18n";

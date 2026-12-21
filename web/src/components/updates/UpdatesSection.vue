@@ -63,7 +63,7 @@ const showAllLink = computed(() =>
     <template #actions>
       <RouterLink
         v-if="showAllLink"
-        class="btn sm ghost"
+        class="ak-btn is-sm is-ghost"
         :to="showAllLink"
       >
         {{ t("common.viewAll") }}

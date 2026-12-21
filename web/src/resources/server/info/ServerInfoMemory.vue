@@ -10,7 +10,7 @@
  * without swapping.
  */
 import { computed, ref } from "vue";
-import { MemoryStick } from "lucide-vue-next";
+import { MemoryStick } from "@/ui/ak-icons";
 import { StatBar } from "@/ui";
 import { useI18n } from "@/i18n";
 import { usagePercent } from "@/lib/stats";

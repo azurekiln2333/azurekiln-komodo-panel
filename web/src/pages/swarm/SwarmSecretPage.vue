@@ -10,7 +10,7 @@
  */
 import { computed, ref } from "vue";
 import { useRoute } from "vue-router";
-import { Braces, FilePen, Layers, ListTodo } from "lucide-vue-next";
+import { Braces, FilePen, Layers, ListTodo } from "@/ui/ak-icons";
 import { useRead, useSetTitle } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { PageFrame, PageGuard, StatusBadge, Tabs, type StatusTone, type TabItem } from "@/ui";
@@ -120,12 +120,12 @@ const loadError = computed(() =>
             :label="inUse ? t('swarm.inUse') : t('swarm.unused')"
             :tone="badgeTone"
           />
-          <span class="muted">{{ t("swarm.secret.immutableNote") }}</span>
+          <span class="ak-muted">{{ t("swarm.secret.immutableNote") }}</span>
         </div>
 
         <Tabs v-model:value="tab" :tabs="tabs" />
 
-        <Transition name="tab-fade" mode="out-in">
+        <Transition name="ak-tab-fade" mode="out-in">
           <div :key="tab" class="swarm-page__panel">
             <SwarmSecretEditSection v-if="tab === 'Edit'" :swarm="swarmId" :secret="secretParam" />
             <SwarmServicesSection
@@ -164,8 +164,7 @@ const loadError = computed(() =>
   min-width: 0;
   margin-top: 16px;
 }
-.muted {
+.swarm-page__badges .ak-muted {
   font-size: 0.84rem;
-  color: var(--muted);
 }
 </style>

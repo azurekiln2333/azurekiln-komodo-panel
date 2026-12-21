@@ -7,7 +7,7 @@
  * `RemoveSwarmStacks` batch capability noted in the panel brief.
  */
 import { computed, ref } from "vue";
-import { Boxes, Trash2 } from "lucide-vue-next";
+import { Boxes, Trash2 } from "@/ui/ak-icons";
 import type { SwarmStackListItem } from "@/api/komodo-client/types";
 import { useRead, useExecute, usePermissions, waitForUpdate, requestErrorMessage } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
@@ -165,16 +165,16 @@ const stackKey = (row: SwarmStackListItem) => row.Name ?? "";
       <StatusBadge :label="row.State ?? t('common.unknown')" :tone="intentionTone(swarmStateIntention(row.State))" />
     </template>
     <template #cell-Orchestrator="{ row }">
-      <span class="muted">{{ row.Orchestrator ?? t("common.none") }}</span>
+      <span class="ak-muted">{{ row.Orchestrator ?? t("common.none") }}</span>
     </template>
     <template #cell-Namespace="{ row }">
-      <span class="muted">{{ row.Namespace ?? t("common.none") }}</span>
+      <span class="ak-muted">{{ row.Namespace ?? t("common.none") }}</span>
     </template>
   </SwarmTableSection>
 </template>
 
 <style scoped>
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

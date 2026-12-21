@@ -43,7 +43,7 @@ const json = computed(() => {
   <section class="inspect-request">
     <header class="inspect-request__head">
       <h3>{{ title ?? t("swarm.tabs.inspect") }}</h3>
-      <span class="inspect-request__api mono">{{ type }}</span>
+      <span class="inspect-request__api ak-mono">{{ type }}</span>
     </header>
 
     <EmptyState
@@ -87,7 +87,7 @@ const json = computed(() => {
   color: var(--muted);
   font-size: 0.9rem;
 }
-.mono {
+.ak-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
 }
 </style>

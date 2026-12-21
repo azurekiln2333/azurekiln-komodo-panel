@@ -7,10 +7,10 @@
  *  - toolbar: Recents/Tables segmented toggle, server Show Stats switch,
  *    tags filter (Tables mode only) and the Export TOML trigger
  *  - body: `DashboardRecents` or `DashboardTables`, crossfaded with
- *    `<Transition name="tab-fade" mode="out-in">`
+ *    `<Transition name="ak-tab-fade" mode="out-in">`
  */
 import { computed } from "vue";
-import { Download, LayoutDashboard, Table2 } from "lucide-vue-next";
+import { Download, LayoutDashboard, Table2 } from "@/ui/ak-icons";
 import {
   useDashboardPreferences,
   useServerShowStats,
@@ -85,7 +85,7 @@ const viewOptions = computed(() => [
 
     <ActiveResources />
 
-    <Transition name="tab-fade" mode="out-in">
+    <Transition name="ak-tab-fade" mode="out-in">
       <DashboardTables v-if="view === 'tables'" key="tables" />
       <DashboardRecents v-else key="recents" />
     </Transition>

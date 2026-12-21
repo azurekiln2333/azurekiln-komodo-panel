@@ -6,7 +6,7 @@
  * one, and Komodo's `ListSwarmNetworks` returns `NetworkListItem[]`.
  */
 import { computed } from "vue";
-import { Network } from "lucide-vue-next";
+import { Network } from "@/ui/ak-icons";
 import type { NetworkListItem } from "@/api/komodo-client/types";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -89,10 +89,10 @@ const rowKey = (row: NetworkListItem) => row.id ?? row.name ?? "";
 
     <template #cell-name="{ row }">{{ row.name ?? t("common.unknown") }}</template>
     <template #cell-id="{ row }">
-      <span class="mono muted">{{ row.id ?? t("common.unknown") }}</span>
+      <span class="ak-mono ak-muted">{{ row.id ?? t("common.unknown") }}</span>
     </template>
     <template #cell-ipam_subnet="{ row }">
-      <span class="mono">{{ row.ipam_subnet || t("common.none") }}</span>
+      <span class="ak-mono">{{ row.ipam_subnet || t("common.none") }}</span>
     </template>
     <template #cell-attachable="{ row }">{{ yesNo(row.attachable) }}</template>
     <template #cell-in_use="{ row }">{{ yesNo(row.in_use) }}</template>
@@ -100,11 +100,11 @@ const rowKey = (row: NetworkListItem) => row.id ?? row.name ?? "";
 </template>
 
 <style scoped>
-.mono {
+.ak-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
   font-size: 0.86em;
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

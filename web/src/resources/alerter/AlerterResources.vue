@@ -125,7 +125,7 @@ function toggle(row: AlerterResourceRow) {
     </label>
     <div class="alerter-resources__row">
       <Button variant="default" @click="open = true">{{ t("Edit Resources") }}</Button>
-      <span v-if="resources.length" class="muted">
+      <span v-if="resources.length" class="ak-muted">
         {{
           blacklist
             ? t("Alerts blacklisted by {count} resources", { count: resources.length })

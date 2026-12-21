@@ -89,7 +89,7 @@ async function copyKey(key: string) {
 <template>
   <div class="secret-selector">
     <button
-      class="btn sm secret-btn"
+      class="ak-btn is-sm secret-btn"
       type="button"
       :disabled="disabled"
       :aria-expanded="open"
@@ -110,23 +110,23 @@ async function copyKey(key: string) {
       {{ label }}
     </button>
 
-    <Transition name="dropdown-pop">
+    <Transition name="ak-dropdown-pop">
       <div v-if="open" class="secret-pop" role="listbox">
         <div class="secret-search">
           <input
             v-model="query"
-            class="input sm"
+            class="ak-input is-sm"
             type="text"
             :placeholder="t('common.search')"
             :aria-label="t('common.search')"
           />
         </div>
 
-        <div class="secret-list thin-scroll">
+        <div class="secret-list ak-scroll">
           <button
             v-for="key in filtered"
             :key="key"
-            class="secret-option mono"
+            class="secret-option ak-mono"
             type="button"
             role="option"
             @click="copyKey(key)"
@@ -134,7 +134,7 @@ async function copyKey(key: string) {
             {{ key }}
           </button>
 
-          <p v-if="!filtered.length" class="small muted secret-empty">
+          <p v-if="!filtered.length" class="ak-small ak-muted secret-empty">
             {{ t("common.noResults") }}
           </p>
         </div>

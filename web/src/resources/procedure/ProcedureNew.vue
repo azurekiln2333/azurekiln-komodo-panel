@@ -5,13 +5,13 @@
 
   <Modal v-model:open="open" :title="`${t('resources.procedure.one')}`" narrow>
     <div class="procedure-new">
-      <label class="field-label" for="procedure-new-name">
+      <label class="ak-label" for="procedure-new-name">
         {{ t("resources.common.name") }}
       </label>
       <input
         id="procedure-new-name"
         v-model="name"
-        class="field-input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         spellcheck="false"
@@ -19,13 +19,13 @@
         @keydown.enter.prevent="create"
       />
 
-      <label class="field-label" for="procedure-new-template">
+      <label class="ak-label" for="procedure-new-template">
         {{ t("resources.procedure.one") }}
       </label>
       <select
         id="procedure-new-template"
         v-model="templateId"
-        class="field-input"
+        class="ak-select"
         :disabled="creating"
       >
         <option value="">{{ t("resources.common.none") }}</option>
@@ -33,7 +33,7 @@
           {{ tpl.name }}
         </option>
       </select>
-      <p class="field-hint">
+      <p class="ak-hint">
         {{ t("resources.common.description") }}
       </p>
       <p v-if="error" class="is-critical">{{ error }}</p>

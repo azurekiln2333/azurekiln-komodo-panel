@@ -94,21 +94,21 @@ async function initialize(path: string) {
         <RefreshStackCache :id="props.id" />
       </template>
 
-      <p class="small muted">{{ t("stacks.info.hint") }}</p>
+      <p class="ak-small ak-muted">{{ t("stacks.info.hint") }}</p>
 
       <!-- Files Core failed to read -->
       <section v-for="error in remoteErrors" :key="`err-${error.path}`" class="stack-info__card">
         <header class="stack-info__head">
           <div class="stack-info__path">
-            <span class="muted">{{ t("stacks.info.path") }}</span>
-            <code class="mono">{{ error.path }}</code>
+            <span class="ak-muted">{{ t("stacks.info.path") }}</span>
+            <code class="ak-mono">{{ error.path }}</code>
             <CopyText :content="error.path" :label="t('stacks.info.path')" />
           </div>
           <Button v-if="canEdit" size="sm" :disabled="isPending" @click="initialize(error.path)">
             {{ t("stacks.info.initializeFile") }}
           </Button>
         </header>
-        <pre class="stack-info__error thin-scroll">{{ error.contents }}</pre>
+        <pre class="stack-info__error ak-scroll">{{ error.contents }}</pre>
       </section>
 
       <!-- The files Core last read -->
@@ -120,10 +120,10 @@ async function initialize(path: string) {
             :aria-expanded="isShown(file.path)"
             @click.stop="toggle(file.path)"
           >
-            <span class="muted">{{ t("stacks.info.file") }}</span>
-            <code class="mono">{{ file.path }}</code>
+            <span class="ak-muted">{{ t("stacks.info.file") }}</span>
+            <code class="ak-mono">{{ file.path }}</code>
             <span class="stack-info__chevron" :class="{ open: isShown(file.path) }" aria-hidden="true">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </span>
@@ -166,14 +166,14 @@ async function initialize(path: string) {
         />
       </section>
 
-      <p v-if="!remoteContents.length && !remoteErrors.length" class="small muted">
+      <p v-if="!remoteContents.length && !remoteErrors.length" class="ak-small ak-muted">
         {{ t("stacks.info.empty") }}
       </p>
     </Panel>
 
     <!-- Deployed compose config -->
     <Panel v-if="info?.deployed_config && notDown" :title="t('stacks.info.deployedConfig')">
-      <p class="small muted">{{ t("stacks.info.deployedConfigHint") }}</p>
+      <p class="ak-small ak-muted">{{ t("stacks.info.deployedConfigHint") }}</p>
       <StackCodeEditor
         :value="info.deployed_config"
         language="yaml"
@@ -195,8 +195,8 @@ async function initialize(path: string) {
       >
         <header class="stack-info__head">
           <div class="stack-info__path">
-            <span class="muted">{{ t("stacks.info.file") }}</span>
-            <code class="mono">{{ file.path }}</code>
+            <span class="ak-muted">{{ t("stacks.info.file") }}</span>
+            <code class="ak-mono">{{ file.path }}</code>
           </div>
         </header>
         <StackCodeEditor
@@ -210,7 +210,7 @@ async function initialize(path: string) {
       </section>
     </Panel>
 
-    <p v-if="!canEdit" class="small muted">{{ t("stacks.info.readOnly") }}</p>
+    <p v-if="!canEdit" class="ak-small ak-muted">{{ t("stacks.info.readOnly") }}</p>
   </div>
 </template>
 
@@ -265,7 +265,7 @@ async function initialize(path: string) {
   transform: rotate(180deg);
 }
 
-.stack-info__chevron .icon {
+.stack-info__chevron .ak-icon {
   width: 14px;
   height: 14px;
 }

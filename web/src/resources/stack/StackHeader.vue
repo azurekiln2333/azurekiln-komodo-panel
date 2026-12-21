@@ -10,7 +10,7 @@
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import { Layers } from "lucide-vue-next";
+import { Layers } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { usePermissions, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
@@ -81,7 +81,7 @@ async function onRename(next: string) {
       @rename="onRename"
     >
       <template #eyebrow>
-        <RouterLink class="stack-header__parent small muted" :to="`/stacks`">
+        <RouterLink class="stack-header__parent ak-small ak-muted" :to="`/stacks`">
           <Layers :size="13" />
           {{ t("resources.types.Stack") }}
         </RouterLink>
@@ -89,21 +89,21 @@ async function onRename(next: string) {
 
       <template #badges>
         <StackStateBadge :id="props.id" />
-        <span v-if="status" class="stack-header__status small muted">{{ status }}</span>
+        <span v-if="status" class="stack-header__status ak-small ak-muted">{{ status }}</span>
       </template>
 
       <template #subtitle>
         <span class="stack-header__meta">
           <RouterLink
             v-if="swarmId"
-            class="small"
+            class="ak-small"
             :to="`/swarms/${encodeURIComponent(swarmId)}`"
           >
             {{ t("stacks.header.swarm") }}: {{ swarmId }}
           </RouterLink>
           <RouterLink
             v-else-if="serverId"
-            class="small"
+            class="ak-small"
             :to="`/servers/${encodeURIComponent(serverId)}`"
           >
             {{ t("stacks.header.server") }}: {{ serverId }}
@@ -111,7 +111,7 @@ async function onRename(next: string) {
           <a
             v-for="link in links"
             :key="link"
-            class="small"
+            class="ak-small"
             :href="link"
             target="_blank"
             rel="noreferrer noopener"

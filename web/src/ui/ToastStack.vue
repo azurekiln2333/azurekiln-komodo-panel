@@ -3,62 +3,56 @@
  * Toast outlet. Mounted once in `App.vue`; every call site pushes through
  * `@/lib/toast` and never renders a toast itself.
  *
- * Enter/leave comes from `<TransitionGroup name="toast-slide">` (in and out to
- * the right, `.toast-slide-move` for the remaining stack sliding up).
+ * Markup and motion come from `@azurekiln/webui`: `.ak-toasts`, `.ak-toast`
+ * with `is-success` / `is-warning` / `is-danger` / `is-info`, and the
+ * `ak-toast-slide` TransitionGroup.
  */
 import { useI18n } from "@/i18n";
 import { dismissToast, toasts } from "@/lib/toast";
 import type { ToastKind } from "@/lib/toast";
+import { CheckCircle2, CircleAlert, Info, TriangleAlert, X } from "@/ui/ak-icons";
 
 const { t } = useI18n();
 
-const ICON_PATHS: Record<ToastKind, string> = {
-  success: "m20 6-11 11-5-5",
-  warning: "M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z",
-  error: "M12 8v5m0 3h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z",
-  info: "M12 16v-5m0-4h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z",
+const KIND_CLASS: Record<ToastKind, string> = {
+  success: "is-success",
+  warning: "is-warning",
+  error: "is-danger",
+  info: "is-info",
 };
+
+const KIND_ICON = {
+  success: CheckCircle2,
+  warning: TriangleAlert,
+  error: CircleAlert,
+  info: Info,
+} as const;
 </script>
 
 <template>
-  <div class="toasts" aria-live="polite" aria-atomic="false">
-    <TransitionGroup name="toast-slide">
+  <div class="ak-toasts" aria-live="polite" aria-atomic="false">
+    <TransitionGroup name="ak-toast-slide">
       <div
         v-for="item in toasts"
         :key="item.id"
-        class="toast"
-        :class="item.kind"
+        class="ak-toast"
+        :class="KIND_CLASS[item.kind]"
         role="status"
       >
-        <svg
-          class="icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+        <component
+          :is="KIND_ICON[item.kind]"
+          class="ak-toast-icon"
+          :size="16"
           aria-hidden="true"
-        >
-          <path :d="ICON_PATHS[item.kind]" />
-        </svg>
-        <div class="grow">{{ item.message }}</div>
+        />
+        <div class="ak-grow">{{ item.message }}</div>
         <button
-          class="icon-btn"
+          class="ak-icon-btn is-sm"
           type="button"
           :aria-label="t('common.dismiss')"
           @click="dismissToast(item.id)"
         >
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
+          <X :size="14" aria-hidden="true" />
         </button>
       </div>
     </TransitionGroup>
@@ -67,7 +61,7 @@ const ICON_PATHS: Record<ToastKind, string> = {
 
 <style scoped>
 /* The group needs a positioned parent so leaving toasts don't reflow. */
-.toasts {
+.ak-toasts {
   position: fixed;
 }
 </style>

@@ -7,7 +7,7 @@
  * template author and an operator can coexist on one browser profile.
  */
 import { computed } from "vue";
-import { LayoutTemplate } from "lucide-vue-next";
+import { LayoutTemplate } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 
 const props = withDefaults(
@@ -39,7 +39,7 @@ function onChange(event: Event) {
     </span>
     <select
       :id="id"
-      class="select template-query-select"
+      class="ak-select template-query-select"
       :value="modelValue"
       :disabled="disabled"
       :aria-label="t('template.queryLabel')"

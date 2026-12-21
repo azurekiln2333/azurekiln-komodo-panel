@@ -6,7 +6,7 @@
       <button
         v-if="canEdit"
         type="button"
-        class="btn btn-primary"
+        class="ak-btn is-primary"
         :disabled="writing"
         @click="initializeFile"
       >
@@ -20,7 +20,7 @@
       with-border
     >
       <template #actions>
-        <button type="button" class="btn btn-ghost" @click="show = !show">
+        <button type="button" class="ak-btn is-ghost" @click="show = !show">
           {{ show ? "−" : "+" }}
         </button>
       </template>
@@ -34,7 +34,7 @@
         <button
           v-if="canEdit && draft !== undefined && draft !== remoteContents"
           type="button"
-          class="btn btn-primary"
+          class="ak-btn is-primary"
           :disabled="writing"
           @click="writeContents"
         >

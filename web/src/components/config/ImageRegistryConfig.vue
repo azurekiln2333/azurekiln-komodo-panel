@@ -98,10 +98,10 @@ function update(patch: Partial<ImageRegistryConfigValue>) {
   <ConfigItem :description="t('imageRegistry.description')">
     <template #label>
       <span class="registry-summary-label">
-        <span class="muted">{{ t("imageRegistry.pushesTo") }}</span>
+        <span class="ak-muted">{{ t("imageRegistry.pushesTo") }}</span>
         <span class="registry-target">
           <template v-if="!domain">
-            <span class="pill sm">{{ t("imageRegistry.local") }}</span>
+            <span class="ak-badge">{{ t("imageRegistry.local") }}</span>
           </template>
           <template v-else>
             {{ summary.parts[0] }} / {{ summary.parts[1] }}{{ summary.parts[2] ? " / " + summary.parts[2] : "" }}
@@ -141,7 +141,7 @@ function update(patch: Partial<ImageRegistryConfigValue>) {
 
       <button
         v-if="!disabled"
-        class="icon-btn danger registry-remove"
+        class="ak-icon-btn is-danger registry-remove"
         type="button"
         :aria-label="t('imageRegistry.remove')"
         :title="t('imageRegistry.remove')"

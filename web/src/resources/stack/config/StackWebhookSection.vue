@@ -57,7 +57,7 @@ const webhookUrl = computed(() =>
 
 <template>
   <div class="stack-webhook">
-    <p class="small muted">
+    <p class="ak-small ak-muted">
       {{
         t("stacks.config.webhookHint", {
           integration,
@@ -65,13 +65,13 @@ const webhookUrl = computed(() =>
       }}
     </p>
 
-    <p v-if="!branch" class="small muted">{{ t("stacks.config.webhookBranchRequired") }}</p>
+    <p v-if="!branch" class="ak-small ak-muted">{{ t("stacks.config.webhookBranchRequired") }}</p>
 
     <template v-else>
       <div class="stack-webhook__url">
-        <span class="label">{{ t("stacks.config.webhookUrl") }}</span>
+        <span class="ak-label">{{ t("stacks.config.webhookUrl") }}</span>
         <CopyText v-if="webhookUrl" :content="webhookUrl" :label="t('stacks.config.webhookUrl')" />
-        <span v-else class="small muted">{{ t("common.loading") }}</span>
+        <span v-else class="ak-small ak-muted">{{ t("common.loading") }}</span>
       </div>
 
       <Switch
@@ -91,11 +91,11 @@ const webhookUrl = computed(() =>
       @update:model-value="emit('update', { webhook_enabled: $event })"
     />
 
-    <label class="field">
-      <span class="label">{{ t("stacks.config.webhookSecret") }}</span>
+    <label class="ak-field">
+      <span class="ak-label">{{ t("stacks.config.webhookSecret") }}</span>
       <div class="stack-webhook__secret">
         <input
-          class="input mono"
+          class="ak-input ak-mono"
           :type="showSecret ? 'text' : 'password'"
           :value="secret ?? ''"
           :placeholder="t('stacks.config.webhookSecretPlaceholder')"
@@ -106,14 +106,14 @@ const webhookUrl = computed(() =>
         />
         <button
           type="button"
-          class="btn sm"
+          class="ak-btn is-sm"
           :aria-pressed="showSecret"
           @click="showSecret = !showSecret"
         >
           {{ showSecret ? t("common.hide") : t("common.show") }}
         </button>
       </div>
-      <span class="hint">{{ t("stacks.config.webhookSecretHint") }}</span>
+      <span class="ak-hint">{{ t("stacks.config.webhookSecretHint") }}</span>
     </label>
   </div>
 </template>
@@ -131,18 +131,18 @@ const webhookUrl = computed(() =>
   gap: 4px;
 }
 
-.stack-webhook .label {
+.stack-webhook .ak-label {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-2);
 }
 
-.stack-webhook .hint {
+.stack-webhook .ak-hint {
   font-size: 12px;
   color: var(--muted);
 }
 
-.stack-webhook .field {
+.stack-webhook .ak-field {
   display: grid;
   gap: 6px;
 }
@@ -153,7 +153,7 @@ const webhookUrl = computed(() =>
   gap: 6px;
 }
 
-.stack-webhook__secret .input {
+.stack-webhook__secret .ak-input {
   flex: 1 1 240px;
   min-width: 0;
 }

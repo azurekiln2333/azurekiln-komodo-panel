@@ -8,7 +8,7 @@
  * each column can override its cell through the `#cell-<key>` slot.
  */
 import { computed, ref, watch } from "vue";
-import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-vue-next";
+import { ArrowDown, ArrowUp, ChevronsUpDown } from "@/ui/ak-icons";
 
 export interface SwarmTableColumn<Row> {
   key: string;

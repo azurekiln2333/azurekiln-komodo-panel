@@ -16,7 +16,7 @@
       </button>
     </div>
 
-    <Transition name="tab-fade" mode="out-in">
+    <Transition name="ak-tab-fade" mode="out-in">
       <div :key="view" class="tab-panel">
         <BuildConfig
           v-if="view === 'config' && build?.config"

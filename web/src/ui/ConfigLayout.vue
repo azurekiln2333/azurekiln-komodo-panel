@@ -51,7 +51,7 @@ function save() {
 function onKeydown(event: KeyboardEvent) {
   if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey)) return;
   // Never hijack Cmd+Enter inside a modal (confirm dialogs bind it too).
-  if (document.querySelector(".modal-backdrop")) return;
+  if (document.querySelector(".ak-modal-backdrop, .modal-backdrop")) return;
   event.preventDefault();
   save();
 }
@@ -61,16 +61,16 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
 </script>
 
 <template>
-  <div class="config-layout">
+  <div class="ak-config-layout">
     <slot />
 
-    <div v-if="sticky && (dirty || saving)" class="config-save-bar">
-      <span class="dirty-note">
+    <div v-if="sticky && (dirty || saving)" class="ak-save-bar is-bleed">
+      <span class="ak-dirty-note">
         {{ dirtyNote ?? t("common.unsavedChanges") }}
       </span>
-      <span class="spacer" />
+      <span class="ak-spacer" />
       <button
-        class="btn"
+        class="ak-btn"
         type="button"
         :disabled="saving || !canReset"
         @click="emit('reset')"
@@ -78,7 +78,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
         {{ t("common.reset") }}
       </button>
       <button
-        class="btn primary"
+        class="ak-btn is-primary"
         type="button"
         :disabled="!canSaveNow"
         :title="t('common.saveShortcut')"
@@ -86,7 +86,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
       >
         <svg
           v-if="saving"
-          class="icon spin"
+          class="icon ak-icon ak-spin"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -98,7 +98,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
         </svg>
         <svg
           v-else
-          class="icon"
+          class="icon ak-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

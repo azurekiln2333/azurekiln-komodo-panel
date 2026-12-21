@@ -22,7 +22,7 @@ import {
   Square,
   Trash2,
   XCircle,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useExecute,

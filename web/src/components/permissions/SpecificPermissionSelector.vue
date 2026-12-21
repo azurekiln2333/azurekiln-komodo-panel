@@ -78,7 +78,7 @@ function clear() {
     <button
       v-if="local.length"
       type="button"
-      class="btn sm ghost"
+      class="ak-btn is-sm is-ghost"
       :disabled="props.disabled"
       @click="clear"
     >

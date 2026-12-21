@@ -45,7 +45,7 @@ const states = computed(() => {
     <RestartAllContainers v-if="states.anyRunning" :id="id" />
     <PauseAllContainers v-if="states.anyRunning" :id="id" />
     <StopAllContainers v-if="states.anyRunning" :id="id" />
-    <span v-if="!states.anyRunning && !states.anyPaused" class="muted small">
+    <span v-if="!states.anyRunning && !states.anyPaused" class="ak-muted ak-small">
       {{ tr("docker.allContainersStopped") }}
     </span>
   </div>

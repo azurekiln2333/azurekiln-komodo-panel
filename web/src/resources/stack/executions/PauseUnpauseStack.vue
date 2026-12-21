@@ -61,7 +61,7 @@ const params = computed(() => ({
       @click="pause(params)"
     >
       <template #icon-left>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 5v14M15 5v14" />
         </svg>
       </template>
@@ -75,7 +75,7 @@ const params = computed(() => ({
       @click="unpause(params)"
     >
       <template #icon-left>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 4l13 8-13 8V4z" />
         </svg>
       </template>

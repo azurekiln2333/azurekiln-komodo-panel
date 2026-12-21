@@ -9,7 +9,7 @@
  *     (a command line is where credentials get pasted).
  */
 import { computed, ref } from "vue";
-import { Terminal as TerminalIcon, Plus, X } from "lucide-vue-next";
+import { Terminal as TerminalIcon, Plus, X } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useLocalDraft, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
@@ -140,7 +140,7 @@ const canCreateCustom = computed(
       <div class="new-terminal-search">
         <input
           v-model="search"
-          class="input"
+          class="ak-input"
           type="text"
           :placeholder="pickingService ? t('terminals.service') : t('terminals.initPrompt')"
           @keydown.enter.prevent="pickCommand(search)"
@@ -214,7 +214,7 @@ const canCreateCustom = computed(
   padding-bottom: 6px;
 }
 
-.new-terminal-search .input {
+.new-terminal-search .ak-input {
   width: 100%;
 }
 

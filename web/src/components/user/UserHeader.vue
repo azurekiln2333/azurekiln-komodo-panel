@@ -47,7 +47,7 @@ const avatar = computed(() => {
 </script>
 
 <template>
-  <div class="user-header panel">
+  <div class="user-header ak-card">
     <div class="user-header-main">
       <div class="user-avatar">
         <img v-if="avatar" :src="avatar" :alt="username" />
@@ -56,7 +56,7 @@ const avatar = computed(() => {
       <div class="user-header-text">
         <div class="user-header-name-row">
           <h2 class="user-header-name">{{ username }}</h2>
-          <span class="pill" :class="enabled ? 'ok' : 'danger'">
+          <span class="ak-badge" :class="enabled ? 'ok' : 'danger'">
             {{ enabled ? t("common.enabled") : t("common.disabled") }}
           </span>
         </div>

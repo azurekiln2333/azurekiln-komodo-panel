@@ -3,7 +3,7 @@
     <button
       v-if="visible"
       type="button"
-      class="btn btn-ghost"
+      class="ak-btn is-ghost"
       :disabled="pending"
       :title="t('resources.repo.executions.refresh')"
       :aria-label="t('resources.repo.executions.refresh')"
@@ -11,7 +11,7 @@
     >
       <svg
         class="icon"
-        :class="{ spin: pending }"
+        :class="{ 'ak-spin': pending }"
         viewBox="0 0 24 24"
         width="16"
         height="16"

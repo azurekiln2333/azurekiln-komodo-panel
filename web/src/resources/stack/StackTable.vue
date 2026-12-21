@@ -148,7 +148,7 @@ function asRow(row: Record<string, unknown>): StackRow {
 
       <template #cell-source="{ row }">
         <FileSource :info="asRow(row).info" />
-        <span v-if="asRow(row).info.branch" class="stack-table__branch small muted">
+        <span v-if="asRow(row).info.branch" class="stack-table__branch ak-small ak-muted">
           {{ asRow(row).info.branch }}
         </span>
       </template>
@@ -161,7 +161,7 @@ function asRow(row: Record<string, unknown>): StackRow {
         >
           {{ asRow(row).hostName || asRow(row).hostId }}
         </RouterLink>
-        <span v-else class="muted">{{ t("stacks.state.unknown") }}</span>
+        <span v-else class="ak-muted">{{ t("stacks.state.unknown") }}</span>
       </template>
 
       <template #cell-state="{ row }">

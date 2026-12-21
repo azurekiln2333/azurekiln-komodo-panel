@@ -23,7 +23,7 @@ import {
   Square,
   Terminal as TerminalIcon,
   Trash2,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useExecute, usePermissions, useRead, useSetTitle, useWrite } from "@/lib/hooks";
 import { fmtContainerState } from "@/lib/formatting";
@@ -745,7 +745,7 @@ const terminalTarget = computed<Types.TerminalTarget>(() => ({
                 <div v-if="canLogs" class="log-controls">
                   <input
                     v-model="logDraft"
-                    class="input sm log-search"
+                    class="ak-input is-sm log-search"
                     type="text"
                     :placeholder="t('logs.search')"
                     :aria-label="t('logs.search')"
@@ -797,7 +797,7 @@ const terminalTarget = computed<Types.TerminalTarget>(() => ({
                   <select
                     v-if="!logSearching"
                     v-model.number="logTail"
-                    class="select sm log-tail"
+                    class="ak-select is-sm log-tail"
                     :aria-label="t('logs.tail')"
                   >
                     <option
@@ -811,13 +811,13 @@ const terminalTarget = computed<Types.TerminalTarget>(() => ({
                 </div>
               </template>
 
-              <p v-if="logUnavailable" class="small muted">
+              <p v-if="logUnavailable" class="ak-small ak-muted">
                 {{ logErrorText ?? t("logs.unavailable") }}
               </p>
-              <p v-else-if="logPending" class="small muted">
+              <p v-else-if="logPending" class="ak-small ak-muted">
                 {{ t("common.loading") }}
               </p>
-              <p v-else-if="!logText" class="small muted">
+              <p v-else-if="!logText" class="ak-small ak-muted">
                 {{ t("logs.none") }}
               </p>
               <LogViewer v-else :log="logText" />
@@ -860,11 +860,11 @@ const terminalTarget = computed<Types.TerminalTarget>(() => ({
         :title="tx('createDeployment')"
         narrow
       >
-        <p class="small muted">{{ tx("createDeploymentHint") }}</p>
-        <div class="field">
+        <p class="ak-small ak-muted">{{ tx("createDeploymentHint") }}</p>
+        <div class="ak-field">
           <label>{{ t("common.name") }}</label>
           <input
-            class="input mono"
+            class="ak-input ak-mono"
             type="text"
             :value="containerName"
             readonly
@@ -872,23 +872,23 @@ const terminalTarget = computed<Types.TerminalTarget>(() => ({
             spellcheck="false"
           />
         </div>
-        <p v-if="deploymentError" class="small danger-text">
+        <p v-if="deploymentError" class="ak-small danger-text">
           {{ deploymentError }}
         </p>
 
         <template #footer>
-          <button class="btn" type="button" @click="deploymentOpen = false">
+          <button class="ak-btn" type="button" @click="deploymentOpen = false">
             {{ t("common.cancel") }}
           </button>
           <button
-            class="btn primary"
+            class="ak-btn is-primary"
             type="button"
             :disabled="deploymentPending"
             @click="submitDeployment"
           >
             <svg
               v-if="deploymentPending"
-              class="icon spin"
+              class="icon ak-spin"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

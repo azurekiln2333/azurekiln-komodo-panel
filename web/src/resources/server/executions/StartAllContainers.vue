@@ -31,7 +31,7 @@ const pending = computed(() => isPending.value || busy.value);
     <template #icon-left>
       <svg
         v-if="pending"
-        class="icon spin"
+        class="ak-icon ak-spin"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -43,7 +43,7 @@ const pending = computed(() => isPending.value || busy.value);
       </svg>
       <svg
         v-else
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

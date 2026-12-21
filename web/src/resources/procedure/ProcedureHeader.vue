@@ -11,9 +11,9 @@
             :label="state ?? t('resources.common.unknown')"
             :tone="tone"
           />
-          <span class="muted">{{ stageText }}</span>
+          <span class="ak-muted">{{ stageText }}</span>
           <ScheduleErrorBadge :error="procedure?.info?.schedule_error" />
-          <span v-if="procedure?.info?.next_scheduled_run" class="muted">
+          <span v-if="procedure?.info?.next_scheduled_run" class="ak-muted">
             {{ t("resources.common.nextRun") }}:
             {{ fmtNextRun(procedure.info.next_scheduled_run) }}
           </span>
@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ListOrdered } from "lucide-vue-next";
+import { ListOrdered } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { StatusBadge } from "@/ui";
 import { useListItem } from "@/lib/hooks";

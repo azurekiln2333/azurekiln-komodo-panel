@@ -186,7 +186,7 @@ function containerAt(row: Record<string, unknown>) {
           :name="containerAt(row).image"
           :id="containerAt(row).image_id"
         />
-        <span v-else class="muted">—</span>
+        <span v-else class="ak-muted">—</span>
       </template>
 
       <template #cell-ports="{ row }">

@@ -38,16 +38,16 @@ const label = computed(() => {
 
 <template>
   <span
-    class="tag-badge"
-    :class="{ 'is-small': small }"
-    :style="{ '--tag-color': color ?? undefined }"
+    class="ak-tag"
+    :class="{ 'is-sm': small }"
+    :style="{ '--ak-tag-color': color ?? undefined }"
     :title="title ?? name"
   >
-    <span class="tag-dot" aria-hidden="true" />
+    <span class="ak-tag-dot" aria-hidden="true" />
 
     <svg
       v-if="loading && !name"
-      class="icon spin"
+      class="icon ak-icon ak-spin"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -58,11 +58,11 @@ const label = computed(() => {
       <path d="M21 12a9 9 0 1 1-6.2-8.56" />
     </svg>
 
-    <span v-else class="truncate">{{ label }}</span>
+    <span v-else class="ak-truncate">{{ label }}</span>
 
     <button
       v-if="removable"
-      class="tag-remove"
+      class="ak-tag-remove"
       type="button"
       :aria-label="t('common.removeTag', { name: label })"
       :title="t('common.remove')"
@@ -84,13 +84,13 @@ const label = computed(() => {
 </template>
 
 <style scoped>
-.tag-badge.is-small {
+.ak-tag.is-sm {
   height: 19px;
   padding: 0 6px;
   font-size: 10.5px;
 }
 
-.tag-remove {
+.ak-tag-remove {
   display: inline-grid;
   place-items: center;
   width: 14px;
@@ -98,19 +98,19 @@ const label = computed(() => {
   margin-right: -3px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ak-radius-xs);
   background: transparent;
   color: inherit;
   cursor: pointer;
   opacity: 0.65;
 }
 
-.tag-remove:hover {
+.ak-tag-remove:hover {
   opacity: 1;
   background: color-mix(in srgb, currentColor 18%, transparent);
 }
 
-.tag-remove .icon {
+.ak-tag-remove .icon {
   width: 10px;
   height: 10px;
 }

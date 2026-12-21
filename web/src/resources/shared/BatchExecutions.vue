@@ -15,7 +15,7 @@ export { default as BatchExecutions } from "./BatchExecutions.vue";
  * Ported from `komodo-main/ui/src/resources/batch-executions.tsx`.
  */
 import { computed, ref } from "vue";
-import { ChevronDown, Play, Trash2 } from "lucide-vue-next";
+import { ChevronDown, Play, Trash2 } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { UsableResource } from "@/lib/targets";
 import { batchFailed, batchPermissionNeeded } from "@/lib/batch";
@@ -162,7 +162,7 @@ function choose(request: Request) {
       <ChevronDown :size="13" />
     </Button>
 
-    <Transition name="dropdown-pop">
+    <Transition name="ak-dropdown-pop">
       <div v-if="menuOpen" class="batch-executions-menu">
         <button
           v-for="item in offered"
@@ -197,7 +197,7 @@ function choose(request: Request) {
       @update:open="execution = $event ? execution : undefined"
       @confirm="confirm"
     >
-      <p class="small">
+      <p class="ak-small">
         {{ t("resources.count", { count: selected.length, type: "" }) }}
       </p>
 
@@ -211,7 +211,7 @@ function choose(request: Request) {
       </ul>
 
       <div v-if="preview.refused.length" class="batch-executions-refused">
-        <span class="small danger-text">
+        <span class="ak-small danger-text">
           {{ t("permissions.noPermission") }}
         </span>
         <Button size="sm" variant="ghost" @click="deselectRefused">
@@ -219,7 +219,7 @@ function choose(request: Request) {
         </Button>
       </div>
 
-      <p v-if="!harmless && !isDelete" class="small muted">
+      <p v-if="!harmless && !isDelete" class="ak-small ak-muted">
         {{ t("common.unsavedChanges") }}
       </p>
     </ConfirmModal>

@@ -1,7 +1,7 @@
 /** Builder icon. */
 <script setup lang="ts">
 import { computed } from "vue";
-import { Wrench } from "lucide-vue-next";
+import { Wrench } from "@/ui/ak-icons";
 
 const props = withDefaults(
   defineProps<{ id?: string; size?: string | number; noColor?: boolean }>(),

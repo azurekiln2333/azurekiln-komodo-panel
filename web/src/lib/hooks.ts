@@ -121,6 +121,15 @@ export function useCurrentUserId(): ComputedRef<string | undefined> {
 
 let resetHooked = false;
 
+/** The initial GetUser answer includes a failed attempt awaiting retry. */
+const bootResolved = ref(false);
+
+// Refusals leave the JWT string intact, so useJwt alone cannot signal them.
+const tokenRefusalVersion = ref(0);
+MoghAuth.LOGIN_TOKENS.subscribeRefusals(() => {
+  tokenRefusalVersion.value += 1;
+});
+
 /**
  * Clear caches and the signed out user's drafts whenever the current
  * token changes (sign in, sign out, account switch), in this tab or
@@ -130,13 +139,13 @@ export function setupResetOnUserChange(): () => void {
   if (resetHooked) return () => {};
   resetHooked = true;
   let previous = MoghAuth.LOGIN_TOKENS.jwt();
-  const previousUser = previous
-    ? safeUserId(previous)
-    : undefined;
   const unsubscribe = MoghAuth.LOGIN_TOKENS.subscribe(() => {
     const next = MoghAuth.LOGIN_TOKENS.jwt();
     if (next === previous) return;
+    const previousUser = previous ? safeUserId(previous) : undefined;
     clearAllQueries();
+    setDoubtedJwt(undefined);
+    bootResolved.value = !sendableJwt(next);
     if (previousUser) clearLocalDrafts({ userIds: [previousUser] });
     previous = next;
   });
@@ -158,6 +167,7 @@ function safeUserId(jwt: string): string | undefined {
  * (`LOGIN_TOKENS.refuse`).
  */
 export function sendableJwt(jwt: string | undefined): jwt is string {
+  void tokenRefusalVersion.value;
   return !!jwt && !MoghAuth.LOGIN_TOKENS.isRefused(jwt);
 }
 
@@ -167,13 +177,11 @@ const NOT_SENT: RequestError = {
   result: { error: "No token to send", trace: [] },
 };
 
-/**
- * Whether a failed `GetUser` is Core refusing the token (401 / 403,
- * with Core's own error body, `isTokenRefusal`): expired, invalidated,
- * or its user deleted. Only then does the user have to log in again.
- */
+/** A proxy may answer 401 without Core's error body. Only trust Core for 403. */
 export function isRefusedToken(e: unknown): boolean {
-  return e === NOT_SENT || MoghAuth.isTokenRefusal(e, [401, 403]);
+  return e === NOT_SENT ||
+    (e as { status?: unknown } | null | undefined)?.status === 401 ||
+    MoghAuth.isTokenRefusal(e, [401, 403]);
 }
 
 /**
@@ -270,10 +278,6 @@ async function fetchUser(): Promise<Types.User> {
     });
 }
 
-/** Whether the root `GetUser` finished its first answer (so `App.vue`
- * can show the neutral `.boot-screen` with zero login flash). */
-const bootResolved = ref(false);
-
 /**
  * The app's only authenticated request while the stored token is
  * unproven. Every other authenticated query waits on it through
@@ -306,13 +310,23 @@ export function useUser() {
     placeholderData: "keepPrevious",
   });
 
-  // Track the first answer (success or refusal, or a sign out) so the
-  // app shows its neutral boot screen until then: zero login flash.
+  // A retry updates failureCount before it stores an error. Show WaitingForCore
+  // on the first failure, even while the request keeps retrying.
   watch(
-    [() => query.data.value, () => query.error.value, jwt],
-    ([data, error, token]) => {
+    [
+      () => query.data.value,
+      () => query.error.value,
+      () => query.failureCount.value,
+      () => query.failureReason.value,
+      jwt,
+    ],
+    ([data, error, failures, reason, token]) => {
       const settled =
-        data !== undefined || isRefusedToken(error) || !sendableJwt(token);
+        data !== undefined ||
+        error !== undefined ||
+        failures >= 1 ||
+        reason !== undefined ||
+        !sendableJwt(token);
       if (settled) bootResolved.value = true;
     },
     { immediate: true, flush: "sync" },

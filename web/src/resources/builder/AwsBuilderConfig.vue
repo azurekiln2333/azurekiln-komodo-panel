@@ -99,7 +99,7 @@ const instanceTypes = computed<string[]>(
         :description="t('Configure the AWS region to launch the instance in.')"
       >
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="pick('region') ?? ''"
           :placeholder="t('Input region')"
@@ -113,7 +113,7 @@ const instanceTypes = computed<string[]>(
         :description="t('Choose the instance type to launch')"
       >
         <input
-          class="input"
+          class="ak-input"
           type="text"
           list="aws-builder-instance-types"
           :value="pick('instance_type') ?? ''"
@@ -131,7 +131,7 @@ const instanceTypes = computed<string[]>(
         :description="t('Create an AMI with Docker and Komodo Periphery installed.')"
       >
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="pick('ami_id') ?? ''"
           :placeholder="t('Input AMI ID')"
@@ -145,7 +145,7 @@ const instanceTypes = computed<string[]>(
         :description="t('The size of the disk to attach to the instance.')"
       >
         <input
-          class="input"
+          class="ak-input"
           type="number"
           min="0"
           :value="pick('volume_gb') ?? 0"
@@ -160,7 +160,7 @@ const instanceTypes = computed<string[]>(
         :description="t('Attach a key pair to the instance')"
       >
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="pick('key_pair_name') ?? ''"
           :placeholder="t('Input key pair name')"
@@ -176,7 +176,7 @@ const instanceTypes = computed<string[]>(
         :description="t('Configure the subnet to launch the instance in.')"
       >
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="pick('subnet_id') ?? ''"
           :placeholder="t('Input subnet ID')"
@@ -239,7 +239,7 @@ const instanceTypes = computed<string[]>(
         :description="t('If provided, the associated private key must be set as Periphery \'private_key\'.')"
       >
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="pick('periphery_public_key') ?? ''"
           placeholder="custom-public-key"
@@ -250,7 +250,7 @@ const instanceTypes = computed<string[]>(
 
       <ConfigItem :label="t('Port')" :description="t('Configure the port to connect to Periphery on.')">
         <input
-          class="input"
+          class="ak-input"
           type="number"
           :value="pick('port') ?? 8120"
           :placeholder="t('Input port')"

@@ -20,27 +20,27 @@ withDefaults(
 </script>
 
 <template>
-  <div class="empty" :class="{ framed, compact }">
-    <div v-if="$slots.icon" class="empty-illustration">
+  <div class="ak-empty" :class="{ 'is-framed': framed, 'is-compact': compact }">
+    <div v-if="$slots.icon" class="ak-empty-icon">
       <slot name="icon" />
     </div>
-    <h3>{{ title }}</h3>
+    <h3 class="ak-empty-title">{{ title }}</h3>
     <p v-if="message">{{ message }}</p>
     <slot />
-    <div v-if="$slots.actions" class="row">
+    <div v-if="$slots.actions" class="ak-row">
       <slot name="actions" />
     </div>
   </div>
 </template>
 
 <style scoped>
-.empty:not(.framed) {
+.ak-empty:not(.is-framed) {
   border: 0;
   background: transparent;
   padding: 24px 16px;
 }
 
-.empty.compact {
+.ak-empty.is-compact {
   padding: 24px 16px;
   gap: 8px;
 }

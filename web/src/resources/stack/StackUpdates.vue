@@ -68,7 +68,7 @@ function tone(status: string | undefined): "running" | "building" | "error" | "u
           {{ update.operation ?? t("stacks.updates.unknown") }}
         </RouterLink>
         <StatusBadge :label="update.status ?? t('stacks.state.unknown')" :tone="tone(update.status)" />
-        <span class="small muted">{{ when(update.start_ts) }}</span>
+        <span class="ak-small ak-muted">{{ when(update.start_ts) }}</span>
       </li>
     </ul>
     <EmptyState

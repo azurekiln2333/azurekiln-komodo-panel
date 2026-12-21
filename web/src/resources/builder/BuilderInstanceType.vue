@@ -7,7 +7,7 @@
  */
 <script setup lang="ts">
 import { computed } from "vue";
-import { Cpu } from "lucide-vue-next";
+import { Cpu } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import { useBuilder } from "./index";
@@ -30,11 +30,11 @@ const serverIds = computed(() =>
 <template>
   <span v-if="info?.builder_type === 'Server'" class="builder-instance-type">
     <ResourceLink v-for="serverId in serverIds" :key="serverId" type="Server" :id="serverId" />
-    <span v-if="serverIds.length === 0" class="muted">{{ t("No servers") }}</span>
+    <span v-if="serverIds.length === 0" class="ak-muted">{{ t("No servers") }}</span>
   </span>
   <span v-else-if="info?.instance_type" class="builder-instance-type">
     <Cpu :size="14" aria-hidden="true" />
     {{ info.instance_type }}
   </span>
-  <span v-else class="muted">—</span>
+  <span v-else class="ak-muted">—</span>
 </template>

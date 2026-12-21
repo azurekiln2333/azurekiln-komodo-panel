@@ -10,7 +10,7 @@
  */
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { Info, Trash2, Waypoints } from "lucide-vue-next";
+import { Info, Trash2, Waypoints } from "@/ui/ak-icons";
 import { useExecute, usePermissions, useRead, useSetTitle } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import {
@@ -242,7 +242,7 @@ const crumbs = computed(() => [
 
         <div class="network-hero__meta">
           <span class="network-hero__type">{{ t("docker.network") }}</span>
-          <span v-if="network?.Id ?? listItem?.id" class="network-hero__id mono">
+          <span v-if="network?.Id ?? listItem?.id" class="network-hero__id ak-mono">
             {{ network?.Id ?? listItem?.id }}
           </span>
           <span class="network-hero__scope">
@@ -253,7 +253,7 @@ const crumbs = computed(() => [
           </span>
         </div>
 
-        <p v-if="!builtin" class="small muted">
+        <p v-if="!builtin" class="ak-small ak-muted">
           {{ unused ? tx("unusedHint") : tx("usedHint") }}
         </p>
       </header>
@@ -309,13 +309,13 @@ const crumbs = computed(() => [
               {{ row.Driver ?? "—" }}
             </template>
             <template #cell-Subnet="{ row }">
-              <span class="mono">{{ row.Subnet ?? "—" }}</span>
+              <span class="ak-mono">{{ row.Subnet ?? "—" }}</span>
             </template>
             <template #cell-Gateway="{ row }">
-              <span class="mono">{{ row.Gateway ?? "—" }}</span>
+              <span class="ak-mono">{{ row.Gateway ?? "—" }}</span>
             </template>
             <template #cell-IPRange="{ row }">
-              <span class="mono">{{ row.IPRange ?? "—" }}</span>
+              <span class="ak-mono">{{ row.IPRange ?? "—" }}</span>
             </template>
           </DataTable>
         </SectionCard>
@@ -334,16 +334,16 @@ const crumbs = computed(() => [
                 :server-id="serverId"
                 :name="String(row.Name)"
               />
-              <span v-else class="muted">{{ tx("unknownName") }}</span>
+              <span v-else class="ak-muted">{{ tx("unknownName") }}</span>
             </template>
             <template #cell-IPv4Address="{ row }">
-              <span class="mono">{{ row.IPv4Address || "—" }}</span>
+              <span class="ak-mono">{{ row.IPv4Address || "—" }}</span>
             </template>
             <template #cell-IPv6Address="{ row }">
-              <span class="mono">{{ row.IPv6Address || "—" }}</span>
+              <span class="ak-mono">{{ row.IPv6Address || "—" }}</span>
             </template>
             <template #cell-MacAddress="{ row }">
-              <span class="mono">{{ row.MacAddress || "—" }}</span>
+              <span class="ak-mono">{{ row.MacAddress || "—" }}</span>
             </template>
           </DataTable>
         </SectionCard>

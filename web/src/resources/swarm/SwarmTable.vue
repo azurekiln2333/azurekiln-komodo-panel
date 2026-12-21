@@ -78,7 +78,7 @@ const rowKey = (row: SwarmListItem) => row.id;
       />
     </template>
     <template #cell-Servers="{ row }">
-      <span class="mono">{{ row.info?.server_ids?.length ?? 0 }}</span>
+      <span class="ak-mono">{{ row.info?.server_ids?.length ?? 0 }}</span>
     </template>
     <template #cell-Tags="{ row }">
       <ResourceTags type="Swarm" :id="row.id" :tags="row.tags ?? []" />
@@ -87,11 +87,11 @@ const rowKey = (row: SwarmListItem) => row.id;
 </template>
 
 <style scoped>
-.mono {
+.ak-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
   font-size: 0.86em;
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

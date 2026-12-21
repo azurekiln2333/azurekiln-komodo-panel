@@ -153,7 +153,7 @@ const dirty = computed(() => Object.keys(update).length > 0);
           <input
             :id="`server-address-${id}`"
             v-model="address"
-            class="input mono"
+            class="ak-input ak-mono"
             type="text"
             placeholder="12.34.56.78:8120"
             :disabled="!canWrite"
@@ -179,7 +179,7 @@ const dirty = computed(() => Object.keys(update).length > 0);
           <input
             :id="`server-external-${id}`"
             v-model="externalAddress"
-            class="input mono"
+            class="ak-input ak-mono"
             type="text"
             placeholder="my.server.int"
             :disabled="!canWrite"
@@ -197,7 +197,7 @@ const dirty = computed(() => Object.keys(update).length > 0);
           <input
             :id="`server-region-${id}`"
             v-model="region"
-            class="input"
+            class="ak-input"
             type="text"
             :placeholder="tr('docker.regionPlaceholder')"
             :disabled="!canWrite"
@@ -278,13 +278,13 @@ const dirty = computed(() => Object.keys(update).length > 0);
         :label="tr('docker.cpuWarning')"
         :description="tr('docker.cpuWarningDescription')"
       >
-        <input v-model.number="cpuWarning" class="input num" type="number" min="0" max="100" :disabled="!canWrite" />
+        <input v-model.number="cpuWarning" class="ak-input num" type="number" min="0" max="100" :disabled="!canWrite" />
       </ConfigItem>
       <ConfigItem
         :label="tr('docker.cpuCritical')"
         :description="tr('docker.cpuCriticalDescription')"
       >
-        <input v-model.number="cpuCritical" class="input num" type="number" min="0" max="100" :disabled="!canWrite" />
+        <input v-model.number="cpuCritical" class="ak-input num" type="number" min="0" max="100" :disabled="!canWrite" />
       </ConfigItem>
     </ConfigSection>
 
@@ -296,13 +296,13 @@ const dirty = computed(() => Object.keys(update).length > 0);
         :label="tr('docker.memWarning')"
         :description="tr('docker.memWarningDescription')"
       >
-        <input v-model.number="memWarning" class="input num" type="number" min="0" max="100" :disabled="!canWrite" />
+        <input v-model.number="memWarning" class="ak-input num" type="number" min="0" max="100" :disabled="!canWrite" />
       </ConfigItem>
       <ConfigItem
         :label="tr('docker.memCritical')"
         :description="tr('docker.memCriticalDescription')"
       >
-        <input v-model.number="memCritical" class="input num" type="number" min="0" max="100" :disabled="!canWrite" />
+        <input v-model.number="memCritical" class="ak-input num" type="number" min="0" max="100" :disabled="!canWrite" />
       </ConfigItem>
     </ConfigSection>
 
@@ -314,13 +314,13 @@ const dirty = computed(() => Object.keys(update).length > 0);
         :label="tr('docker.diskWarning')"
         :description="tr('docker.diskWarningDescription')"
       >
-        <input v-model.number="diskWarning" class="input num" type="number" min="0" max="100" :disabled="!canWrite" />
+        <input v-model.number="diskWarning" class="ak-input num" type="number" min="0" max="100" :disabled="!canWrite" />
       </ConfigItem>
       <ConfigItem
         :label="tr('docker.diskCritical')"
         :description="tr('docker.diskCriticalDescription')"
       >
-        <input v-model.number="diskCritical" class="input num" type="number" min="0" max="100" :disabled="!canWrite" />
+        <input v-model.number="diskCritical" class="ak-input num" type="number" min="0" max="100" :disabled="!canWrite" />
       </ConfigItem>
     </ConfigSection>
 
@@ -339,7 +339,7 @@ const dirty = computed(() => Object.keys(update).length > 0);
       </ConfigItem>
     </ConfigSection>
 
-    <p v-if="!available" class="small muted">
+    <p v-if="!available" class="ak-small ak-muted">
       {{ tr("docker.configUnreachableHint") }}
     </p>
   </ConfigLayout>

@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   RefreshCcw,
   Sparkles,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useExecute,

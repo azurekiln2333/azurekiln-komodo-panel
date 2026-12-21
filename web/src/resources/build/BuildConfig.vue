@@ -59,7 +59,7 @@
       :hidden="!showGit"
     >
       <template #actions>
-        <button type="button" class="btn btn-ghost" @click="showGit = !showGit">
+        <button type="button" class="ak-btn is-ghost" @click="showGit = !showGit">
           {{ showGit ? "−" : "+" }}
         </button>
       </template>
@@ -77,7 +77,7 @@
           <div class="cfg-inline">
             <button
               type="button"
-              class="btn btn-ghost"
+              class="ak-btn is-ghost"
               :disabled="disabled"
               @click="set({ git_https: !gitHttps })"
             >
@@ -176,7 +176,7 @@
       <button
         v-if="!disabled"
         type="button"
-        class="btn btn-ghost cfg-registry-add"
+        class="ak-btn is-ghost cfg-registry-add"
         @click="addRegistry"
       >
         + {{ t("resources.build.addRegistry") }}
@@ -319,7 +319,7 @@
       :hidden="!showWebhooks"
     >
       <template #actions>
-        <button type="button" class="btn btn-ghost" @click="showWebhooks = !showWebhooks">
+        <button type="button" class="ak-btn is-ghost" @click="showWebhooks = !showWebhooks">
           {{ showWebhooks ? "−" : "+" }}
         </button>
       </template>

@@ -10,6 +10,7 @@
 import { computed } from "vue";
 import { useI18n } from "@/i18n";
 import { useTheme } from "@/lib/theme";
+import { Monitor, Moon, Sun } from "@/ui/ak-icons";
 
 withDefaults(
   defineProps<{
@@ -39,16 +40,27 @@ const modeLabel = computed(() => {
 const modeTitle = computed(
   () => `${t("theme.label")}: ${modeLabel.value}`,
 );
+
+const ModeIcon = computed(() => {
+  if (mode.value === "light") return Sun;
+  if (mode.value === "dark") return Moon;
+  return Monitor;
+});
 </script>
 
 <template>
   <div class="locale-theme" :class="{ compact }">
-    <div v-if="!themeOnly" class="segmented locale-seg" role="group" :aria-label="t('locale.label')">
+    <div
+      v-if="!themeOnly"
+      class="ak-segmented is-sm locale-seg"
+      role="group"
+      :aria-label="t('locale.label')"
+    >
       <button
         v-for="item in LOCALES"
         :key="item.value"
         type="button"
-        :class="{ active: locale === item.value }"
+        :class="{ 'is-active': locale === item.value }"
         :aria-pressed="locale === item.value"
         :title="t(`locale.${item.value}`)"
         @click="setLocale(item.value)"
@@ -58,52 +70,13 @@ const modeTitle = computed(
     </div>
 
     <button
-      class="btn ghost theme-btn"
+      class="ak-icon-btn theme-btn"
       type="button"
       :title="modeTitle"
       :aria-label="modeTitle"
       @click="cycleTheme"
     >
-      <svg
-        v-if="mode === 'light'"
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
-      </svg>
-      <svg
-        v-else-if="mode === 'dark'"
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-      </svg>
-      <svg
-        v-else
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="2" y="4" width="20" height="13" rx="2" />
-        <path d="M8 21h8M12 17v4" />
-      </svg>
+      <component :is="ModeIcon" class="ak-ico" :size="18" aria-hidden="true" />
       <span v-if="!compact" class="theme-label">{{ modeLabel }}</span>
     </button>
   </div>
@@ -117,14 +90,10 @@ const modeTitle = computed(
   min-width: 0;
 }
 
-.locale-seg button {
-  padding: 5px 9px;
-  font-size: 12px;
-}
-
 .theme-btn {
-  height: 32px;
-  padding-inline: 9px;
+  gap: 6px;
+  width: auto;
+  padding-inline: 8px;
   font-size: 12.5px;
 }
 

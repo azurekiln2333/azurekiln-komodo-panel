@@ -42,7 +42,7 @@ const overflow = computed(() => Math.max(0, resolved.value.length - props.max));
       +{{ overflow }}
     </span>
   </div>
-  <span v-else class="muted">—</span>
+  <span v-else class="ak-muted">—</span>
 </template>
 
 <style scoped>

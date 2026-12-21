@@ -88,7 +88,7 @@ function back() {
         </EntityHeader>
 
         <div class="resource-sub-page-parent">
-          <span class="small muted">{{ parentName }}</span>
+          <span class="ak-small ak-muted">{{ parentName }}</span>
           <ResourceLink :type="parentType" :id="parentId" />
         </div>
 

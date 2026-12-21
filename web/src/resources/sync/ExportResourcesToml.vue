@@ -37,11 +37,11 @@ const empty = computed(() => !exported.isPending.value && toml.value.length === 
 <template>
   <Button variant="default" @click="open = true">{{ t("Export to TOML") }}</Button>
   <Modal v-model:open="open" :title="t('Export Resources to TOML')" xwide>
-    <p class="muted">
+    <p class="ak-muted">
       {{ t("The resources this sync includes, as TOML, ready to paste into its file.") }}
     </p>
-    <p v-if="exported.isPending.value" class="muted">{{ t("Exporting…") }}</p>
-    <p v-else-if="empty" class="muted"><Pill small>{{ t("Nothing to export") }}</Pill></p>
+    <p v-if="exported.isPending.value" class="ak-muted">{{ t("Exporting…") }}</p>
+    <p v-else-if="empty" class="ak-muted"><Pill small>{{ t("Nothing to export") }}</Pill></p>
     <template v-else>
       <CopyButton :content="toml" />
       <CodeEditor :model-value="toml" language="toml" read-only :height="480" />

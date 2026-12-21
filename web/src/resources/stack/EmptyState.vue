@@ -18,7 +18,7 @@ const { t } = useI18n();
 <template>
   <div class="stack-empty">
     <svg
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -46,7 +46,7 @@ const { t } = useI18n();
   border-radius: var(--radius);
   background: var(--panel-2);
 }
-.stack-empty .icon {
+.stack-empty .ak-icon {
   width: 24px;
   height: 24px;
   color: var(--faint);

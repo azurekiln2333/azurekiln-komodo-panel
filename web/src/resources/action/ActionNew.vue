@@ -5,13 +5,13 @@
 
   <Modal v-model:open="open" :title="t('resources.action.one')" narrow>
     <div class="action-new">
-      <label class="field-label" for="action-new-name">
+      <label class="ak-label" for="action-new-name">
         {{ t("resources.common.name") }}
       </label>
       <input
         id="action-new-name"
         v-model="name"
-        class="field-input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         spellcheck="false"

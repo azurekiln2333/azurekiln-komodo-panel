@@ -19,7 +19,7 @@
 
     <template #panel-alerts>
       <div class="repo-tab-panel">
-        <p class="small muted">{{ t("resources.repo.tabs.alertsDescription") }}</p>
+        <p class="ak-small ak-muted">{{ t("resources.repo.tabs.alertsDescription") }}</p>
         <ul v-if="alerts.length" class="repo-tab-list">
           <li v-for="alert in alerts" :key="alertId(alert)">
             <RouterLink class="repo-tab-link" :to="`/alerts/${alertId(alert)}`">
@@ -27,7 +27,7 @@
             </RouterLink>
           </li>
         </ul>
-        <p v-else class="small muted">{{ t("alerts.noAlerts") }}</p>
+        <p v-else class="ak-small ak-muted">{{ t("alerts.noAlerts") }}</p>
       </div>
     </template>
 
@@ -40,7 +40,7 @@
             </RouterLink>
           </li>
         </ul>
-        <p v-else class="small muted">{{ t("updates.noUpdates") }}</p>
+        <p v-else class="ak-small ak-muted">{{ t("updates.noUpdates") }}</p>
       </div>
     </template>
   </Tabs>

@@ -7,7 +7,7 @@
  * Swarm is reachable from the Swarm page.
  */
 import { computed } from "vue";
-import { Boxes, Rocket } from "lucide-vue-next";
+import { Boxes, Rocket } from "@/ui/ak-icons";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import { StatusBadge } from "@/ui";
@@ -104,7 +104,7 @@ const rowKey = (row: Row) => row.id;
         <ResourceLink type="Deployment" :id="row.id" />
       </template>
       <template #cell-image="{ row }">
-        <span class="mono muted">{{ row.info?.image ?? t("common.unknown") }}</span>
+        <span class="ak-mono ak-muted">{{ row.info?.image ?? t("common.unknown") }}</span>
       </template>
       <template #cell-state="{ row }">
         <StatusBadge :label="row.info?.state ?? t('common.unknown')" />
@@ -119,11 +119,11 @@ const rowKey = (row: Row) => row.id;
   flex-direction: column;
   gap: 28px;
 }
-.mono {
+.ak-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
   font-size: 0.86em;
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

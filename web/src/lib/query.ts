@@ -14,6 +14,7 @@ import {
   isRef,
   onScopeDispose,
   ref,
+  shallowReactive,
   shallowRef,
   watch,
   type Ref,
@@ -95,7 +96,8 @@ export interface QueryRetryDelayFn {
   (failureCount: number, error: unknown): number;
 }
 
-const cache = new Map<string, QueryCacheEntry>();
+// Track misses and clears by key without wrapping the refs inside each entry.
+const cache = shallowReactive(new Map<string, QueryCacheEntry>());
 /** Global listeners (used by `useConfigCanWrite`). */
 const listeners = new Set<() => void>();
 /** Per-entry listeners: updating key A never wakes an observer of key B. */
@@ -271,9 +273,12 @@ export function fetchQuery<T>(
   let entry = cache.get(hash) as QueryCacheEntry<T> | undefined;
   if (!entry) entry = createEntry<T>(hash, key);
 
+  // Concurrent readers share the answer, including the initial GetUser.
   const pending = inFlight.get(hash) as Promise<T | undefined> | undefined;
-  if (pending && !force) return Promise.resolve(entry.data.value);
+  if (pending && !force) return pending;
   if (entry.isFetching.value && !force) {
+    // Fetching without a tracked promise (an older caller cleared it):
+    // never hand back a second request for the same entry.
     return Promise.resolve(entry.data.value);
   }
 
@@ -282,8 +287,11 @@ export function fetchQuery<T>(
 
   const runFetch = async (): Promise<T | undefined> => {
     for (let attempt = 0; ; attempt += 1) {
+      // A sign-out or account change invalidates both answers and retries.
+      if (cache.get(hash) !== entry) return undefined;
       try {
         const data = await options.queryFn();
+        if (cache.get(hash) !== entry) return undefined;
         if (entry.data.value !== data) entry.data.value = data;
         if (entry.error.value !== undefined) entry.error.value = undefined;
         if (entry.status.value !== "success") entry.status.value = "success";
@@ -297,6 +305,7 @@ export function fetchQuery<T>(
         options.onSuccess?.(data);
         return data;
       } catch (error) {
+        if (cache.get(hash) !== entry) return undefined;
         if (shouldRetry(options.retry, attempt, error)) {
           const delay = options.retryDelay
             ? options.retryDelay(attempt, error)
@@ -444,7 +453,17 @@ export function useQuery<T>(options: UseQueryOptions<T>): UseQueryReturn<T> {
   let activeHash = readState()[0];
 
   const syncFromEntry = (entry: QueryCacheEntry<T> | undefined) => {
-    if (!entry) return;
+    if (!entry) {
+      // The previous account's answer must not settle the next login.
+      shown = undefined;
+      data.value = undefined;
+      error.value = undefined;
+      failureCount.value = 0;
+      failureReason.value = undefined;
+      isFetching.value = false;
+      isPending.value = true;
+      return;
+    }
     if (entry.data.value !== undefined) {
       if (data.value !== entry.data.value) data.value = entry.data.value;
       shown = entry.data.value;
@@ -459,7 +478,11 @@ export function useQuery<T>(options: UseQueryOptions<T>): UseQueryReturn<T> {
     if (isFetching.value !== entry.isFetching.value) {
       isFetching.value = entry.isFetching.value;
     }
-    if (entry.status.value === "success" && isPending.value) isPending.value = false;
+    // A settled entry (also an error) is not pending any more: a query
+    // whose request failed must never leave `isPending` stuck true.
+    if (entry.status.value !== "pending" && isPending.value) {
+      isPending.value = false;
+    }
   };
 
   const run = async (force: boolean): Promise<void> => {
@@ -527,7 +550,8 @@ export function useQuery<T>(options: UseQueryOptions<T>): UseQueryReturn<T> {
       }
       const hashChanged = hash !== activeHash;
       const becameEnabled = previous !== undefined && previous[1] === false;
-      if (!hashChanged && !becameEnabled) return;
+      // A token switch can keep both the hash and enabled flag unchanged.
+      if (!hashChanged && !becameEnabled && cache.has(hash)) return;
       if (hashChanged) {
         // Keep the table's rows on screen through the change.
         const placeholder = options.placeholderData;
@@ -539,7 +563,7 @@ export function useQuery<T>(options: UseQueryOptions<T>): UseQueryReturn<T> {
         activeHash = hash;
         subscribeHash(hash);
       }
-      void run(true);
+      void run(false);
     },
     { flush: "sync" },
   );
@@ -652,8 +676,8 @@ export function queryCacheKeys(): QueryKey[] {
 
 /** Drop every query: called on user switch / sign out. */
 export function clearAllQueries(): void {
-  cache.clear();
   inFlight.clear();
+  cache.clear();
   notifyAll();
 }
 

@@ -28,7 +28,7 @@ function onClick() {
 
 <template>
   <button
-    class="ws-status"
+    class="ak-icon-btn ws-status"
     :class="{ 'is-connected': connected }"
     type="button"
     :title="title"
@@ -38,3 +38,22 @@ function onClick() {
     <span class="dot" aria-hidden="true" />
   </button>
 </template>
+
+<style scoped>
+.ws-status {
+  position: relative;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ak-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-danger) 18%, transparent);
+}
+
+.ws-status.is-connected .dot {
+  background: var(--ak-success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ak-success) 18%, transparent);
+}
+</style>

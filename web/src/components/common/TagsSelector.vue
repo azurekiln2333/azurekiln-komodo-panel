@@ -88,14 +88,14 @@ onBeforeUnmount(() =>
 </script>
 
 <template>
-  <div ref="root" class="tags-selector-wrap" @focusin="open = true" @focusout="open = false">
-    <div class="tags-selector">
-      <span v-for="tag in selected" :key="tag.id" class="tag-badge" :style="{ '--tag-color': tag.color }">
-        <span class="tag-dot" aria-hidden="true" />
-        <span class="truncate">{{ tag.name }}</span>
+  <div ref="root" class="ak-menu-wrap tags-selector-wrap" @focusin="open = true" @focusout="open = false">
+    <div class="ak-row tags-selector">
+      <span v-for="tag in selected" :key="tag.id" class="ak-tag" :style="{ '--ak-tag-color': tag.color }">
+        <span class="ak-tag-dot" aria-hidden="true" />
+        <span class="ak-truncate">{{ tag.name }}</span>
         <button
           v-if="!disabled"
-          class="tag-remove"
+          class="tags-remove"
           type="button"
           :aria-label="t('tags.removeTag')"
           @click="remove(tag.id)"
@@ -106,7 +106,7 @@ onBeforeUnmount(() =>
 
       <input
         v-model="filter"
-        class="input sm tags-input"
+        class="ak-input is-sm tags-input"
         type="text"
         :disabled="disabled"
         :placeholder="t('tags.addPlaceholder')"
@@ -116,21 +116,21 @@ onBeforeUnmount(() =>
       />
     </div>
 
-    <Transition name="dropdown-pop">
-      <div v-if="open && (available.length || canCreate)" class="tags-picker-pop">
+    <Transition name="ak-dropdown-pop">
+      <div v-if="open && (available.length || canCreate)" class="ak-menu tags-picker">
         <button
           v-for="tag in available"
           :key="tag.id"
-          class="tags-picker-option"
+          class="ak-menu-item tags-picker-option"
           type="button"
           @click="add(tag.id)"
         >
-          <span class="tag-dot" :style="{ background: tag.color }" aria-hidden="true" />
+          <span class="ak-tag-dot" :style="{ background: tag.color }" aria-hidden="true" />
           {{ tag.name }}
         </button>
 
-        <button v-if="canCreate" class="tags-picker-option" type="button" @click="create">
-          <span class="pill sm accent">{{ t("tags.create") }}</span>
+        <button v-if="canCreate" class="ak-menu-item tags-picker-option" type="button" @click="create">
+          <span class="ak-badge is-primary is-sm">{{ t("tags.create") }}</span>
           {{ filter.trim() }}
         </button>
       </div>
@@ -151,7 +151,7 @@ onBeforeUnmount(() =>
   min-width: 120px;
 }
 
-.tags-picker-pop {
+.tags-picker {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -160,20 +160,27 @@ onBeforeUnmount(() =>
   max-height: 220px;
   overflow-y: auto;
   padding: 6px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: var(--shadow-pop);
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow-pop);
 }
 
-.tag-remove {
+.tags-picker-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.tags-remove {
   display: inline-grid;
   place-items: center;
   width: 14px;
   height: 14px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ak-radius-xs);
   background: transparent;
   color: inherit;
   font-size: 13px;
@@ -182,16 +189,8 @@ onBeforeUnmount(() =>
   opacity: 0.65;
 }
 
-.tag-remove:hover {
+.tags-remove:hover {
   opacity: 1;
   background: color-mix(in srgb, currentColor 18%, transparent);
-}
-
-.tag-dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--tag-color, var(--muted));
 }
 </style>

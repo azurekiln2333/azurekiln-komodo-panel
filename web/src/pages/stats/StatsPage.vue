@@ -19,7 +19,7 @@ import {
   MemoryStick,
   Server as ServerIcon,
   Upload,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useDebouncedTermSearch,
@@ -330,11 +330,13 @@ function fmtPercent(value: number | undefined): string {
  * and above. Mirrors `StatBar`'s default `warnAt` / `dangerAt` so the table and
  * the summary bars above it never disagree.
  */
-function usageTone(percent: number | undefined): "ok" | "warn" | "danger" {
-  if (percent == null || !Number.isFinite(percent)) return "ok";
-  if (percent >= 90) return "danger";
-  if (percent >= 75) return "warn";
-  return "ok";
+function usageTone(
+  percent: number | undefined,
+): "is-success" | "is-warning" | "is-danger" {
+  if (percent == null || !Number.isFinite(percent)) return "is-success";
+  if (percent >= 90) return "is-danger";
+  if (percent >= 75) return "is-warning";
+  return "is-success";
 }
 
 /** Keeps a bar inside its track for out-of-range readings. */
@@ -396,14 +398,14 @@ const granularityModel = computed({
       </div>
     </template>
 
-    <p v-if="!servers.length" class="stats-empty muted">
+    <p v-if="!servers.length" class="stats-empty ak-muted">
       {{ t("stats.noServers") }}
     </p>
 
     <template v-else>
       <!-- current summary -->
       <SectionCard :title="t('stats.current')">
-        <div class="stats-summary">
+        <div class="stats-summary ak-summary">
           <InfoCard :label="t('stats.servers')">
             <template #icon>
               <ServerIcon :size="16" aria-hidden="true" />
@@ -420,7 +422,7 @@ const granularityModel = computed({
               <span v-if="unreachableCount > 0" class="text-danger">
                 {{ t("stats.unreachable", { count: unreachableCount }) }}
               </span>
-              <span v-if="disabledCount > 0" class="muted">
+              <span v-if="disabledCount > 0" class="ak-muted">
                 {{ t("stats.disabledCount", { count: disabledCount }) }}
               </span>
             </p>
@@ -483,7 +485,7 @@ const granularityModel = computed({
           />
         </template>
 
-        <p v-if="visibleServers.length > MAX_CHART_SERVERS" class="small muted">
+        <p v-if="visibleServers.length > MAX_CHART_SERVERS" class="ak-small ak-muted">
           {{
             t("stats.chartingFirst", {
               shown: MAX_CHART_SERVERS,
@@ -496,14 +498,14 @@ const granularityModel = computed({
           <article
             v-for="chart in chartCards"
             :key="chart.type"
-            class="chart-card"
+            class="chart-card ak-chart-card"
           >
-            <header class="chart-card-head">
+            <header class="chart-card-head ak-chart-head">
               <h3>
                 <component :is="chart.icon" :size="15" aria-hidden="true" />
                 {{ chart.label }}
               </h3>
-              <span class="chart-unit">{{ chart.unit.trim() || "%" }}</span>
+              <span class="chart-unit ak-chart-unit">{{ chart.unit.trim() || "%" }}</span>
             </header>
 
             <LineChart
@@ -543,7 +545,7 @@ const granularityModel = computed({
               <span class="stats-usage__value">{{ fmtPercent((row as ServerRow).cpu) }}</span>
               <div
                 v-if="(row as ServerRow).cpu != null"
-                class="progress"
+                class="ak-progress"
                 :class="usageTone((row as ServerRow).cpu)"
               >
                 <i :style="{ width: clampPct((row as ServerRow).cpu) + '%' }" />
@@ -555,7 +557,7 @@ const granularityModel = computed({
               <span class="stats-usage__value">{{ fmtPercent((row as ServerRow).mem) }}</span>
               <div
                 v-if="(row as ServerRow).mem != null"
-                class="progress"
+                class="ak-progress"
                 :class="usageTone((row as ServerRow).mem)"
               >
                 <i :style="{ width: clampPct((row as ServerRow).mem) + '%' }" />
@@ -567,7 +569,7 @@ const granularityModel = computed({
               <span class="stats-usage__value">{{ fmtPercent((row as ServerRow).disk) }}</span>
               <div
                 v-if="(row as ServerRow).disk != null"
-                class="progress"
+                class="ak-progress"
                 :class="usageTone((row as ServerRow).disk)"
               >
                 <i :style="{ width: clampPct((row as ServerRow).disk) + '%' }" />
@@ -601,7 +603,7 @@ const granularityModel = computed({
 }
 
 /* Inline percentage + usage bar used by the comparison table's cpu/mem/disk
- * cells. The bar reuses the global `.progress` track and tone classes so it
+ * cells. The bar reuses the global `.ak-progress` track and tone classes so it
  * matches the StatBars in the summary row above. */
 .stats-usage {
   display: grid;

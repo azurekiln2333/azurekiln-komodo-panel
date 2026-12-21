@@ -8,7 +8,7 @@
  * and the `LogSection` semantics (tail size, timestamps, refresh).
  */
 import { computed, ref } from "vue";
-import { RefreshCcw, Search } from "lucide-vue-next";
+import { RefreshCcw, Search } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";

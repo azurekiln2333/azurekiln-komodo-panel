@@ -16,16 +16,16 @@ withDefaults(
 </script>
 
 <template>
-  <div class="config-item">
-    <div v-if="!labelHidden && (label || $slots.label || $slots.description)" class="config-item-text">
-      <div class="config-item-label">
+  <div class="ak-config-item">
+    <div v-if="!labelHidden && (label || $slots.label || $slots.description)" class="ak-config-item-text">
+      <div class="ak-config-item-label">
         <slot name="label">{{ label }}</slot>
       </div>
-      <div v-if="description || $slots.description" class="config-item-desc">
+      <div v-if="description || $slots.description" class="ak-config-item-desc">
         <slot name="description">{{ description }}</slot>
       </div>
     </div>
-    <div class="config-item-control">
+    <div class="ak-config-item-control">
       <slot />
     </div>
   </div>

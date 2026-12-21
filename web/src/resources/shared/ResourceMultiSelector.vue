@@ -18,7 +18,7 @@ export { default as ResourceMultiSelector } from "./ResourceMultiSelector.vue";
  *
  */
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { X } from "lucide-vue-next";
+import { X } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { UsableResource } from "@/lib/targets";
 import { fmtResourceType } from "@/lib/formatting";
@@ -135,7 +135,7 @@ const resolvedPlaceholder = computed(
   <div ref="root" class="resource-multi-selector">
     <div class="rms-field" :class="{ disabled }" @click="open = true">
       <span v-for="option in options" :key="option.value" class="rms-chip">
-        <span class="truncate">{{ option.label }}</span>
+        <span class="ak-truncate">{{ option.label }}</span>
         <button
           v-if="!disabled"
           type="button"
@@ -149,7 +149,7 @@ const resolvedPlaceholder = computed(
 
       <input
         :value="search"
-        class="input sm rms-input"
+        class="ak-input is-sm rms-input"
         type="text"
         :disabled="disabled"
         :placeholder="resolvedPlaceholder"
@@ -173,7 +173,7 @@ const resolvedPlaceholder = computed(
       </button>
     </div>
 
-    <Transition name="dropdown-pop">
+    <Transition name="ak-dropdown-pop">
       <div v-if="open && !disabled" class="rms-pop">
         <button
           v-for="option in options"
@@ -185,13 +185,13 @@ const resolvedPlaceholder = computed(
         >
           {{ option.label }}
         </button>
-        <p v-if="!options.length" class="small muted rms-empty">
+        <p v-if="!options.length" class="ak-small ak-muted rms-empty">
           {{ t("common.empty") }}
         </p>
       </div>
     </Transition>
 
-    <p v-if="error" class="small rms-error">{{ error }}</p>
+    <p v-if="error" class="ak-small rms-error">{{ error }}</p>
   </div>
 </template>
 

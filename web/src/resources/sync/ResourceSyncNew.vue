@@ -46,7 +46,7 @@ async function create() {
       <input
         id="sync-new-name"
         v-model="name"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         :placeholder="t('Input name')"
@@ -55,7 +55,7 @@ async function create() {
     </FormField>
     <FormField :label="t('Copy From Existing')">
       <input v-model="copied" type="checkbox" />
-      <span class="muted">{{ t("Copy config from an existing sync") }}</span>
+      <span class="ak-muted">{{ t("Copy config from an existing sync") }}</span>
     </FormField>
     <template #footer>
       <Button variant="default" @click="open = false">{{ t("Cancel") }}</Button>

@@ -7,7 +7,7 @@
  * colour from the resource's Docker state.
  */
 import { computed } from "vue";
-import { Boxes, Layers, ListTodo, KeyRound, FileCog, Server, HelpCircle } from "lucide-vue-next";
+import { Boxes, Layers, ListTodo, KeyRound, FileCog, Server, HelpCircle } from "@/ui/ak-icons";
 import { useRead } from "@/lib/hooks";
 import {
   swarmNodeStateIntention,

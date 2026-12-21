@@ -17,7 +17,7 @@ export { default as ResourceTable } from "./ResourceTable.vue";
  * page and come back empty.
  */
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { Download } from "lucide-vue-next";
+import { Download } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import {
   useCanCreate,
@@ -312,7 +312,7 @@ const showUpdateFilter = computed(
   min-width: 0;
 }
 
-.resource-table-toolbar :deep(.input-wrap) {
+.resource-table-toolbar :deep(.ak-input-wrap) {
   min-width: 180px;
   flex: 0 1 280px;
 }

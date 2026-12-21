@@ -6,9 +6,13 @@
  * invalid rows keep a red border and the component exposes `valid` so a
  * parent can gate its Save button. Validation is intentionally shallow —
  * Core re-validates — the point is catching a typo before the round trip.
+ *
+ * Controls and spacing come from `@azurekiln/webui`: `.ak-input`,
+ * `.ak-icon-btn`, `.ak-btn`, `.ak-row`, `.ak-stack`, `.ak-field-error`.
  */
 import { computed, ref } from "vue";
 import { useI18n } from "@/i18n";
+import { MinusCircle, Plus } from "@/ui/ak-icons";
 
 const props = withDefaults(
   defineProps<{
@@ -72,84 +76,57 @@ function showError(index: number, value: string): boolean {
 </script>
 
 <template>
-  <div class="cidr-list">
-    <div v-for="(row, index) in modelValue" :key="index" class="cidr-row">
-      <div class="input-wrap grow">
-        <input
-          class="input mono"
-          :class="{ invalid: showError(index, row) }"
-          type="text"
-          :value="row"
-          :placeholder="placeholder"
-          :aria-label="t('common.cidrRange', { index: index + 1 })"
-          :aria-invalid="showError(index, row) || undefined"
-          :disabled="disabled"
-          autocomplete="off"
-          spellcheck="false"
-          @input="update(index, ($event.target as HTMLInputElement).value)"
-          @blur="markTouched(index)"
-        />
-      </div>
+  <div class="ak-cidr-list ak-stack-sm">
+    <div v-for="(row, index) in modelValue" :key="index" class="ak-row">
+      <input
+        class="ak-input ak-mono"
+        :class="{ 'is-invalid': showError(index, row) }"
+        type="text"
+        :value="row"
+        :placeholder="placeholder"
+        :aria-label="t('common.cidrRange', { index: index + 1 })"
+        :aria-invalid="showError(index, row) || undefined"
+        :disabled="disabled"
+        autocomplete="off"
+        spellcheck="false"
+        @input="update(index, ($event.target as HTMLInputElement).value)"
+        @blur="markTouched(index)"
+      />
       <button
-        class="icon-btn danger"
+        class="ak-icon-btn is-danger is-sm"
         type="button"
         :aria-label="t('common.remove')"
         :title="t('common.remove')"
         :disabled="disabled"
         @click="remove(index)"
       >
-        <svg
-          class="icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
-          <path d="M5 12h14" />
-        </svg>
+        <MinusCircle :size="14" aria-hidden="true" />
       </button>
     </div>
 
-    <p v-if="!valid" class="small cidr-error" role="alert">
+    <p v-if="!valid" class="ak-field-error ak-small" role="alert">
       {{ t("common.cidrInvalid") }}
     </p>
 
-    <button class="btn sm add-row" type="button" :disabled="disabled" @click="add">
-      <svg
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      >
-        <path d="M12 5v14M5 12h14" />
-      </svg>
+    <button class="ak-btn is-secondary is-sm" type="button" :disabled="disabled" @click="add">
+      <Plus :size="14" aria-hidden="true" />
       {{ t("common.addCidr") }}
     </button>
   </div>
 </template>
 
 <style scoped>
-.cidr-list {
+.ak-cidr-list {
   display: grid;
-  gap: 6px;
   min-width: 0;
 }
 
-.cidr-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.ak-cidr-list > .ak-row > .ak-input {
+  flex: 1;
   min-width: 0;
 }
 
-.cidr-error {
-  color: var(--danger);
-}
-
-.add-row {
+.ak-cidr-list > .ak-btn {
   justify-self: start;
 }
 </style>

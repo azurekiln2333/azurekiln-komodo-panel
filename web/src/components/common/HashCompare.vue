@@ -68,16 +68,16 @@ onBeforeUnmount(() => {
 <template>
   <span ref="root" class="hash-compare">
     <button
-      class="hash-compare-trigger"
+      class="ak-btn is-sm is-ghost hash-compare-trigger"
       :class="{ 'is-outdated': outOfDate }"
       type="button"
       :aria-expanded="open"
       @click="toggle"
     >
-      <span class="mono">{{ triggerText }}</span>
+      <span class="ak-mono">{{ triggerText }}</span>
       <svg
         v-if="outOfDate"
-        class="icon"
+        class="icon ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -90,18 +90,18 @@ onBeforeUnmount(() => {
       </svg>
     </button>
 
-    <Transition name="dropdown-pop">
-      <div v-if="open" class="hash-compare-pop">
+    <Transition name="ak-dropdown-pop">
+      <div v-if="open" class="ak-menu hash-compare-pop">
         <div class="hash-row">
-          <span class="pill sm accent">{{ lastLabel }}</span>
-          <code class="small muted">{{ lastHash ?? "—" }}</code>
+          <span class="ak-badge is-primary is-sm">{{ lastLabel }}</span>
+          <code class="ak-small ak-muted">{{ lastHash ?? "—" }}</code>
         </div>
         <pre>{{ lastMessage || latestMessage || t("hash.noMessage") }}</pre>
 
         <template v-if="outOfDate">
           <div class="hash-row">
-            <span class="pill sm warn">{{ t("hash.latest") }}</span>
-            <code class="small muted">{{ latestHash ?? "—" }}</code>
+            <span class="ak-badge is-warning is-sm">{{ t("hash.latest") }}</span>
+            <code class="ak-small ak-muted">{{ latestHash ?? "—" }}</code>
           </div>
           <pre>{{ latestMessage || t("hash.noMessage") }}</pre>
         </template>
@@ -111,6 +111,44 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.hash-compare {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.hash-compare-trigger {
+  max-width: 100%;
+  color: var(--ak-muted);
+}
+
+.hash-compare-trigger.is-outdated {
+  color: var(--ak-warning);
+}
+
+.hash-compare-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  width: min(360px, 92vw);
+  padding: 12px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow-pop);
+}
+
+.hash-compare-pop pre {
+  margin: 0 0 8px;
+  color: var(--ak-ink-2);
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-fs-xs);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .hash-row {
   display: flex;
   align-items: center;

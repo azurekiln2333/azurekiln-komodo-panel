@@ -217,15 +217,15 @@ function close() {
     @update:open="emit('update:open', $event)"
   >
     <div class="copy-modal">
-      <p class="copy-modal-hint small muted">
+      <p class="copy-modal-hint ak-small ak-muted">
         {{ t("resources.copy.hint", { type: typeLabel, name: sourceName }) }}
       </p>
 
-      <label class="field">
+      <label class="ak-field">
         <span>{{ t("resources.copy.newName") }}</span>
         <input
           v-model="newName"
-          class="input"
+          class="ak-input"
           type="text"
           autocomplete="off"
           spellcheck="false"
@@ -269,7 +269,7 @@ function close() {
   overflow-wrap: anywhere;
 }
 
-.copy-modal :deep(.field > span) {
+.copy-modal :deep(.ak-field > span) {
   display: block;
   margin-bottom: 4px;
   color: var(--text-2);

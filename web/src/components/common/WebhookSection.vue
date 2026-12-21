@@ -66,7 +66,7 @@ const anyBranch = computed({
 
     <ConfigItem :label="t('webhook.integration')" :description="t('webhook.integrationHint')">
       <select
-        class="select webhook-select"
+        class="ak-select webhook-select"
         :value="integration"
         :disabled="disabled"
         @change="emit('update:integration', ($event.target as HTMLSelectElement).value as 'Github' | 'Gitlab')"
@@ -78,7 +78,7 @@ const anyBranch = computed({
 
     <ConfigItem :label="t('webhook.target')" :description="t('webhook.targetHint')">
       <select
-        class="select webhook-select"
+        class="ak-select webhook-select"
         :value="idOrName"
         :disabled="disabled"
         @change="emit('update:idOrName', ($event.target as HTMLSelectElement).value as 'Id' | 'Name')"
@@ -91,7 +91,7 @@ const anyBranch = computed({
     <ConfigItem :label="t('webhook.branch')" :description="t('webhook.branchHint')">
       <div class="webhook-branch">
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="branch === '__ANY__' ? '' : branch"
           :disabled="disabled || anyBranch"
@@ -116,7 +116,7 @@ const anyBranch = computed({
       <template #default="{ id: fieldId }">
         <input
           :id="fieldId"
-          class="input mono"
+          class="ak-input ak-mono"
           type="text"
           :value="webhookSecret"
           :disabled="disabled"
@@ -167,7 +167,7 @@ const anyBranch = computed({
   min-width: 0;
 }
 
-.webhook-branch .input {
+.webhook-branch .ak-input {
   width: auto;
   flex: 1 1 160px;
   min-width: 120px;

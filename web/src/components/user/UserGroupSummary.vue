@@ -15,5 +15,5 @@ const memberCount = computed(() => {
 </script>
 
 <template>
-  <span class="pill accent">{{ memberCount }}</span>
+  <span class="ak-badge is-primary">{{ memberCount }}</span>
 </template>

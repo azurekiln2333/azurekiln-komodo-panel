@@ -16,6 +16,9 @@ import { createApp } from "vue";
 
 import App from "@/App.vue";
 import router from "@/router.ts";
+import "@azurekiln/webui/layered.css";
+import "@azurekiln/webui/console.layered.css";
+import "@azurekiln/webui/icons.layered.css";
 import "@/styles/index.css";
 import { clearLocalDrafts } from "@/lib/drafts.ts";
 import { clearStaleViewKeys } from "@/lib/tabs.ts";

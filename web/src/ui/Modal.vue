@@ -11,11 +11,12 @@
  *    returns to the opener on close when it is still in the document;
  *  - Tab is trapped within the dialog's visible focusable controls.
  *
- * Motion comes from the `modal-pop` transition defined in transitions.css —
- * the backdrop fades while `.modal` rises and scales 0.98 -> 1.
+ * Markup and motion come from `@azurekiln/webui`: `.ak-modal-backdrop`,
+ * `.ak-modal`, and the `ak-modal-pop` transition.
  */
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "@/i18n";
+import { X } from "./ak-icons";
 import IconBtn from "./IconBtn.vue";
 
 const props = withDefaults(
@@ -54,7 +55,7 @@ let pressedBackdrop = false;
 let opener: Element | null = null;
 
 function isTopmost(): boolean {
-  const backdrops = document.querySelectorAll(".modal-backdrop");
+  const backdrops = document.querySelectorAll(".ak-modal-backdrop");
   return backdrops[backdrops.length - 1] === backdrop.value;
 }
 
@@ -157,7 +158,7 @@ watch(
         ) {
           return;
         }
-        const backdrops = document.querySelectorAll(".modal-backdrop");
+        const backdrops = document.querySelectorAll(".ak-modal-backdrop");
         const top = backdrops[backdrops.length - 1];
         // Never move focus behind a replacement dialog.
         if (!top || top.contains(previous)) previous.focus({ preventScroll: true });
@@ -181,44 +182,42 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <Transition name="modal-pop">
+    <Transition name="ak-modal-pop">
       <div
         v-if="open"
         ref="backdrop"
-        class="modal-backdrop"
+        class="ak-modal-backdrop"
         @pointerdown="onDown"
         @click="onBackdropClick"
       >
         <section
           ref="dialog"
-          class="modal"
-          :class="{ narrow, wide, xwide }"
+          class="ak-modal"
+          :class="{ 'is-sm': narrow, 'is-lg': wide, 'is-xl': xwide }"
           role="dialog"
           aria-modal="true"
           :aria-label="title || undefined"
           tabindex="-1"
         >
-          <header v-if="!hideHeader" class="modal-head">
-            <div class="grow">
-              <h2>{{ title }}</h2>
-              <p v-if="subtitle">{{ subtitle }}</p>
+          <header v-if="!hideHeader" class="ak-modal-head">
+            <div class="ak-modal-titles">
+              <h2 class="ak-modal-title">{{ title }}</h2>
+              <p v-if="subtitle" class="ak-modal-subtitle">{{ subtitle }}</p>
             </div>
             <IconBtn
               v-if="dismissible"
               :label="t('common.close')"
               @click="close"
             >
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
+              <X :size="16" aria-hidden="true" />
             </IconBtn>
           </header>
 
-          <div class="modal-body">
+          <div class="ak-modal-body">
             <slot />
           </div>
 
-          <footer v-if="$slots.footer" class="modal-foot">
+          <footer v-if="$slots.footer" class="ak-modal-foot">
             <slot name="footer" />
           </footer>
         </section>

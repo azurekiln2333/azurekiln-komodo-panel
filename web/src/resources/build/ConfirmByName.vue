@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="btn btn-primary"
+    class="ak-btn is-primary"
     :disabled="loading"
     @click="open"
   >
@@ -16,7 +16,7 @@
       <input
         ref="inputEl"
         v-model="typed"
-        class="field-input"
+        class="ak-input"
         :placeholder="confirmText"
         spellcheck="false"
         @keydown.enter.prevent="submit"
@@ -26,12 +26,12 @@
       </p>
     </div>
     <template #footer>
-      <button type="button" class="btn btn-ghost" @click="isOpen = false">
+      <button type="button" class="ak-btn is-ghost" @click="isOpen = false">
         {{ t("resources.common.cancel") }}
       </button>
       <button
         type="button"
-        class="btn btn-primary"
+        class="ak-btn is-primary"
         :disabled="mismatch || loading"
         @click="submit"
       >

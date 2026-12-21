@@ -8,7 +8,7 @@
  *  - tokens are credentials: masked until revealed, never in a tooltip
  */
 import { computed, ref } from "vue";
-import { Eye, EyeOff } from "lucide-vue-next";
+import { Eye, EyeOff } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -52,7 +52,7 @@ const rows = computed(() => [
 <template>
   <div class="join-commands">
     <div class="join-commands__header">
-      <p class="muted">{{ t("swarm.join.description") }}</p>
+      <p class="ak-muted">{{ t("swarm.join.description") }}</p>
       <Button variant="ghost" size="sm" @click="show = !show">
         <EyeOff v-if="show" :size="15" />
         <Eye v-else :size="15" />
@@ -140,9 +140,5 @@ const rows = computed(() => [
   margin: 0;
   color: var(--danger);
   font-size: 0.9rem;
-}
-
-.muted {
-  color: var(--muted);
 }
 </style>

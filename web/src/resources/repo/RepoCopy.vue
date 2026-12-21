@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="btn btn-ghost"
+    class="ak-btn is-ghost"
     :disabled="!canWrite"
     @click="open = true"
   >
@@ -18,7 +18,7 @@
       <input
         :id="`repo-copy-name-${id}`"
         v-model="name"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         spellcheck="false"
@@ -28,12 +28,12 @@
     </FormField>
 
     <template #footer>
-      <button type="button" class="btn" :disabled="copying" @click="open = false">
+      <button type="button" class="ak-btn" :disabled="copying" @click="open = false">
         {{ t("resources.common.cancel") }}
       </button>
       <button
         type="button"
-        class="btn primary"
+        class="ak-btn is-primary"
         :disabled="copying || !name.trim()"
         @click="copy"
       >

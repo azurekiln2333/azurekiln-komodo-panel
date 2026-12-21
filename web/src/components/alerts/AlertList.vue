@@ -33,8 +33,8 @@ function showAll() {
       :accent="index % 2 === 0"
       :large="props.large"
     />
-    <div v-if="!visible.length" class="muted small alert-list-empty">{{ t("alerts.noAlerts") }}</div>
-    <button v-if="props.showAllLink" type="button" class="btn block" @click="showAll">
+    <div v-if="!visible.length" class="ak-muted ak-small alert-list-empty">{{ t("alerts.noAlerts") }}</div>
+    <button v-if="props.showAllLink" type="button" class="ak-btn is-block" @click="showAll">
       {{ t("common.showAll") }}
     </button>
   </div>

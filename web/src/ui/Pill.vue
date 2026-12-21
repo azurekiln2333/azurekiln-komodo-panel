@@ -12,12 +12,20 @@ withDefaults(
   }>(),
   { tone: "default", small: false },
 );
+
+const TONE_CLASS: Record<string, string> = {
+  default: "",
+  ok: "is-success",
+  accent: "is-primary",
+  warn: "is-warning",
+  danger: "is-danger",
+};
 </script>
 
 <template>
   <span
-    class="pill"
-    :class="[tone !== 'default' ? tone : '', small ? 'sm' : '']"
+    class="ak-badge"
+    :class="[TONE_CLASS[tone], small ? 'is-sm' : '']"
     :title="title"
   >
     <slot />

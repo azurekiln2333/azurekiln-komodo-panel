@@ -84,11 +84,11 @@ function onChange(event: Event) {
 
 <template>
   <div class="account-selector">
-    <span v-if="showLabel" class="label">{{ t("account.label") }}</span>
+    <span v-if="showLabel" class="ak-label">{{ t("account.label") }}</span>
 
     <select
       :id="idAttr"
-      class="select account-select"
+      class="ak-select account-select"
       :value="value"
       :disabled="disabled || !provider"
       :aria-label="t('account.label')"
@@ -104,7 +104,7 @@ function onChange(event: Event) {
       </option>
     </select>
 
-    <p v-if="provider && !accounts.length" class="small muted">
+    <p v-if="provider && !accounts.length" class="ak-small ak-muted">
       {{ t("account.noneForProvider") }}
     </p>
   </div>

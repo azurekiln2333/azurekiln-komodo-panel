@@ -27,7 +27,7 @@ export { default as ResourceLink } from "./ResourceLink.vue";
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import { CircleHelp, Monitor } from "lucide-vue-next";
+import { CircleHelp, Monitor } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import {
   RESOURCE_TARGETS,

@@ -6,7 +6,7 @@
  * Mirrors `komodo-main/ui/src/resources/swarm/docker/nodes/update.tsx`.
  */
 import { computed, ref, watch } from "vue";
-import { Pencil } from "lucide-vue-next";
+import { Pencil } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useExecute, usePermissions, useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -116,7 +116,7 @@ const isDisabled = computed(() => props.disabled || !canExecute.value || !props.
 
   <Modal v-model:open="open" :title="title" size="lg">
     <div class="update-node">
-      <p v-if="props.nodes.length === 1 && inspect.isPending.value" class="muted">
+      <p v-if="props.nodes.length === 1 && inspect.isPending.value" class="ak-muted">
         {{ t("common.loading") }}
       </p>
       <template v-else>
@@ -195,7 +195,7 @@ const isDisabled = computed(() => props.disabled || !canExecute.value || !props.
   border: 1px solid var(--border);
   border-radius: var(--radius-4, 4px);
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

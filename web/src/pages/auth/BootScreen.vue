@@ -16,31 +16,18 @@ defineProps<{
 </script>
 
 <template>
-  <div class="boot-screen" role="status" aria-live="polite">
+  <div class="ak-boot-screen" role="status" aria-live="polite">
     <img class="boot-mark" src="/favicon.svg" alt="" aria-hidden="true" />
     <span class="boot-spinner" aria-hidden="true"></span>
-    <span class="boot-label">{{ label ?? t("boot.loading") }}</span>
+    <span class="boot-label ak-muted">{{ label ?? t("boot.loading") }}</span>
   </div>
 </template>
 
 <style scoped>
-.boot-screen {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  background: var(--bg);
-  color: var(--muted);
-  z-index: 1000;
-}
-
 .boot-mark {
   width: 56px;
   height: 56px;
-  border-radius: 14px;
+  border-radius: var(--ak-radius-lg);
   display: block;
 }
 
@@ -48,14 +35,9 @@ defineProps<{
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 3px solid var(--border);
-  border-top-color: var(--accent);
+  border: 3px solid var(--ak-border);
+  border-top-color: var(--ak-primary);
   animation: boot-spin 800ms linear infinite;
-}
-
-.boot-label {
-  font-size: 0.875rem;
-  letter-spacing: 0.01em;
 }
 
 @keyframes boot-spin {
@@ -68,5 +50,10 @@ defineProps<{
   .boot-spinner {
     animation: none;
   }
+}
+
+.boot-label {
+  font-size: var(--ak-fs-sm);
+  letter-spacing: 0.01em;
 }
 </style>

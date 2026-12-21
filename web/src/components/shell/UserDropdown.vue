@@ -14,6 +14,7 @@ import { MoghAuth } from "@/api/komodo-client";
 import { useI18n } from "@/i18n";
 import { komodoClient, useUser } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
+import { Check, LogOut, User, UserPlus } from "@/ui/ak-icons";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -195,151 +196,87 @@ watch(usernames, (resolved) => {
 </script>
 
 <template>
-  <div ref="root" class="topbar-menu">
+  <div ref="root" class="ak-menu-wrap">
     <button
-      class="avatar-btn"
+      class="ak-icon-btn"
       type="button"
       :aria-label="t('user.menu')"
       :aria-expanded="open"
       :title="user?.username ?? t('user.menu')"
       @click="open = !open"
     >
-      <span class="avatar">{{ initials }}</span>
+      <span class="ak-avatar">{{ initials }}</span>
     </button>
 
-    <Transition name="dropdown-pop">
-      <div v-if="open" class="topbar-pop is-narrow" role="menu">
-        <div class="topbar-pop-head">
-          <span class="grow truncate">{{ user?.username ?? t("user.signedOutLabel") }}</span>
-          <span v-if="user?.admin" class="pill sm accent">{{ t("user.admin") }}</span>
+    <Transition name="ak-dropdown-pop">
+      <div v-if="open" class="ak-menu" role="menu">
+        <div class="ak-menu-meta ak-row-between">
+          <span class="ak-grow ak-truncate">{{ user?.username ?? t("user.signedOutLabel") }}</span>
+          <span v-if="user?.admin" class="ak-badge is-primary">{{ t("user.admin") }}</span>
         </div>
 
-        <div v-if="accounts.length > 1" class="topbar-pop-body thin-scroll">
-          <div class="dd-label">{{ t("user.accounts") }}</div>
+        <template v-if="accounts.length > 1">
+          <div class="ak-menu-label">{{ t("user.accounts") }}</div>
           <button
             v-for="account in accounts"
             :key="account.userId"
-            class="dd-item"
+            class="ak-menu-item"
             type="button"
             :disabled="account.current"
             @click="switchTo(account)"
           >
-            <svg
+            <Check
               v-if="account.current"
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              class="ak-ico"
+              :size="16"
               aria-hidden="true"
-            >
-              <path d="m20 6-11 11-5-5" />
-            </svg>
+            />
             <span v-else class="account-dot" aria-hidden="true" />
-            <span class="grow truncate">{{ account.username }}</span>
+            <span class="ak-grow ak-truncate">{{ account.username }}</span>
           </button>
-          <hr class="dd-sep" />
-        </div>
+          <hr class="ak-menu-divider" />
+        </template>
 
-        <div class="topbar-pop-body">
-          <button class="dd-item" type="button" role="menuitem" @click="goProfile">
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21a8 8 0 0 1 16 0" />
-            </svg>
-            {{ t("user.profile") }}
-          </button>
+        <button class="ak-menu-item" type="button" role="menuitem" @click="goProfile">
+          <User class="ak-ico" :size="16" aria-hidden="true" />
+          {{ t("user.profile") }}
+        </button>
 
-          <button class="dd-item" type="button" role="menuitem" @click="addAccount">
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
-            </svg>
-            {{ t("user.addAccount") }}
-          </button>
+        <button class="ak-menu-item" type="button" role="menuitem" @click="addAccount">
+          <UserPlus class="ak-ico" :size="16" aria-hidden="true" />
+          {{ t("user.addAccount") }}
+        </button>
 
-          <hr class="dd-sep" />
+        <hr class="ak-menu-divider" />
 
-          <button
-            class="dd-item danger"
-            type="button"
-            role="menuitem"
-            @click="signOut()"
-          >
-            <svg
-              class="icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
-            </svg>
-            {{ t("user.signOut") }}
-          </button>
-        </div>
+        <button
+          class="ak-menu-item is-danger"
+          type="button"
+          role="menuitem"
+          @click="signOut()"
+        >
+          <LogOut class="ak-ico" :size="16" aria-hidden="true" />
+          {{ t("user.signOut") }}
+        </button>
       </div>
     </Transition>
   </div>
 </template>
 
 <style scoped>
-.avatar-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  cursor: pointer;
-}
-
-.avatar-btn:hover {
-  background: var(--hover);
-}
-
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: #fff;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.ak-menu-label {
+  padding: 6px 10px 4px;
+  color: var(--ak-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
 }
 
 .account-dot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--ak-border-strong);
   flex: none;
 }
 </style>

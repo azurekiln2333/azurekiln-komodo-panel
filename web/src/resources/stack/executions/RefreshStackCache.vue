@@ -36,8 +36,8 @@ const visible = computed(() => canWrite.value);
   >
     <template #icon-left>
       <svg
-        class="icon"
-        :class="{ spin: isPending }"
+        class="ak-icon"
+        :class="{ 'ak-spin': isPending }"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

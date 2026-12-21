@@ -11,7 +11,7 @@
  * the next answer loads so the table never flashes empty.
  */
 import { computed, ref, watch } from "vue";
-import { CalendarClock } from "lucide-vue-next";
+import { CalendarClock } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { useDebouncedTermSearch, useRead, useSetTitle, useTagsFilter } from "@/lib/hooks";
 import {
@@ -234,13 +234,13 @@ function onSort(next: DataTableSort | null) {
           >
             {{ t("Error") }}
           </Pill>
-          <span v-if="rowScheduleTimezone(row)" class="muted">
+          <span v-if="rowScheduleTimezone(row)" class="ak-muted">
             {{ rowScheduleTimezone(row) }}
           </span>
         </template>
 
         <template #cell-next_scheduled_run="{ row }">
-          <span :class="{ muted: !rowHasNextRun(row) }">
+          <span :class="{ 'ak-muted': !rowHasNextRun(row) }">
             {{ rowNextRun(row) }}
           </span>
         </template>
@@ -281,7 +281,7 @@ function onSort(next: DataTableSort | null) {
   min-width: 0;
 }
 
-.schedules__toolbar > :deep(.pagination) {
+.schedules__toolbar > :deep(.ak-pager-nav) {
   margin-left: auto;
 }
 

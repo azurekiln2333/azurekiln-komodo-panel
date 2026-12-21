@@ -38,7 +38,7 @@ async function create() {
   <Button @click="open = true">{{ t("New Builder") }}</Button>
   <Modal v-model:open="open" :title="t('New Builder')" size="sm">
     <FormField :label="t('Builder Type')">
-      <select v-model="type" class="input">
+      <select v-model="type" class="ak-select">
         <option v-for="option in types" :key="option" :value="option">{{ option }}</option>
       </select>
     </FormField>
@@ -46,7 +46,7 @@ async function create() {
       <input
         id="builder-new-name"
         v-model="name"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         :placeholder="t('Input name')"

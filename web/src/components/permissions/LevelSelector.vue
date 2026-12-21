@@ -25,7 +25,7 @@ function onChange(event: Event) {
 
 <template>
   <select
-    class="select permission-level-select"
+    class="ak-select permission-level-select"
     :value="props.level ?? Types.PermissionLevel.None"
     :disabled="props.disabled"
     @change="onChange"

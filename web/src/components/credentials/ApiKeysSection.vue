@@ -10,7 +10,7 @@
  * expiry and delete.
  */
 import { computed, ref } from "vue";
-import { Check, KeyRound, Pencil, Plus, Trash2 } from "lucide-vue-next";
+import { Check, KeyRound, Pencil, Plus, Trash2 } from "@/ui/ak-icons";
 import {
   Button,
   CidrWhitelistInput,
@@ -381,7 +381,7 @@ function selectedDays(value: string): ExpiryDays {
           <input
             :id="id"
             v-model="name"
-            class="input"
+            class="ak-input"
             type="text"
             :placeholder="t('credentials.namePlaceholder')"
             :aria-invalid="!!nameError"
@@ -391,7 +391,7 @@ function selectedDays(value: string): ExpiryDays {
         <FormField v-slot="{ id }" :label="t('credentials.expiry')">
           <select
             :id="id"
-            class="select"
+            class="ak-select"
             :value="expires === null ? 'null' : String(expires)"
             @change="expires = selectedDays(($event.target as HTMLSelectElement).value)"
           >
@@ -428,7 +428,7 @@ function selectedDays(value: string): ExpiryDays {
       </form>
 
       <div v-else class="created-key">
-        <p class="muted">{{ t("credentials.revealOnceMessage") }}</p>
+        <p class="ak-muted">{{ t("credentials.revealOnceMessage") }}</p>
         <FormField :label="t('credentials.apiKeyKey')">
           <CopyText :value="created.key" :label="t('credentials.apiKeyKey')" />
         </FormField>
@@ -450,13 +450,13 @@ function selectedDays(value: string): ExpiryDays {
     >
       <form class="credential-form" @submit.prevent="saveEdit">
         <FormField v-slot="{ id }" :label="t('credentials.name')" :error="editNameError">
-          <input :id="id" v-model="editName" class="input" type="text" />
+          <input :id="id" v-model="editName" class="ak-input" type="text" />
         </FormField>
 
         <FormField v-slot="{ id }" :label="t('credentials.expiry')">
           <select
             :id="id"
-            class="select"
+            class="ak-select"
             :value="editExpires === null ? 'null' : String(editExpires)"
             @change="editExpires = selectedDays(($event.target as HTMLSelectElement).value)"
           >

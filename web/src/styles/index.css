@@ -1,17 +1,16 @@
 /*
  * Global stylesheet entrypoint.
  *
- * Order matters and is the same as the reference shell:
- *   tokens -> base -> shell -> dialogs -> console -> transitions
+ * All base, shell, dialog, console and transition styles are owned by
+ * `@azurekiln/webui` (v0.2.0) and imported from `web/src/main.ts` before this
+ * file:
+ *   @azurekiln/webui/layered.css
+ *   @azurekiln/webui/console.layered.css
+ *   @azurekiln/webui/icons.layered.css
  *
- * `tokens.css` must be first (everything reads its custom properties) and
- * `transitions.css` last so a component-level `<Transition>` class can win
- * over a default where they overlap.
+ * This entrypoint therefore only keeps a thin `--*` -> `--ak-*` token alias
+ * bridge (`tokens.css`), so the panel's existing `--*` custom-property names
+ * resolve to the shared design-system tokens.
  */
 
 @import "./tokens.css";
-@import "./base.css";
-@import "./shell.css";
-@import "./dialogs.css";
-@import "./console.css";
-@import "./transitions.css";

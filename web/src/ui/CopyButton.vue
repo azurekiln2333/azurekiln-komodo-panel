@@ -59,8 +59,8 @@ onBeforeUnmount(() => clearTimeout(timer));
 <template>
   <button
     v-if="asButton"
-    class="btn copy-btn"
-    :class="[{ copied, sm: size === 'sm' }]"
+    class="ak-btn copy-btn"
+    :class="[{ copied, 'is-sm': size === 'sm' }]"
     type="button"
     :disabled="disabled"
     :title="copied ? t('common.copied') : t('common.copy')"
@@ -98,7 +98,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 
   <button
     v-else
-    class="icon-btn copy-btn"
+    class="ak-icon-btn copy-btn"
     :class="{ copied }"
     type="button"
     :disabled="disabled"
@@ -135,3 +135,9 @@ onBeforeUnmount(() => clearTimeout(timer));
     </svg>
   </button>
 </template>
+
+<style scoped>
+.copy-btn.copied {
+  color: var(--ak-success);
+}
+</style>

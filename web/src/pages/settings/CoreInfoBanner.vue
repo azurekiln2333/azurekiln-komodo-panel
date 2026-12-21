@@ -45,11 +45,11 @@ function runConfirmed() {
 </script>
 
 <template>
-  <div class="core-info-banner panel">
+  <div class="core-info-banner ak-card">
     <div class="core-info-head">
       <div class="core-info-title-row">
-        <span class="mono core-info-title">{{ coreInfo?.title || "Komodo" }}</span>
-        <span class="pill accent">{{ t("settings.coreInfo") }}</span>
+        <span class="ak-mono core-info-title">{{ coreInfo?.title || "Komodo" }}</span>
+        <span class="ak-badge is-primary">{{ t("settings.coreInfo") }}</span>
       </div>
       <div class="core-info-actions">
         <Button variant="ghost" size="sm" @click="infoOpen = true">
@@ -59,7 +59,7 @@ function runConfirmed() {
     </div>
 
     <div v-if="coreInfo?.public_key" class="core-info-key">
-      <span class="muted small">{{ t("settings.publicKey") }}:</span>
+      <span class="ak-muted ak-small">{{ t("settings.publicKey") }}:</span>
       <CopyText :value="coreInfo.public_key" :label="t('settings.publicKey')" monospace />
     </div>
 

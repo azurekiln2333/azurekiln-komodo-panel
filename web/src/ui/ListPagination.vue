@@ -72,9 +72,9 @@ function go(page: number) {
 </script>
 
 <template>
-  <nav v-if="visible" class="pagination" :aria-label="t('common.pagination')">
+  <nav v-if="visible" class="ak-pager-nav" :aria-label="t('common.pagination')">
     <button
-      class="page-btn"
+      class="ak-page-num"
       type="button"
       :disabled="page === 0"
       :aria-label="t('common.firstPage')"
@@ -83,7 +83,7 @@ function go(page: number) {
       «
     </button>
     <button
-      class="page-btn"
+      class="ak-page-num"
       type="button"
       :disabled="page === 0"
       :aria-label="t('common.previousPage')"
@@ -93,11 +93,11 @@ function go(page: number) {
     </button>
 
     <template v-for="(item, index) in pages" :key="`${item}-${index}`">
-      <span v-if="item === 'gap'" class="ellipsis">…</span>
+      <span v-if="item === 'gap'" class="ak-muted ak-small">…</span>
       <button
         v-else
-        class="page-btn"
-        :class="{ active: item === page }"
+        class="ak-page-num"
+        :class="{ 'is-current': item === page }"
         type="button"
         :aria-current="item === page ? 'page' : undefined"
         @click="go(item)"
@@ -107,7 +107,7 @@ function go(page: number) {
     </template>
 
     <button
-      class="page-btn"
+      class="ak-page-num"
       type="button"
       :disabled="page >= pageCount - 1"
       :aria-label="t('common.nextPage')"
@@ -116,7 +116,7 @@ function go(page: number) {
       ›
     </button>
     <button
-      class="page-btn"
+      class="ak-page-num"
       type="button"
       :disabled="page >= pageCount - 1"
       :aria-label="t('common.lastPage')"

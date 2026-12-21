@@ -78,11 +78,20 @@ const resolvedTone = computed<StatusTone>(() => {
   const key = props.label.trim().toLowerCase().replace(/\s+/g, "-");
   return STATUS_TONES[key] ?? "unknown";
 });
+
+const TONE_CLASS: Record<StatusTone, string> = {
+  running: "is-success",
+  building: "is-primary",
+  warning: "is-warning",
+  error: "is-danger",
+  idle: "",
+  unknown: "",
+};
 </script>
 
 <template>
-  <span class="status-badge" :class="resolvedTone">
-    <span v-if="dot" class="status-dot" aria-hidden="true" />
+  <span class="ak-badge" :class="TONE_CLASS[resolvedTone]">
+    <span v-if="dot" class="ak-badge-dot" aria-hidden="true" />
     <slot>{{ label }}</slot>
   </span>
 </template>

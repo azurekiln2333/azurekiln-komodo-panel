@@ -113,17 +113,17 @@ function toggleBatch(id: string) {
 
 <template>
   <div class="user-group-page">
-    <div v-if="notFound" class="alert danger">{{ t("users.groupNotFound") }}</div>
-    <div v-else-if="!isAdminUser" class="alert danger">{{ t("users.adminOnly") }}</div>
+    <div v-if="notFound" class="ak-alert is-danger">{{ t("users.groupNotFound") }}</div>
+    <div v-else-if="!isAdminUser" class="ak-alert is-danger">{{ t("users.adminOnly") }}</div>
 
     <template v-else-if="group">
-      <div class="panel user-group-header">
+      <div class="ak-card user-group-header">
         <div>
           <div class="user-group-title-row">
             <h2>{{ group.name }}</h2>
-            <span class="pill accent">{{ userGroupMembers(group) }}</span>
+            <span class="ak-badge is-primary">{{ userGroupMembers(group) }}</span>
           </div>
-          <p class="muted small">{{ t("users.groupTitle") }}</p>
+          <p class="ak-muted ak-small">{{ t("users.groupTitle") }}</p>
         </div>
         <div class="user-group-actions">
           <Button variant="secondary" @click="renameOpen = true">{{ t("common.rename") }}</Button>
@@ -147,14 +147,14 @@ function toggleBatch(id: string) {
           </Button>
           <select
             v-if="!group.everyone && availableUsers.length"
-            class="select user-group-add"
+            class="ak-select user-group-add"
             @change="(e: Event) => { const v = (e.target as HTMLSelectElement).value; if (v) addUser.mutate({ user_group: props.id, user: v }); (e.target as HTMLSelectElement).value = ''; }"
           >
             <option value="">{{ t("users.addUser") }}</option>
             <option v-for="u in availableUsers" :key="oidOf(u)" :value="oidOf(u)">{{ u.username }}</option>
           </select>
         </div>
-        <p v-if="group.everyone" class="muted small">{{ t("users.everyoneHint") }}</p>
+        <p v-if="group.everyone" class="ak-muted ak-small">{{ t("users.everyoneHint") }}</p>
         <DataTable v-else :rows="tableRows" :columns="columns" :empty-text="t('users.noUsers')">
           <template #cell-username="{ row }">{{ row.username }}</template>
           <template #cell-type="{ row }"><UserTypeBadge :config="userOf(row).config" /></template>
@@ -169,23 +169,23 @@ function toggleBatch(id: string) {
       <BasePermissionsSection :user-target="{ type: 'UserGroup', id: props.id }" />
       <SpecificPermissionsSection :user-target="{ type: 'UserGroup', id: props.id }" />
 
-      <div v-if="renameOpen" class="modal-backdrop" @click.self="renameOpen = false">
-        <div class="modal narrow">
-          <div class="modal-head"><h2>{{ t("common.rename") }}</h2></div>
-          <div class="modal-body">
-            <input v-model="renameValue" class="input" />
+      <div v-if="renameOpen" class="ak-modal-backdrop" @click.self="renameOpen = false">
+        <div class="ak-modal is-sm">
+          <div class="ak-modal-head"><h2>{{ t("common.rename") }}</h2></div>
+          <div class="ak-modal-body">
+            <input v-model="renameValue" class="ak-input" />
           </div>
-          <div class="modal-foot">
+          <div class="ak-modal-foot">
             <Button variant="secondary" @click="renameOpen = false">{{ t("common.cancel") }}</Button>
             <Button primary :loading="rename.isPending.value" @click="saveRename">{{ t("common.save") }}</Button>
           </div>
         </div>
       </div>
 
-      <div v-if="batchOpen" class="modal-backdrop" @click.self="batchOpen = false">
-        <div class="modal">
-          <div class="modal-head"><h2>{{ t("users.setUsers") }}</h2></div>
-          <div class="modal-body">
+      <div v-if="batchOpen" class="ak-modal-backdrop" @click.self="batchOpen = false">
+        <div class="ak-modal">
+          <div class="ak-modal-head"><h2>{{ t("users.setUsers") }}</h2></div>
+          <div class="ak-modal-body">
             <label v-for="u in users ?? []" :key="oidOf(u)" class="batch-user-row">
               <input
                 type="checkbox"
@@ -197,7 +197,7 @@ function toggleBatch(id: string) {
               <UserTypeBadge :config="u.config" />
             </label>
           </div>
-          <div class="modal-foot">
+          <div class="ak-modal-foot">
             <Button variant="secondary" @click="batchOpen = false">{{ t("common.cancel") }}</Button>
             <Button primary :loading="setUsers.isPending.value" @click="saveBatch">{{ t("common.save") }}</Button>
           </div>

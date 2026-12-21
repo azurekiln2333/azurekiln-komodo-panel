@@ -3,7 +3,7 @@
     <button
       v-if="!building"
       type="button"
-      class="btn btn-primary"
+      class="ak-btn is-primary"
       :disabled="pending"
       @click="emitRun"
     >
@@ -12,7 +12,7 @@
     <button
       v-else
       type="button"
-      class="btn btn-danger"
+      class="ak-btn is-danger"
       :disabled="pending"
       @click="runCancel"
     >

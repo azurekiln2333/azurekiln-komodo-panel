@@ -28,7 +28,7 @@ const lines = computed(() => (props.log ? props.log.split("\n") : []));
   <div class="update-log">
     <div
       v-if="lines.length"
-      class="update-log-scroll thin-scroll"
+      class="update-log-scroll ak-scroll"
       :style="{ maxHeight: props.maxHeight }"
     >
       <pre class="update-log-pre"><span
@@ -38,7 +38,7 @@ const lines = computed(() => (props.log ? props.log.split("\n") : []));
         v-html="logLineToHtml(line) || '&nbsp;'"
       /></pre>
     </div>
-    <p v-else class="update-log-empty muted small">{{ t("updates.noLogOutput") }}</p>
+    <p v-else class="update-log-empty ak-muted ak-small">{{ t("updates.noLogOutput") }}</p>
   </div>
 </template>
 

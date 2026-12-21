@@ -109,7 +109,7 @@ function formatTime(ts: Types.I64 | undefined): string {
   <section class="login-records">
     <header v-if="title" class="login-records-head">
       <h2>{{ title }}</h2>
-      <span v-if="rows.length" class="muted small">
+      <span v-if="rows.length" class="ak-muted ak-small">
         {{ rows.length }}
       </span>
     </header>
@@ -127,22 +127,22 @@ function formatTime(ts: Types.I64 | undefined): string {
       </template>
 
       <template #cell-kind="{ row }">
-        <span class="pill sm">{{ kindLabel(row as unknown as Types.LoginRecord) }}</span>
+        <span class="ak-badge sm">{{ kindLabel(row as unknown as Types.LoginRecord) }}</span>
       </template>
 
       <template #cell-second_factor="{ row }">
-        <span v-if="(row as unknown as Types.LoginRecord).second_factor" class="pill sm">
+        <span v-if="(row as unknown as Types.LoginRecord).second_factor" class="ak-badge sm">
           {{ (row as unknown as Types.LoginRecord).second_factor }}
         </span>
-        <span v-else class="muted">—</span>
+        <span v-else class="ak-muted">—</span>
       </template>
 
       <template #cell-ip="{ row }">
-        <span class="mono small">{{ (row as unknown as Types.LoginRecord).ip || "—" }}</span>
+        <span class="ak-mono ak-small">{{ (row as unknown as Types.LoginRecord).ip || "—" }}</span>
       </template>
 
       <template #cell-ts="{ row }">
-        <span class="mono small">
+        <span class="ak-mono ak-small">
           {{ formatTime((row as unknown as Types.LoginRecord).ts) }}
         </span>
       </template>

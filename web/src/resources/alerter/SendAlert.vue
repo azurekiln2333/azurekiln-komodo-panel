@@ -68,7 +68,7 @@ function toggleAlerter(id: string) {
 
   <Modal v-model:open="open" :title="t('Send Test Alert')" size="md">
     <FormField :label="t('Level')">
-      <select v-model="level" class="input">
+      <select v-model="level" class="ak-select">
         <option v-for="option in levels" :key="option.value" :value="option.value">
           {{ option.label }}
         </option>
@@ -79,7 +79,7 @@ function toggleAlerter(id: string) {
       <input
         id="send-alert-message"
         v-model="message"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         :placeholder="t('Input message')"
@@ -87,7 +87,7 @@ function toggleAlerter(id: string) {
     </FormField>
 
     <FormField :label="t('Details')" :hint="t('Optional.')">
-      <textarea v-model="details" class="input" rows="4" :placeholder="t('Input details')" />
+      <textarea v-model="details" class="ak-textarea" rows="4" :placeholder="t('Input details')" />
     </FormField>
 
     <FormField :label="t('Alerters')" :hint="t('Empty sends to every Custom-whitelisted Alerter.')">
@@ -102,7 +102,7 @@ function toggleAlerter(id: string) {
           {{ alerter.name }}
         </Pill>
       </div>
-      <p v-if="selectedAlerters.length === 0" class="muted">
+      <p v-if="selectedAlerters.length === 0" class="ak-muted">
         {{ t("All Custom Alerters") }}
       </p>
     </FormField>

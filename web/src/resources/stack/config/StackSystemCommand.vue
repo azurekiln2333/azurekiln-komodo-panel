@@ -37,10 +37,10 @@ function patch(next: Partial<Types.SystemCommand>) {
 
 <template>
   <div class="stack-system-command">
-    <label class="field">
-      <span class="label">{{ t("stacks.config.commandPath") }}</span>
+    <label class="ak-field">
+      <span class="ak-label">{{ t("stacks.config.commandPath") }}</span>
       <input
-        class="input mono"
+        class="ak-input ak-mono"
         type="text"
         :value="value?.path ?? ''"
         :placeholder="t('stacks.config.commandPathPlaceholder')"
@@ -76,13 +76,13 @@ function patch(next: Partial<Types.SystemCommand>) {
   min-width: 0;
 }
 
-.stack-system-command .field {
+.stack-system-command .ak-field {
   display: grid;
   gap: 6px;
   max-width: 360px;
 }
 
-.stack-system-command .label {
+.stack-system-command .ak-label {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-2);

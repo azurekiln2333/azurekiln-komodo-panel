@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * On/off switch. The visible label is rendered inside the `<label>` so the
- * whole row is a hit target, while the actual checkbox stays reachable by
- * keyboard (`:focus-visible` draws the ring on the track).
+ * On/off switch built on the `@azurekiln/webui` `.ak-check` + `.ak-switch`
+ * pair. The visible label is rendered inside the `<label>` so the whole row
+ * is a hit target, while the actual checkbox stays reachable by keyboard.
  */
 import { useId } from "vue";
 
@@ -34,35 +34,31 @@ function onChange(event: Event) {
 </script>
 
 <template>
-  <label class="switch" :for="id">
+  <label class="ak-check" :for="id">
     <input
       :id="id"
+      class="ak-switch"
       type="checkbox"
       :checked="modelValue"
       :disabled="disabled"
       :aria-label="ariaLabel"
       @change="onChange"
     />
-    <span class="track" aria-hidden="true" />
-    <span v-if="label || hint" class="switch-text">
-      <span v-if="label" class="switch-label">{{ label }}</span>
-      <span v-if="hint" class="hint">{{ hint }}</span>
+    <span v-if="label || hint" class="ak-check-text">
+      <span v-if="label">{{ label }}</span>
+      <span v-if="hint" class="ak-hint">{{ hint }}</span>
     </span>
   </label>
 </template>
 
 <style scoped>
-.switch-text {
+.ak-check-text {
   display: grid;
-  min-width: 0;
-}
-
-.switch-label {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.hint {
+.ak-hint {
   font-weight: 400;
   font-size: 12px;
 }

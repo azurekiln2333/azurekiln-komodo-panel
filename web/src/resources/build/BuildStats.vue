@@ -28,7 +28,7 @@
       <div class="stats-pager">
         <button
           type="button"
-          class="btn btn-ghost"
+          class="ak-btn is-ghost"
           :disabled="page === 0"
           @click="page -= 1"
         >
@@ -39,7 +39,7 @@
         </span>
         <button
           type="button"
-          class="btn btn-ghost"
+          class="ak-btn is-ghost"
           :disabled="!days.length"
           @click="page += 1"
         >

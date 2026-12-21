@@ -9,6 +9,7 @@
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useI18n } from "@/i18n";
 import { useRead } from "@/lib/hooks";
+import { AlertTriangle } from "@/ui/ak-icons";
 
 const { t } = useI18n();
 
@@ -67,9 +68,9 @@ onBeforeUnmount(() => {
 });
 
 function severityTone(severity: string | undefined): string {
-  if (severity === "Critical") return "danger";
-  if (severity === "Warning") return "warn";
-  return "accent";
+  if (severity === "Critical") return "is-danger";
+  if (severity === "Warning") return "is-warning";
+  return "is-primary";
 }
 
 function alertTitle(alert: AlertRow): string {
@@ -80,48 +81,36 @@ function alertTitle(alert: AlertRow): string {
 </script>
 
 <template>
-  <div v-if="alerts.length" ref="root" class="topbar-menu">
+  <div v-if="alerts.length" ref="root" class="ak-menu-wrap">
     <button
-      class="icon-btn"
+      class="ak-icon-btn topbar-alert-btn"
       type="button"
       :aria-label="t('alerts.open', { count: alerts.length })"
       :aria-expanded="open"
       :title="t('alerts.open', { count: alerts.length })"
       @click="open = !open"
     >
-      <svg
-        class="icon icon-20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
-        <path d="M12 9v4m0 4h.01" />
-      </svg>
+      <AlertTriangle class="ak-ico" :size="20" aria-hidden="true" />
       <span class="topbar-badge">{{ alerts.length }}</span>
     </button>
 
-    <Transition name="dropdown-pop">
-      <div v-if="open" class="topbar-pop" role="menu">
-        <div class="topbar-pop-head">
+    <Transition name="ak-dropdown-pop">
+      <div v-if="open" class="ak-menu topbar-pop" role="menu">
+        <div class="topbar-pop-head ak-muted ak-small">
           {{ t("alerts.unresolved", { count: alerts.length }) }}
         </div>
-        <div class="topbar-pop-body thin-scroll">
+        <div class="topbar-pop-body ak-scroll">
           <RouterLink
             v-for="(alert, index) in alerts"
             :key="alert.id ?? index"
-            class="dd-item"
+            class="ak-menu-item"
             :to="alert.id ? `/alerts/${alert.id}` : '/alerts'"
             @click="open = false"
           >
-            <span class="pill sm" :class="severityTone(alert.severity)">
+            <span class="ak-badge" :class="severityTone(alert.severity)">
               {{ alert.severity ?? t("alerts.unknown") }}
             </span>
-            <span class="grow truncate">{{ alertTitle(alert) }}</span>
+            <span class="ak-grow ak-truncate">{{ alertTitle(alert) }}</span>
           </RouterLink>
         </div>
         <RouterLink to="/alerts" class="topbar-pop-foot" @click="open = false">
@@ -131,3 +120,64 @@ function alertTitle(alert: AlertRow): string {
     </Transition>
   </div>
 </template>
+
+<style scoped>
+.topbar-alert-btn {
+  position: relative;
+}
+
+.topbar-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: var(--ak-radius-full);
+  background: var(--ak-danger);
+  color: var(--ak-surface);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+
+.topbar-pop {
+  min-width: 300px;
+  padding: 0;
+}
+
+.topbar-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ak-border);
+}
+
+.topbar-pop-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.topbar-pop-foot {
+  display: block;
+  padding: 9px 12px;
+  border-top: 1px solid var(--ak-border);
+  color: var(--ak-primary-text);
+  font-size: var(--ak-fs-sm);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.topbar-pop-foot:hover {
+  background: var(--ak-hover);
+  text-decoration: none;
+}
+</style>

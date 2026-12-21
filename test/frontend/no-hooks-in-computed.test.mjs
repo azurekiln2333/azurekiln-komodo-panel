@@ -186,6 +186,21 @@ test("no query hook is called inside a computed() getter", () => {
   );
 });
 
+test("dashboard resource icons never register queries on each render", () => {
+  for (const type of ["Swarm", "Stack", "Deployment"]) {
+    const path = join(UI_ROOT, "resources", type.toLowerCase(), "index.ts");
+    const source = scrub(readFileSync(path, "utf8"));
+    const start = source.indexOf("const " + type + "Icon:");
+    const end = source.indexOf(type + "Icon.displayName", start);
+    assert.ok(start >= 0 && end > start, type);
+    assert.doesNotMatch(
+      source.slice(start, end),
+      /use(?:Swarm|StackListItem|Deployment|Read|Query|ListItemQuery)\s*[(]/,
+      type + " icon must use the shared item cache when rendering",
+    );
+  }
+});
+
 test("the guard actually catches a hook nested in a computed()", () => {
   const sample = `const x = computed(() => useRead("GetCoreInfo", {}).data.value);`;
   const scrubbed = scrub(sample);

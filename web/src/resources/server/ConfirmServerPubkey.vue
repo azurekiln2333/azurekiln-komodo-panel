@@ -77,7 +77,7 @@ function confirm() {
   >
     <template #icon-left>
       <svg
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -102,14 +102,14 @@ function confirm() {
     @confirm="confirm"
   >
     <p>{{ tr("docker.confirmPubkeyBody", { server: server?.name ?? id }) }}</p>
-    <p class="label">{{ tr("docker.attemptedKey") }}</p>
-    <p class="mono key">{{ shown }}</p>
+    <p class="ak-label">{{ tr("docker.attemptedKey") }}</p>
+    <p class="ak-mono key">{{ shown }}</p>
     <p v-if="note" class="note">{{ note }}</p>
   </ConfirmModal>
 </template>
 
 <style scoped>
-.label {
+.ak-label {
   margin: 12px 0 2px;
   color: var(--muted);
   font-size: 12px;

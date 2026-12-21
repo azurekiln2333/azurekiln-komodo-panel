@@ -99,7 +99,7 @@ function add() {
 
         <button
           v-if="!disabled"
-          class="icon-btn danger"
+          class="ak-icon-btn is-danger"
           type="button"
           :aria-label="t('serverIds.remove')"
           :title="t('serverIds.remove')"
@@ -121,7 +121,7 @@ function add() {
 
       <button
         v-if="!disabled"
-        class="btn sm add-server"
+        class="ak-btn is-sm add-server"
         type="button"
         @click="add"
       >

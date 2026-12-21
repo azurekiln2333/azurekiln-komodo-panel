@@ -22,7 +22,7 @@ import {
   ShieldCheck,
   Trash2,
   TriangleAlert,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import {
   Button,
   ConfirmModal,
@@ -382,16 +382,16 @@ function messageOf(e: unknown): string {
       </header>
 
       <p v-if="loading" class="field-hint">{{ t("common.loading") }}</p>
-      <p v-else-if="error && !loaded" class="alert danger" role="alert">
+      <p v-else-if="error && !loaded" class="ak-alert is-danger" role="alert">
         {{ error }}
       </p>
 
       <form v-else class="issuer-form" @submit.prevent="submit">
-        <p v-if="form.readOnly" class="alert warn">
+        <p v-if="form.readOnly" class="ak-alert is-warning">
           <TriangleAlert :size="14" />
           {{ t("settings.login.readOnly") }}
         </p>
-        <p v-if="error" class="alert danger" role="alert">{{ error }}</p>
+        <p v-if="error" class="ak-alert is-danger" role="alert">{{ error }}</p>
 
         <!-- General -->
         <Panel :title="t('settings.login.general')">
@@ -401,7 +401,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.name"
-                class="input"
+                class="ak-input"
                 type="text"
                 :disabled="form.readOnly"
                 :placeholder="t('settings.login.issuerName')"
@@ -418,7 +418,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.issuer"
-                class="input mono"
+                class="ak-input is-mono"
                 type="url"
                 :disabled="form.readOnly"
                 placeholder="https://token.actions.githubusercontent.com"
@@ -441,13 +441,13 @@ function messageOf(e: unknown): string {
         <!-- Keys source: Discovery / JwksUri / Static ONLY -->
         <Panel :title="t('settings.login.keysSource')">
           <template #icon><ShieldCheck :size="16" aria-hidden="true" /></template>
-          <p class="alert warn">
+          <p class="ak-alert is-warning">
             <TriangleAlert :size="14" />
             {{ t("settings.login.tokenReviewUnsupported") }}
           </p>
 
           <FormField v-slot="{ id }" :label="t('settings.login.keysSource')" required :error="keysError">
-            <select :id="id" v-model="form.keySource" class="select" :disabled="form.readOnly">
+            <select :id="id" v-model="form.keySource" class="ak-select" :disabled="form.readOnly">
               <option value="Discovery">{{ t("settings.login.keysSourceDiscovery") }}</option>
               <option value="JwksUri">{{ t("settings.login.keysSourceJwksUri") }}</option>
               <option value="Static">{{ t("settings.login.keysSourceStatic") }}</option>
@@ -464,7 +464,7 @@ function messageOf(e: unknown): string {
             <input
               :id="id"
               v-model="form.jwksUri"
-              class="input mono"
+              class="ak-input is-mono"
               type="url"
               :disabled="form.readOnly"
               placeholder="https://issuer/jwks"
@@ -481,7 +481,7 @@ function messageOf(e: unknown): string {
             <textarea
               :id="id"
               v-model="form.staticJwks"
-              class="textarea mono"
+              class="ak-textarea is-mono"
               rows="6"
               :disabled="form.readOnly"
               placeholder='{"keys":[]}'
@@ -508,7 +508,7 @@ function messageOf(e: unknown): string {
             <input
               :id="id"
               v-model="form.maxTokenAgeSecs"
-              class="input"
+              class="ak-input"
               type="number"
               min="0"
               :disabled="form.readOnly"
@@ -549,7 +549,7 @@ function messageOf(e: unknown): string {
                   <input
                     :id="id"
                     v-model="rule.name"
-                    class="input"
+                    class="ak-input"
                     type="text"
                     :disabled="form.readOnly"
                     :placeholder="t('settings.login.ruleName')"
@@ -560,7 +560,7 @@ function messageOf(e: unknown): string {
                   <input
                     :id="id"
                     v-model="rule.tokenTtlSecs"
-                    class="input"
+                    class="ak-input"
                     type="number"
                     min="0"
                     :disabled="form.readOnly"
@@ -574,7 +574,7 @@ function messageOf(e: unknown): string {
                 <div v-for="(claim, cIndex) in rule.claims" :key="cIndex" class="claim-row">
                   <input
                     v-model="claim.claim"
-                    class="input mono"
+                    class="ak-input is-mono"
                     type="text"
                     :disabled="form.readOnly"
                     :placeholder="t('settings.login.claimPlaceholder')"
@@ -582,7 +582,7 @@ function messageOf(e: unknown): string {
                   <span class="claim-eq">=</span>
                   <input
                     v-model="claim.pattern"
-                    class="input mono"
+                    class="ak-input is-mono"
                     type="text"
                     :disabled="form.readOnly"
                     :placeholder="t('settings.login.patternPlaceholder')"
@@ -732,7 +732,7 @@ const ListField = defineComponent({
           value.map((item, index) =>
             h("li", { class: "list-field-row", key: `${index}-${item}` }, [
               h("input", {
-                class: "input mono",
+                class: "ak-input is-mono",
                 value: item,
                 disabled: props.disabled,
                 onInput: (event: Event) => {
@@ -745,7 +745,7 @@ const ListField = defineComponent({
                 "button",
                 {
                   type: "button",
-                  class: "btn ghost sm",
+                  class: "ak-btn is-ghost is-sm",
                   disabled: props.disabled,
                   onClick: () => {
                     const next = [...value];
@@ -760,7 +760,7 @@ const ListField = defineComponent({
         ),
         h("div", { class: "list-field-add" }, [
           h("input", {
-            class: "input mono",
+            class: "ak-input is-mono",
             placeholder: props.placeholder,
             disabled: props.disabled,
             list: props.suggestions.length ? `list-${props.label}` : undefined,
@@ -778,14 +778,14 @@ const ListField = defineComponent({
             "button",
             {
               type: "button",
-              class: "btn secondary sm",
+              class: "ak-btn is-secondary is-sm",
               disabled: props.disabled,
               onClick: add,
             },
             "+",
           ),
         ]),
-        props.error ? h("p", { class: "alert danger" }, props.error) : null,
+        props.error ? h("p", { class: "ak-alert is-danger" }, props.error) : null,
         props.description
           ? h("p", { class: "field-hint" }, props.description)
           : null,
@@ -900,7 +900,7 @@ export default { components: { ListField } };
   gap: 6px;
 }
 
-.claim-row .input {
+.claim-row .ak-input {
   flex: 1;
 }
 
@@ -946,7 +946,7 @@ export default { components: { ListField } };
   gap: 6px;
 }
 
-.list-field-row .input {
+.list-field-row .ak-input {
   flex: 1;
 }
 
@@ -955,7 +955,7 @@ export default { components: { ListField } };
   gap: 6px;
 }
 
-.list-field-add .input {
+.list-field-add .ak-input {
   flex: 1;
 }
 
@@ -964,9 +964,5 @@ export default { components: { ListField } };
   color: var(--faint);
   font-size: 0.78rem;
   line-height: 1.55;
-}
-
-.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 </style>

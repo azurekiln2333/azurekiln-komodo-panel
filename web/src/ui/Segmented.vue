@@ -42,9 +42,9 @@ const resolvedOptions = computed(
 );
 
 const classes = computed(() => [
-  "segmented",
-  props.full ? "full" : "",
-  props.size === "sm" ? "sm" : "",
+  "ak-segmented",
+  props.full ? "is-full" : "",
+  props.size === "sm" ? "is-sm" : "",
 ]);
 
 function select(option: SegmentedOption<string | number>) {
@@ -59,7 +59,7 @@ function select(option: SegmentedOption<string | number>) {
       v-for="option in resolvedOptions"
       :key="String(option.value)"
       type="button"
-      :class="{ active: option.value === modelValue }"
+      :class="{ 'is-active': option.value === modelValue }"
       :aria-pressed="option.value === modelValue"
       :disabled="disabled || option.disabled"
       :title="option.title"

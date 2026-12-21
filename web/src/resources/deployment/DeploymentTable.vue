@@ -6,7 +6,7 @@
  * Mirrors `komodo-main/ui/src/resources/deployment/table.tsx`.
  */
 import { computed } from "vue";
-import { Image as ImageIcon } from "lucide-vue-next";
+import { Image as ImageIcon } from "@/ui/ak-icons";
 import type { DeploymentListItem } from "@/api/komodo-client/types";
 import { useI18n } from "@/i18n";
 import { StatusBadge, type StatusTone } from "@/ui";

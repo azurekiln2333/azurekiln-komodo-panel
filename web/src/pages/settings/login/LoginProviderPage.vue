@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   Trash2,
   TriangleAlert,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import {
   Button,
   ConfirmModal,
@@ -359,16 +359,16 @@ function messageOf(e: unknown): string {
       </header>
 
       <p v-if="loading" class="field-hint">{{ t("common.loading") }}</p>
-      <p v-else-if="error && !loaded" class="alert danger" role="alert">
+      <p v-else-if="error && !loaded" class="ak-alert is-danger" role="alert">
         {{ error }}
       </p>
 
       <form v-else class="provider-form" @submit.prevent="submit">
-        <p v-if="form.readOnly" class="alert warn">
+        <p v-if="form.readOnly" class="ak-alert is-warning">
           <TriangleAlert :size="14" />
           {{ t("settings.login.readOnly") }}
         </p>
-        <p v-if="error" class="alert danger" role="alert">{{ error }}</p>
+        <p v-if="error" class="ak-alert is-danger" role="alert">{{ error }}</p>
 
         <!-- General -->
         <Panel :title="t('settings.login.general')">
@@ -383,7 +383,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.name"
-                class="input"
+                class="ak-input"
                 type="text"
                 :disabled="form.readOnly"
                 :placeholder="t('settings.login.providerName')"
@@ -398,7 +398,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.slug"
-                class="input mono"
+                class="ak-input is-mono"
                 type="text"
                 :disabled="form.readOnly"
                 :placeholder="form.kind.toLowerCase()"
@@ -409,7 +409,7 @@ function messageOf(e: unknown): string {
               <select
                 :id="id"
                 v-model="form.kind"
-                class="select"
+                class="ak-select"
                 :disabled="form.readOnly || !isNew"
               >
                 <option value="Oidc">OIDC</option>
@@ -446,7 +446,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.provider"
-                class="input mono"
+                class="ak-input is-mono"
                 type="url"
                 :disabled="form.readOnly"
                 placeholder="https://accounts.example.internal/application/o/appname"
@@ -461,7 +461,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.redirectHost"
-                class="input mono"
+                class="ak-input is-mono"
                 type="text"
                 :disabled="form.readOnly"
               />
@@ -471,7 +471,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.clientId"
-                class="input mono"
+                class="ak-input is-mono"
                 type="text"
                 :disabled="form.readOnly"
               />
@@ -485,7 +485,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.clientSecret"
-                class="input mono"
+                class="ak-input is-mono"
                 type="password"
                 autocomplete="new-password"
                 :disabled="form.readOnly"
@@ -550,7 +550,7 @@ function messageOf(e: unknown): string {
             <input
               :id="id"
               v-model="form.groupsClaim"
-              class="input mono"
+              class="ak-input is-mono"
               type="text"
               :disabled="form.readOnly"
               placeholder="groups"
@@ -582,7 +582,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.oauthClientId"
-                class="input mono"
+                class="ak-input is-mono"
                 type="text"
                 :disabled="form.readOnly"
               />
@@ -596,7 +596,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.oauthClientSecret"
-                class="input mono"
+                class="ak-input is-mono"
                 type="password"
                 autocomplete="new-password"
                 :disabled="form.readOnly"
@@ -607,7 +607,7 @@ function messageOf(e: unknown): string {
 
         <!-- Token exchange -->
         <Panel :title="t('settings.login.tokenExchange')">
-          <p class="alert warn">
+          <p class="ak-alert is-warning">
             <TriangleAlert :size="14" />
             {{ t("settings.login.tokenExchangeWarn") }}
           </p>
@@ -636,7 +636,7 @@ function messageOf(e: unknown): string {
               <input
                 :id="id"
                 v-model="form.tokenExchangeMaxAge"
-                class="input"
+                class="ak-input"
                 type="number"
                 min="0"
                 :disabled="form.readOnly"
@@ -887,7 +887,7 @@ export default { components: { ListField } };
   gap: 6px;
 }
 
-.list-field-row .input {
+.list-field-row .ak-input {
   flex: 1;
 }
 
@@ -896,7 +896,7 @@ export default { components: { ListField } };
   gap: 6px;
 }
 
-.list-field-add .input {
+.list-field-add .ak-input {
   flex: 1;
 }
 

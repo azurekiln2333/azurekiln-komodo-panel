@@ -95,13 +95,13 @@ function onCustomKey(event: KeyboardEvent) {
 
 <template>
   <div class="provider-selector">
-    <span v-if="showLabel" class="label">{{ t("provider.domain") }}</span>
+    <span v-if="showLabel" class="ak-label">{{ t("provider.domain") }}</span>
 
     <input
       v-if="customMode"
       ref="inputEl"
       v-model="customDraft"
-      class="input mono provider-input"
+      class="ak-input ak-mono provider-input"
       type="text"
       :disabled="disabled"
       :placeholder="t('provider.customPlaceholder')"
@@ -115,7 +115,7 @@ function onCustomKey(event: KeyboardEvent) {
     <div v-else class="provider-row">
       <button
         v-if="accountType === 'git'"
-        class="btn sm provider-scheme"
+        class="ak-btn is-sm provider-scheme"
         type="button"
         :disabled="disabled"
         :title="t('provider.schemeHint')"
@@ -126,7 +126,7 @@ function onCustomKey(event: KeyboardEvent) {
 
       <select
         :id="id"
-        class="select provider-select"
+        class="ak-select provider-select"
         :value="modelValue"
         :disabled="disabled"
         :aria-label="t('provider.domain')"

@@ -20,7 +20,7 @@ import {
   Rocket,
   Server as ServerIcon,
   Settings,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { usePermissions, useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -151,7 +151,7 @@ watch(
       </template>
     </Tabs>
 
-    <Transition name="tab-fade" mode="out-in">
+    <Transition name="ak-tab-fade" mode="out-in">
       <div :key="view" class="swarm-tabs__panel">
         <EmptyState
           v-if="unreachable"

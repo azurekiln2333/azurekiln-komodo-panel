@@ -241,16 +241,16 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
 </script>
 
 <template>
-  <div class="line-chart">
+  <div class="ak-line-chart">
     <div
       v-if="isEmpty"
-      class="line-chart-empty"
+      class="ak-chart-empty"
       role="status"
     >
       {{ title ? `${title}: ` : "" }}{{ t("common.noData") }}
     </div>
 
-    <div v-else class="line-chart-svg-wrap" :style="{ height: `${height}px` }">
+    <div v-else class="ak-line-svg-wrap" :style="{ height: `${height}px` }">
       <svg
         :viewBox="`0 0 ${VIEW_W} ${VIEW_H}`"
         preserveAspectRatio="none"
@@ -263,14 +263,14 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
         <g>
           <template v-for="line in yGridlines" :key="`y-${line.value}`">
             <line
-              class="line-grid"
+              class="ak-line-grid"
               :x1="PAD.left"
               :x2="VIEW_W - PAD.right"
               :y1="line.y"
               :y2="line.y"
             />
             <text
-              class="line-axis-label"
+              class="ak-line-axis-label"
               :x="PAD.left - 6"
               :y="line.y + 4"
               text-anchor="end"
@@ -285,7 +285,7 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
           <text
             v-for="label in xLabels"
             :key="`x-${label.index}`"
-            class="line-axis-label"
+            class="ak-line-axis-label"
             :x="label.x"
             :y="VIEW_H - 6"
             :text-anchor="label.index === 0 ? 'start' : label.index === times.length - 1 ? 'end' : 'middle'"
@@ -299,7 +299,7 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
           <path
             v-for="line in plotted"
             :key="`line-${line.index}`"
-            class="line-path"
+            class="ak-line-path"
             :d="line.path"
             :stroke="line.color"
             :opacity="hovered != null ? 1 : 0.95"
@@ -309,7 +309,7 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
         <!-- crosshair + dots -->
         <g v-if="hasHover">
           <line
-            class="line-crosshair"
+            class="ak-line-crosshair"
             :x1="hoverX"
             :x2="hoverX"
             :y1="PAD.top"
@@ -318,7 +318,7 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
           <circle
             v-for="row in tooltipRows"
             :key="`dot-${row.index}`"
-            class="line-dot"
+            class="ak-line-dot"
             :cx="hoverX"
             :cy="yAt(row.value as number)"
             r="3.5"
@@ -329,19 +329,19 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
 
       <div
         v-if="hasHover"
-        class="line-tooltip"
+        class="ak-line-tooltip"
         :style="{ left: `${tooltipLeft}%`, top: '6px' }"
       >
-        <div class="tt-time">{{ tooltipTime }}</div>
-        <div v-for="row in tooltipRows" :key="`tt-${row.index}`" class="tt-row">
-          <span class="swatch" :style="{ background: row.color }" />
+        <div class="ak-line-tooltip-time">{{ tooltipTime }}</div>
+        <div v-for="row in tooltipRows" :key="`tt-${row.index}`" class="ak-line-tooltip-row">
+          <span class="ak-swatch" :style="{ background: row.color }" />
           <span class="tt-name">{{ row.name }}</span>
           <span class="tt-val">{{ formatValue(row.value as number) }}</span>
         </div>
       </div>
     </div>
 
-    <ul v-if="series.length > 1" class="line-legend">
+    <ul v-if="series.length > 1" class="ak-line-legend">
       <li v-for="(item, index) in series" :key="`legend-${index}`">
         <button
           type="button"
@@ -349,7 +349,7 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
           :aria-pressed="!hidden.has(index)"
           @click="toggleSeries(index)"
         >
-          <span class="swatch" :style="{ background: item.color }" />
+          <span class="ak-swatch" :style="{ background: item.color }" />
           {{ item.name }}
         </button>
       </li>

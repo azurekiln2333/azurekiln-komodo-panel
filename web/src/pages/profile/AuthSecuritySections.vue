@@ -23,7 +23,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Unlink,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import {
   Button,
   ConfirmModal,
@@ -407,14 +407,14 @@ void _toast;
           <input
             :id="id"
             v-model="newUsername"
-            class="input"
+            class="ak-input"
             type="text"
             autocomplete="username"
             :placeholder="me?.username ?? ''"
             :disabled="usernameBusy"
           />
         </FormField>
-        <p v-if="usernameError" class="alert danger" role="alert">
+        <p v-if="usernameError" class="ak-alert is-danger" role="alert">
           {{ usernameError }}
         </p>
         <Button
@@ -437,7 +437,7 @@ void _toast;
           <input
             :id="id"
             v-model="newPassword"
-            class="input"
+            class="ak-input"
             type="password"
             autocomplete="new-password"
             :disabled="passwordBusy"
@@ -447,14 +447,14 @@ void _toast;
           <input
             :id="id"
             v-model="confirmPassword"
-            class="input"
+            class="ak-input"
             type="password"
             autocomplete="new-password"
             :disabled="passwordBusy"
           />
         </FormField>
-        <p class="field-hint">{{ t("profile.passwordHint") }}</p>
-        <p v-if="passwordError" class="alert danger" role="alert">
+        <p class="local-hint">{{ t("profile.passwordHint") }}</p>
+        <p v-if="passwordError" class="ak-alert is-danger" role="alert">
           {{ passwordError }}
         </p>
         <Button
@@ -504,11 +504,11 @@ void _toast;
         </Button>
       </div>
 
-      <p v-if="totpError" class="alert danger" role="alert">{{ totpError }}</p>
+      <p v-if="totpError" class="ak-alert is-danger" role="alert">{{ totpError }}</p>
 
       <!-- Enroll: QR + secret -->
       <div v-if="totpStep === 'enroll'" class="totp-enroll">
-        <p class="field-hint">{{ t("profile.totpEnrollHint") }}</p>
+        <p class="local-hint">{{ t("profile.totpEnrollHint") }}</p>
         <img
           v-if="totpPng"
           class="totp-qr"
@@ -516,7 +516,7 @@ void _toast;
           :alt="t('profile.totpScanQr')"
         />
         <div class="totp-secret">
-          <span class="field-hint">{{ t("profile.totpUri") }}</span>
+          <span class="local-hint">{{ t("profile.totpUri") }}</span>
           <CopyText :value="totpUri" :label="t('profile.totpUri')" mono />
         </div>
 
@@ -525,7 +525,7 @@ void _toast;
             <input
               :id="id"
               v-model="totpCode"
-              class="input code-input"
+              class="ak-input ak-code-input"
               type="text"
               inputmode="numeric"
               autocomplete="one-time-code"
@@ -543,12 +543,12 @@ void _toast;
             {{ t("profile.totpConfirm") }}
           </Button>
         </form>
-        <p class="field-hint">{{ t("profile.totpConfirmHint") }}</p>
+        <p class="local-hint">{{ t("profile.totpConfirmHint") }}</p>
       </div>
 
       <!-- Recovery codes, shown once -->
       <div v-if="totpStep === 'codes'" class="totp-codes">
-        <p class="field-hint">{{ t("profile.totpRecoveryCodesHint") }}</p>
+        <p class="local-hint">{{ t("profile.totpRecoveryCodesHint") }}</p>
         <FormField
           v-for="(code, i) in totpCodes"
           :key="i"
@@ -594,7 +594,7 @@ void _toast;
           {{ t("profile.passkeyEnroll") }}
         </Button>
       </div>
-      <p class="field-hint">{{ t("profile.passkeyEnrollHint") }}</p>
+      <p class="local-hint">{{ t("profile.passkeyEnrollHint") }}</p>
     </Panel>
 
     <!-- external_skip_2fa -->
@@ -608,7 +608,7 @@ void _toast;
           @update:model-value="toggleSkip2fa"
         />
       </div>
-      <p class="field-hint">{{ t("profile.externalSkip2faHint") }}</p>
+      <p class="local-hint">{{ t("profile.externalSkip2faHint") }}</p>
     </Panel>
 
     <!-- Linked logins -->
@@ -617,7 +617,7 @@ void _toast;
       <ul v-if="linked.length" class="linked-list">
         <li v-for="login in linked" :key="login.provider_id" class="linked-row">
           <span class="linked-name">{{ providerName(login.provider_id) }}</span>
-          <span v-if="login.linked_at" class="field-hint">
+          <span v-if="login.linked_at" class="local-hint">
             {{ t("profile.linkedAt") }}:
             {{ new Date(login.linked_at).toLocaleDateString() }}
           </span>
@@ -631,7 +631,7 @@ void _toast;
           </Button>
         </li>
       </ul>
-      <p v-else class="field-hint">{{ t("profile.linkedLoginsEmpty") }}</p>
+      <p v-else class="local-hint">{{ t("profile.linkedLoginsEmpty") }}</p>
 
       <div v-if="linkableProviders.length" class="link-providers">
         <Button
@@ -659,7 +659,7 @@ void _toast;
             <template #icon-left><LogOut :size="16" aria-hidden="true" /></template>
         {{ t("profile.logoutEverywhere") }}
       </Button>
-      <p class="field-hint">{{ t("profile.logoutEverywhereHint") }}</p>
+      <p class="local-hint">{{ t("profile.logoutEverywhereHint") }}</p>
     </Panel>
 
     <!-- Confirms -->
@@ -760,18 +760,19 @@ void _toast;
 }
 
 .status-pill--ok {
-  background: var(--ok-weak);
-  color: var(--ok);
+  background: var(--ak-success-soft);
+  color: var(--ak-success);
 }
 
 .status-pill--off {
-  background: var(--panel-3);
-  color: var(--muted);
+  background: var(--ak-surface-3);
+  color: var(--ak-muted);
 }
 
-.field-hint {
+/* renamed off the global .field-hint so it never fights .ak-hint */
+.local-hint {
   margin: 0;
-  color: var(--faint);
+  color: var(--ak-faint);
   font-size: 0.78rem;
   line-height: 1.55;
 }
@@ -782,15 +783,16 @@ void _toast;
   gap: 12px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--ak-border);
 }
 
 .totp-qr {
   width: 180px;
   height: 180px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #fff;
+  border-radius: var(--ak-radius-sm);
+  border: 1px solid var(--ak-border);
+  /* fixed light plate: a QR code must stay scannable in dark mode */
+  background: var(--ak-primary-fixed);
   padding: 8px;
 }
 

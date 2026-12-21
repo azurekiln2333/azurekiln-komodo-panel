@@ -3,7 +3,7 @@
  */
 <script setup lang="ts">
 import { computed } from "vue";
-import { Bell } from "lucide-vue-next";
+import { Bell } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { StatusBadge } from "@/ui";
 import { useAlerter } from "./index";
@@ -28,7 +28,7 @@ const enabled = computed(() => !!alerter?.info?.enabled);
             :label="enabled ? t('Enabled') : t('Disabled')"
             :tone="enabled ? 'running' : 'error'"
           />
-          <span v-if="alerter?.info?.endpoint_type" class="muted">
+          <span v-if="alerter?.info?.endpoint_type" class="ak-muted">
             {{ alerter.info.endpoint_type }}
           </span>
         </div>

@@ -119,8 +119,8 @@ const error = computed(() => {
         <span>{{ t("permissions.showAll") }}</span>
       </label>
     </div>
-    <div v-if="error" class="alert danger">{{ error }}</div>
-    <div v-else-if="pending" class="muted">{{ t("common.loading") }}…</div>
+    <div v-if="error" class="ak-alert is-danger">{{ error }}</div>
+    <div v-else-if="pending" class="ak-muted">{{ t("common.loading") }}…</div>
     <DataTable v-else :rows="tableRows" :columns="columns" row-key="type" :empty-text="t('common.empty')">
       <template #cell-type="{ row }">{{ row.type }}</template>
       <template #cell-level="{ row }">

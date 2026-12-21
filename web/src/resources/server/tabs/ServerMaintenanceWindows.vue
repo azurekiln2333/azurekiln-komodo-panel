@@ -12,7 +12,7 @@
  * and labels itself from keys that exist.
  */
 import { computed } from "vue";
-import { Plus, Trash2 } from "lucide-vue-next";
+import { Plus, Trash2 } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { Button, FormField, IconBtn, Switch } from "@/ui";
 import { useI18n } from "@/i18n";
@@ -94,7 +94,7 @@ function remove(index: number) {
       <FormField v-slot="{ id }" :label="t('common.name')">
         <input
           :id="id"
-          class="input"
+          class="ak-input"
           type="text"
           :value="window.name"
           :disabled="disabled"
@@ -106,7 +106,7 @@ function remove(index: number) {
       <FormField v-slot="{ id }" :label="t('common.type')">
         <select
           :id="id"
-          class="input"
+          class="ak-select"
           :value="window.schedule_type ?? Types.MaintenanceScheduleType.Daily"
           :disabled="disabled"
           @change="
@@ -129,7 +129,7 @@ function remove(index: number) {
       >
         <select
           :id="id"
-          class="input"
+          class="ak-select"
           :value="window.day_of_week ?? 'Monday'"
           :disabled="disabled"
           @change="update(index, { day_of_week: ($event.target as HTMLSelectElement).value })"
@@ -145,7 +145,7 @@ function remove(index: number) {
       >
         <input
           :id="id"
-          class="input mono"
+          class="ak-input ak-mono"
           type="date"
           :value="window.date ?? ''"
           :disabled="disabled"
@@ -156,7 +156,7 @@ function remove(index: number) {
       <FormField v-slot="{ id }" :label="t('stats.historical')" inline>
         <input
           :id="id"
-          class="input mono num"
+          class="ak-input ak-mono num"
           type="number"
           min="0"
           max="23"
@@ -170,7 +170,7 @@ function remove(index: number) {
       <FormField v-slot="{ id }" :label="t('common.time')" inline>
         <input
           :id="id"
-          class="input mono num"
+          class="ak-input ak-mono num"
           type="number"
           min="0"
           max="59"
@@ -184,7 +184,7 @@ function remove(index: number) {
       <FormField v-slot="{ id }" :label="t('updates.duration')" inline>
         <input
           :id="id"
-          class="input mono num"
+          class="ak-input ak-mono num"
           type="number"
           min="1"
           :value="window.duration_minutes"

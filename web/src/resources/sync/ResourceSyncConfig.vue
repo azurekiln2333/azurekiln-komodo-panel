@@ -155,7 +155,7 @@ const fileContents = computed(
         "
       >
         <select
-          class="input"
+          class="ak-select"
           :value="mode ?? ''"
           :disabled="disabled"
           :aria-label="t('Choose Mode')"
@@ -195,7 +195,7 @@ const fileContents = computed(
         <template v-if="!repoLinked">
           <ConfigItem :label="t('Git Provider')" :description="t('The git provider domain. Default: github.com')">
             <input
-              class="input"
+              class="ak-input"
               type="text"
               :value="pick('git_provider')"
               :disabled="disabled"
@@ -204,7 +204,7 @@ const fileContents = computed(
           </ConfigItem>
           <ConfigItem :label="t('Git Account')" :description="t('The git account used to access private repos.')">
             <input
-              class="input"
+              class="ak-input"
               type="text"
               :value="pick('git_account') ?? ''"
               :placeholder="t('None')"
@@ -214,7 +214,7 @@ const fileContents = computed(
           </ConfigItem>
           <ConfigItem :label="t('Repo')" :description="t('The repo path on the provider. {namespace}/{repo_name}')">
             <input
-              class="input"
+              class="ak-input"
               type="text"
               :value="pick('repo') ?? ''"
               :placeholder="t('Enter repo')"
@@ -224,7 +224,7 @@ const fileContents = computed(
           </ConfigItem>
           <ConfigItem :label="t('Branch')" :description="t(`Select a custom branch, or default to 'main'.`)">
             <input
-              class="input"
+              class="ak-input"
               type="text"
               :value="pick('branch') ?? ''"
               :placeholder="t('Enter branch')"
@@ -237,7 +237,7 @@ const fileContents = computed(
             :description="t('Optional. Switch to a specific commit hash after cloning the branch.')"
           >
             <input
-              class="input"
+              class="ak-input"
               type="text"
               :value="pick('commit') ?? ''"
               :placeholder="t('Input commit hash')"
@@ -339,7 +339,7 @@ const fileContents = computed(
             @update:model-value="setMatchTags"
           />
         </div>
-        <p v-if="!includeResources" class="muted">
+        <p v-if="!includeResources" class="ak-muted">
           {{ t("Enable 'Sync Resources' to match tags.") }}
         </p>
       </ConfigItem>
@@ -414,7 +414,7 @@ const fileContents = computed(
         )
       "
     >
-      <p class="muted small">{{ webhookBase }}</p>
+      <p class="ak-muted ak-small">{{ webhookBase }}</p>
       <WebhookSection
         resource="action"
         :id="props.id"

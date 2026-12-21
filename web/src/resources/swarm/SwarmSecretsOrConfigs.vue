@@ -5,7 +5,7 @@
  * the Create modal and batch `RemoveSwarm*` actions.
  */
 import { computed, ref } from "vue";
-import { FileCog, KeyRound, Plus, Trash2 } from "lucide-vue-next";
+import { FileCog, KeyRound, Plus, Trash2 } from "@/ui/ak-icons";
 import { useRead, useExecute, usePermissions, waitForUpdate, requestErrorMessage } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
 import { useI18n } from "@/i18n";
@@ -225,15 +225,15 @@ const rowKey = (row: Row) => row.ID ?? row.Name ?? "";
       </SwarmResourceLink>
     </template>
     <template #cell-ID="{ row }">
-      <span class="mono muted">{{ row.ID ?? t("common.unknown") }}</span>
+      <span class="ak-mono ak-muted">{{ row.ID ?? t("common.unknown") }}</span>
     </template>
     <template #cell-Driver="{ row }">
       <span v-if="row.Driver">{{ row.Driver }}</span>
-      <span v-else class="muted">{{ t("common.none") }}</span>
+      <span v-else class="ak-muted">{{ t("common.none") }}</span>
     </template>
     <template #cell-Templating="{ row }">
       <span v-if="row.Templating">{{ row.Templating }}</span>
-      <span v-else class="muted">{{ t("common.none") }}</span>
+      <span v-else class="ak-muted">{{ t("common.none") }}</span>
     </template>
     <template #cell-UpdatedAt="{ row }">{{ fmtDateTime(row.UpdatedAt) }}</template>
     <template #cell-CreatedAt="{ row }">{{ fmtDateTime(row.CreatedAt) }}</template>
@@ -241,11 +241,11 @@ const rowKey = (row: Row) => row.ID ?? row.Name ?? "";
 </template>
 
 <style scoped>
-.mono {
+.ak-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
   font-size: 0.86em;
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

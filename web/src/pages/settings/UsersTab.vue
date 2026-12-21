@@ -180,7 +180,7 @@ const userRows = computed(
           {{ row.super_admin ? t("users.levelSuperAdmin") : row.admin ? t("users.levelAdmin") : t("users.levelUser") }}
         </template>
         <template #cell-enabled="{ row }">
-          <span class="pill" :class="row.enabled ? 'ok' : 'danger'">
+          <span class="ak-badge" :class="row.enabled ? 'is-success' : 'is-danger'">
             {{ row.enabled ? t("common.enabled") : t("common.disabled") }}
           </span>
         </template>
@@ -200,13 +200,13 @@ const userRows = computed(
 
     <Modal :open="localOpen" :title="t('settings.users.newLocalUser')" @update:open="(v: boolean) => { localOpen = v; if (!v) resetForms(); }">
       <FormField :label="t('settings.users.username')">
-        <input v-model="localUsername" class="input" autocomplete="off" />
+        <input v-model="localUsername" class="ak-input" autocomplete="off" />
       </FormField>
       <FormField :label="t('settings.users.password')">
-        <input v-model="localPassword" class="input" type="password" autocomplete="new-password" />
+        <input v-model="localPassword" class="ak-input" type="password" autocomplete="new-password" />
       </FormField>
       <FormField :label="t('settings.users.confirmPassword')" :error="passwordMismatch ? t('settings.users.passwordMismatch') : undefined">
-        <input v-model="localConfirm" class="input" type="password" autocomplete="new-password" />
+        <input v-model="localConfirm" class="ak-input" type="password" autocomplete="new-password" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="localOpen = false">{{ t("common.cancel") }}</Button>
@@ -223,7 +223,7 @@ const userRows = computed(
 
     <Modal :open="serviceOpen" :title="t('settings.users.newServiceUser')" @update:open="(v: boolean) => { serviceOpen = v; if (!v) resetForms(); }">
       <FormField :label="t('settings.users.username')">
-        <input v-model="serviceUsername" class="input" autocomplete="off" />
+        <input v-model="serviceUsername" class="ak-input" autocomplete="off" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="serviceOpen = false">{{ t("common.cancel") }}</Button>
@@ -240,7 +240,7 @@ const userRows = computed(
 
     <Modal :open="groupOpen" :title="t('settings.users.newGroup')" @update:open="(v: boolean) => (groupOpen = v)">
       <FormField :label="t('settings.users.name')">
-        <input v-model="groupName" class="input" autocomplete="off" />
+        <input v-model="groupName" class="ak-input" autocomplete="off" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="groupOpen = false">{{ t("common.cancel") }}</Button>

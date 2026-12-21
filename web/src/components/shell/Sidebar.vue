@@ -14,10 +14,11 @@
  * rail each item shows a `.nav-tip` label on hover/focus, which keeps an
  * icon-only rail discoverable.
  *
- * Icons are real `lucide-vue-next` components, not hand-drawn path strings: a
- * shared 24x24 stroke vocabulary keeps the rail consistent with the rest of the
- * console, and every resource type gets a distinct silhouette (Swarm =
- * `Network`, Stack = `Layers`) so they are never mistaken for one another.
+ * Icons are solid `.ak-ico` components from `@/ui/ak-icons`, not hand-drawn
+ * path strings: a shared 24x24 mask vocabulary keeps the rail consistent with
+ * the rest of the console, and every resource type gets a distinct silhouette
+ * (Swarm = `Network`, Stack = `Layers`) so they are never mistaken for one
+ * another.
  */
 import { computed, type Component } from "vue";
 import { useRoute } from "vue-router";
@@ -42,7 +43,7 @@ import {
   Workflow,
   Wrench,
   X,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { SIDEBAR_RESOURCES, usableResourcePath } from "@/lib/targets";
 import type { UsableResource } from "@/lib/targets";
@@ -69,7 +70,7 @@ interface NavEntry {
   to: string;
   /** Matches nested routes too (`/servers/foo`). */
   match?: string;
-  /** A `lucide-vue-next` icon component rendered at 18px. */
+  /** A solid `.ak-ico` icon component rendered at 18px. */
   icon: Component;
   count?: number;
 }
@@ -145,7 +146,7 @@ function onNavigate() {
 <template>
   <aside
     id="app-sidebar"
-    class="sidebar"
+    class="ak-sidebar"
     :class="{ 'is-open': open }"
     :role="mobile ? 'dialog' : undefined"
     :aria-label="mobile ? t('nav.menu') : t('nav.primary')"
@@ -154,38 +155,38 @@ function onNavigate() {
     :inert="mobile && !open"
     tabindex="-1"
   >
-    <div v-if="mobile" class="sidebar-head">
+    <div v-if="mobile" class="ak-sidebar-head">
       <span>{{ t("nav.menu") }}</span>
       <button
-        class="icon-btn"
+        class="ak-icon-btn"
         type="button"
         :aria-label="t('nav.closeMenu')"
         :title="t('nav.closeMenu')"
         @click="emit('close')"
       >
-        <X class="icon" :size="18" aria-hidden="true" />
+        <X class="ak-ico" :size="18" aria-hidden="true" />
       </button>
     </div>
 
-    <nav class="nav" :class="{ 'is-collapsed': railCollapsed }" :aria-label="t('nav.primary')">
+    <nav class="ak-nav" :aria-label="t('nav.primary')">
       <template v-for="(group, groupIndex) in groups" :key="groupIndex">
-        <div v-if="group.label" class="nav-group">
-          <div class="nav-group-head">
-            <span class="nav-group-label">{{ group.label }}</span>
+        <div v-if="group.label" class="ak-nav-group">
+          <div class="ak-nav-group-head">
+            <span class="ak-nav-caption">{{ group.label }}</span>
           </div>
           <RouterLink
             v-for="entry in group.items"
             :key="entry.to"
-            class="nav-item"
-            :class="{ active: isActive(entry) }"
+            class="ak-nav-item"
+            :class="{ 'is-active': isActive(entry) }"
             :to="entry.to"
             :aria-current="isActive(entry) ? 'page' : undefined"
             @click="onNavigate"
           >
-            <component :is="entry.icon" class="icon" :size="18" aria-hidden="true" />
-            <span class="name">{{ entry.label }}</span>
-            <span v-if="entry.count != null" class="count">{{ entry.count }}</span>
-            <span v-if="railCollapsed" class="nav-tip">{{ entry.label }}</span>
+            <component :is="entry.icon" class="ak-nav-icon" :size="18" aria-hidden="true" />
+            <span class="ak-nav-label">{{ entry.label }}</span>
+            <span v-if="entry.count != null" class="ak-nav-count">{{ entry.count }}</span>
+            <span v-if="railCollapsed" class="ak-nav-tip" aria-hidden="true">{{ entry.label }}</span>
           </RouterLink>
         </div>
 
@@ -193,15 +194,15 @@ function onNavigate() {
           <RouterLink
             v-for="entry in group.items"
             :key="entry.to"
-            class="nav-item"
-            :class="{ active: isActive(entry) }"
+            class="ak-nav-item"
+            :class="{ 'is-active': isActive(entry) }"
             :to="entry.to"
             :aria-current="isActive(entry) ? 'page' : undefined"
             @click="onNavigate"
           >
-            <component :is="entry.icon" class="icon" :size="18" aria-hidden="true" />
-            <span class="name">{{ entry.label }}</span>
-            <span v-if="railCollapsed" class="nav-tip">{{ entry.label }}</span>
+            <component :is="entry.icon" class="ak-nav-icon" :size="18" aria-hidden="true" />
+            <span class="ak-nav-label">{{ entry.label }}</span>
+            <span v-if="railCollapsed" class="ak-nav-tip" aria-hidden="true">{{ entry.label }}</span>
           </RouterLink>
         </template>
       </template>

@@ -53,8 +53,8 @@ const label = computed(() =>
   >
     <template #icon-left>
       <svg
-        class="icon"
-        :class="{ spin: pulling }"
+        class="ak-icon"
+        :class="{ 'ak-spin': pulling }"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

@@ -1,5 +1,5 @@
 <template>
-  <span class="pill" :class="`pill-${intent}`">
+  <span class="ak-badge" :class="toneClass">
     {{ state ?? t("resources.common.unknown") }}
   </span>
 </template>
@@ -20,4 +20,12 @@ const item = computed(
 );
 const state = computed(() => item.value?.info?.state);
 const intent = computed(() => buildStateIntention(state.value));
+
+/** Map the Komodo colour intention onto the shared badge tone classes. */
+const TONE_CLASS: Record<string, string> = {
+  Good: "is-success",
+  Warning: "is-warning",
+  Critical: "is-danger",
+};
+const toneClass = computed(() => TONE_CLASS[intent.value] ?? "");
 </script>

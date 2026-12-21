@@ -82,7 +82,7 @@ function save() {
       :title="editable ? t('common.edit') : undefined"
       @click="open = true"
     >
-      <span class="resource-description-text" :class="{ empty: !description }">
+      <span class="resource-description-text" :class="{ 'is-empty': !description }">
         {{ preview }}
       </span>
     </button>
@@ -92,11 +92,11 @@ function save() {
       :title="title"
       @update:open="open = $event"
     >
-      <label class="field">
-        <span class="hint">{{ t("common.description") }}</span>
+      <label class="ak-field">
+        <span class="ak-hint">{{ t("common.description") }}</span>
         <textarea
           v-model="draft"
-          class="input textarea"
+          class="ak-textarea"
           rows="6"
           spellcheck="false"
           :placeholder="t('common.description')"
@@ -156,7 +156,7 @@ function save() {
   white-space: nowrap;
 }
 
-.resource-description-text.empty {
+.resource-description-text.is-empty {
   color: var(--faint);
 }
 </style>

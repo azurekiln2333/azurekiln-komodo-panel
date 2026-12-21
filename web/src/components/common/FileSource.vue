@@ -30,9 +30,9 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <span v-if="loading || !info" class="file-source small muted">
+  <span v-if="loading || !info" class="file-source ak-small ak-muted">
     <svg
-      class="icon spin"
+      class="icon ak-spin"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

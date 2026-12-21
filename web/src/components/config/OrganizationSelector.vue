@@ -43,11 +43,11 @@ const showInput = computed(() => canType.value || useText.value);
 
 <template>
   <div class="org-selector">
-    <span v-if="showLabel" class="label">{{ t("organization.label") }}</span>
+    <span v-if="showLabel" class="ak-label">{{ t("organization.label") }}</span>
 
     <input
       v-if="showInput"
-      class="input mono org-input"
+      class="ak-input ak-mono org-input"
       type="text"
       :value="selected ?? ''"
       :disabled="disabled"
@@ -60,7 +60,7 @@ const showInput = computed(() => canType.value || useText.value);
 
     <select
       v-else
-      class="select org-select"
+      class="ak-select org-select"
       :value="selected ?? ''"
       :disabled="disabled"
       :aria-label="t('organization.label')"
@@ -72,7 +72,7 @@ const showInput = computed(() => canType.value || useText.value);
 
     <button
       v-if="options.length && freeText && !showInput"
-      class="btn sm ghost"
+      class="ak-btn is-sm is-ghost"
       type="button"
       :disabled="disabled"
       @click="useText = true"

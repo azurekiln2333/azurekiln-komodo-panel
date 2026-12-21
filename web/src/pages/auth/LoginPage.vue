@@ -10,7 +10,7 @@
  * Right: the `.login-main` panel — language (`简/繁/EN`) and theme
  * controls, lock emblem, eyebrow, and the form. Every Komodo `/auth/*`
  * login route is handled here, crossfaded by a single
- * `<Transition name="tab-fade">`:
+ * `<Transition name="ak-tab-fade">`:
  *
  *   local login → sign up → TOTP 2FA → recovery code → passkey
  *
@@ -29,10 +29,12 @@ import {
   Loader2,
   Lock,
   LogIn,
+  Moon,
   ScanLine,
   ShieldCheck,
+  Sun,
   TriangleAlert,
-} from "lucide-vue-next";
+} from "@/ui/ak-icons";
 import { Button, IconButton, Segmented } from "@/ui";
 import { useI18n, LOCALE_LABELS, LOCALES, type Locale } from "@/i18n";
 import { useTheme } from "@/lib/theme";
@@ -446,9 +448,9 @@ watch(view, () => {
 </script>
 
 <template>
-  <div class="login-shell">
+  <div class="ak-login-shell">
     <!-- ── Brand / story panel ── -->
-    <section class="login-story" :aria-label="appName">
+    <section class="ak-login-story" :aria-label="appName">
       <div class="login-brand">
         <img class="login-brand-mark" src="/favicon.svg" alt="" />
         <span>{{ appName }}</span><small>CONSOLE</small>
@@ -516,7 +518,7 @@ watch(view, () => {
     </section>
 
     <!-- ── Form panel ── -->
-    <main class="login-main">
+    <main class="ak-login-main">
       <div class="login-controls">
         <Segmented
           :model-value="locale"
@@ -531,60 +533,38 @@ watch(view, () => {
           variant="ghost"
           @click="cycleTheme()"
         >
-          <svg
-            v-if="resolved === 'dark'"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            width="16"
-            height="16"
+          <component
+            :is="resolved === 'dark' ? Moon : Sun"
+            :size="16"
             aria-hidden="true"
-          >
-            <path
-              d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Zm0 2.1A7 7 0 0 0 18.9 16 7 7 0 0 1 12 5.1Z"
-            />
-          </svg>
-          <svg
-            v-else
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m11.4 0 1.4 1.4M4.9 4.9l1.4 1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"
-              stroke="currentColor"
-              stroke-width="1.8"
-              fill="none"
-              stroke-linecap="round"
-            />
-          </svg>
+          />
         </IconButton>
       </div>
 
-      <div class="login-form" :aria-busy="busy">
+      <div class="ak-login-form" :aria-busy="busy">
         <span class="login-lock" aria-hidden="true">
           <Lock :size="22" />
         </span>
         <span class="eyebrow">{{ t("auth.eyebrow") }}</span>
-        <h2>{{ viewTitle }}</h2>
-        <p class="login-hint">{{ viewHint }}</p>
+        <h2 class="login-title">{{ viewTitle }}</h2>
+        <p class="login-hint ak-muted">{{ viewHint }}</p>
 
-        <p v-if="backto !== '/'" class="login-backto">
+        <p v-if="backto !== '/'" class="login-backto ak-faint ak-small">
           {{ t("auth.rememberSession") }}
         </p>
-        <p v-if="notice" class="alert info" role="status">{{ notice }}</p>
-        <p v-if="error" class="alert danger" role="alert">{{ error }}</p>
+        <p v-if="notice" class="ak-alert is-info login-alert" role="status">{{ notice }}</p>
+        <p v-if="error" class="ak-alert is-danger login-alert" role="alert">{{ error }}</p>
 
-        <Transition name="tab-fade" mode="out-in">
+        <Transition name="ak-tab-fade" mode="out-in">
           <!-- Local login -->
           <div v-if="view === 'local'" key="local" class="login-fields">
             <form v-if="localEnabled" @submit.prevent="submitLocal">
-              <div class="field">
-                <label for="login-username">{{ t("auth.username") }}</label>
+              <div class="ak-field">
+                <label class="ak-label" for="login-username">{{ t("auth.username") }}</label>
                 <input
                   id="login-username"
                   v-model="username"
-                  class="input"
+                  class="ak-input"
                   type="text"
                   autocomplete="username"
                   autocapitalize="none"
@@ -593,13 +573,13 @@ watch(view, () => {
                 />
               </div>
 
-              <div class="field">
-                <label for="login-password">{{ t("auth.password") }}</label>
+              <div class="ak-field">
+                <label class="ak-label" for="login-password">{{ t("auth.password") }}</label>
                 <div class="login-password">
                   <input
                     id="login-password"
                     v-model="password"
-                    class="input"
+                    class="ak-input"
                     :type="showPassword ? 'text' : 'password'"
                     autocomplete="current-password"
                     :placeholder="t('auth.passwordPlaceholder')"
@@ -680,7 +660,7 @@ watch(view, () => {
               </Button>
             </p>
 
-            <p v-if="!hasAnyLoginMethod" class="alert danger" role="alert">
+            <p v-if="!hasAnyLoginMethod" class="ak-alert is-danger login-alert" role="alert">
               {{ t("auth.noLoginMethods") }}
             </p>
           </div>
@@ -688,12 +668,12 @@ watch(view, () => {
           <!-- Sign Up -->
           <div v-else-if="view === 'sign-up'" key="sign-up" class="login-fields">
             <form @submit.prevent="submitSignUp">
-              <div class="field">
-                <label for="signup-username">{{ t("auth.username") }}</label>
+              <div class="ak-field">
+                <label class="ak-label" for="signup-username">{{ t("auth.username") }}</label>
                 <input
                   id="signup-username"
                   v-model="signUpUsername"
-                  class="input"
+                  class="ak-input"
                   type="text"
                   autocomplete="username"
                   autocapitalize="none"
@@ -702,26 +682,26 @@ watch(view, () => {
                 />
               </div>
 
-              <div class="field">
-                <label for="signup-password">{{ t("auth.password") }}</label>
+              <div class="ak-field">
+                <label class="ak-label" for="signup-password">{{ t("auth.password") }}</label>
                 <input
                   id="signup-password"
                   v-model="signUpPassword"
-                  class="input"
+                  class="ak-input"
                   type="password"
                   autocomplete="new-password"
                   :placeholder="t('auth.passwordPlaceholder')"
                 />
               </div>
 
-              <div class="field">
-                <label for="signup-confirm">
+              <div class="ak-field">
+                <label class="ak-label" for="signup-confirm">
                   {{ t("auth.confirmPassword") }}
                 </label>
                 <input
                   id="signup-confirm"
                   v-model="confirmPassword"
-                  class="input"
+                  class="ak-input"
                   type="password"
                   autocomplete="new-password"
                   :placeholder="t('auth.confirmPasswordPlaceholder')"
@@ -755,15 +735,15 @@ watch(view, () => {
               <ShieldCheck :size="18" />
               {{ t("auth.totpPendingLabel") }}
             </span>
-            <p class="login-hint">{{ t("auth.totpChallengeHint") }}</p>
+            <p class="login-hint ak-muted">{{ t("auth.totpChallengeHint") }}</p>
 
             <form @submit.prevent="submitTotp">
-              <div class="field">
-                <label for="login-totp">{{ t("auth.totpCode") }}</label>
+              <div class="ak-field">
+                <label class="ak-label" for="login-totp">{{ t("auth.totpCode") }}</label>
                 <input
                   id="login-totp"
                   v-model="totpCode"
-                  class="input code-input"
+                  class="ak-input ak-code-input"
                   type="text"
                   inputmode="numeric"
                   autocomplete="one-time-code"
@@ -802,12 +782,12 @@ watch(view, () => {
             class="login-fields"
           >
             <form @submit.prevent="submitRecovery">
-              <div class="field">
-                <label for="login-recovery">{{ t("auth.recoveryCode") }}</label>
+              <div class="ak-field">
+                <label class="ak-label" for="login-recovery">{{ t("auth.recoveryCode") }}</label>
                 <input
                   id="login-recovery"
                   v-model="recoveryCode"
-                  class="input"
+                  class="ak-input"
                   type="text"
                   autocomplete="off"
                   autocapitalize="none"
@@ -842,8 +822,8 @@ watch(view, () => {
               <Fingerprint :size="18" />
               {{ t("auth.passkeyPendingLabel") }}
             </span>
-            <p class="login-waiting">
-              <Loader2 class="spin" :size="16" />
+            <p class="login-waiting ak-muted">
+              <Loader2 class="ak-spin" :size="16" />
               {{ t("auth.passkeyPending") }}
             </p>
             <Button variant="ghost" block type="button" @click="view = 'local'">
@@ -852,7 +832,7 @@ watch(view, () => {
           </div>
         </Transition>
 
-        <p v-if="!hasAnyLoginMethod && view === 'local'" class="alert warn">
+        <p v-if="!hasAnyLoginMethod && view === 'local'" class="ak-alert is-warning login-alert">
           <TriangleAlert :size="14" />
           {{ t("auth.localDisabled") }}
         </p>
@@ -862,6 +842,144 @@ watch(view, () => {
 </template>
 
 <style scoped>
+/* ── Story panel ── */
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ak-ink);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.login-brand-mark {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--ak-radius-sm);
+}
+
+.login-brand small {
+  padding-left: 12px;
+  border-left: 1px solid var(--ak-border-strong);
+  color: var(--ak-muted);
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 1.4px;
+}
+
+.login-glyph {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.story-content {
+  width: 100%;
+  max-width: 450px;
+  margin: auto;
+  padding: 64px 0 36px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--ak-primary-text);
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  line-height: 1.7;
+}
+
+.story-content h1 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: -1px;
+}
+
+.network-art {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  margin-top: 32px;
+}
+
+.network-art > svg {
+  position: absolute;
+  width: 100%;
+  height: 220px;
+}
+
+.network-art > svg path {
+  fill: none;
+  stroke: var(--ak-border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.network-center {
+  position: absolute;
+  top: 72px;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 104px;
+  padding: 22px 12px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  color: var(--ak-primary-text);
+}
+
+.network-center .login-glyph {
+  width: 24px;
+  height: 24px;
+}
+
+.network-center span {
+  color: var(--ak-ink-2);
+  font-size: 12px;
+}
+
+.network-node {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 146px;
+  padding: 14px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  color: var(--ak-ink-2);
+  font-size: 12px;
+}
+
+.network-node .login-glyph {
+  width: 18px;
+  height: 18px;
+  color: var(--ak-primary-text);
+}
+
+.node-1 {
+  top: 8px;
+}
+
+.node-2 {
+  top: 88px;
+}
+
+.node-3 {
+  top: 168px;
+}
+
+/* ── Form panel ── */
 .login-controls {
   position: absolute;
   top: 18px;
@@ -871,30 +989,40 @@ watch(view, () => {
   gap: 8px;
 }
 
-.login-form {
-  position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.login-lock {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-primary-soft);
+  color: var(--ak-primary-text);
 }
 
-.login-form h2 {
+.login-title {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.5;
 }
 
 .login-hint {
-  margin: 0 0 4px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
+  margin: 10px 0 28px;
+  font-size: var(--ak-fs-small);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .login-backto {
   margin: 0;
-  font-size: 0.78rem;
-  color: var(--faint);
+}
+
+.login-alert {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
 }
 
 .login-fields {
@@ -906,21 +1034,47 @@ watch(view, () => {
 .login-fields form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
 .login-password {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  position: relative;
+  min-width: 0;
 }
 
-.login-password .input {
-  flex: 1;
+.login-password .ak-input {
+  padding-right: 46px;
+}
+
+.login-password .ak-btn {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  width: 34px;
+  height: auto;
+  padding: 6px;
 }
 
 .login-submit {
-  margin-top: 4px;
+  width: 100%;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--ak-muted);
+  font-size: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--ak-border);
+  content: "";
 }
 
 .login-sso-list {
@@ -930,8 +1084,21 @@ watch(view, () => {
 }
 
 .login-sso {
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 16px;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ak-control-h-lg);
+  height: auto;
+  padding: 8px 14px;
+  text-align: center;
+  white-space: normal;
+}
+
+.login-sso span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .login-second-factor {
@@ -940,10 +1107,10 @@ watch(view, () => {
   gap: 6px;
   align-self: flex-start;
   padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-weak);
-  color: var(--accent-text);
-  font-size: 0.75rem;
+  border-radius: var(--ak-radius-full);
+  background: var(--ak-primary-soft);
+  color: var(--ak-primary-text);
+  font-size: var(--ak-fs-xs);
   font-weight: 600;
 }
 
@@ -951,8 +1118,7 @@ watch(view, () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--ak-fs-small);
 }
 
 .login-switch {
@@ -960,27 +1126,30 @@ watch(view, () => {
   gap: 12px;
   margin: 0;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
-.alert.warn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+@media (max-width: 1050px) {
+  .network-node {
+    width: 128px;
+    padding: 14px 10px;
+    gap: 8px;
+  }
 
-.spin {
-  animation: login-spin 1s linear infinite;
-}
-
-@keyframes login-spin {
-  to {
-    transform: rotate(360deg);
+  .network-center {
+    width: 96px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spin {
-    animation: none;
+@media (max-width: 800px) {
+  .story-content {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .login-fields .ak-input {
+    font-size: 16px;
   }
 }
 </style>

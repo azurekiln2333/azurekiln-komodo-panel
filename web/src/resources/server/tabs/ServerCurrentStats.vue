@@ -139,18 +139,18 @@ const network = computed(() => {
         <div class="net-values">
           <div class="net-cell">
             <span class="net-key">{{ t("stats.networkIn") }}</span>
-            <span class="net-value mono">{{ network?.ingress ?? "—" }}</span>
+            <span class="net-value ak-mono">{{ network?.ingress ?? "—" }}</span>
           </div>
           <div class="net-cell">
             <span class="net-key">{{ t("stats.networkOut") }}</span>
-            <span class="net-value mono">{{ network?.egress ?? "—" }}</span>
+            <span class="net-value ak-mono">{{ network?.egress ?? "—" }}</span>
           </div>
         </div>
       </div>
 
       <div class="sample">
         <span class="sample-label">{{ t("stats.uptime") }}</span>
-        <span class="sample-value mono">{{ uptime ?? "—" }}</span>
+        <span class="sample-value ak-mono">{{ uptime ?? "—" }}</span>
       </div>
     </div>
   </SectionCard>

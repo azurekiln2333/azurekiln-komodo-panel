@@ -56,11 +56,11 @@ const label = computed(
     <StatusBadge :label="label" :tone="badge.tone" />
     <span
       v-if="showUpdate && badge.updateAvailable"
-      class="pill sm accent"
+      class="ak-badge is-sm is-primary"
       :title="t('stacks.updateAvailableHint')"
     >
       <svg
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

@@ -48,10 +48,10 @@ function onChange(event: Event) {
 
 <template>
   <label class="expiry-select" :for="id">
-    <span v-if="label" class="label">{{ label }}</span>
+    <span v-if="label" class="ak-label">{{ label }}</span>
     <select
       :id="id"
-      class="select"
+      class="ak-select"
       :value="modelValue == null ? 'never' : String(modelValue)"
       :disabled="disabled"
       @change="onChange"
@@ -71,7 +71,7 @@ function onChange(event: Event) {
   min-width: 0;
 }
 
-.expiry-select .select {
+.expiry-select .ak-select {
   width: auto;
   min-width: 140px;
 }

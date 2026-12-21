@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
  * Labelled form control wrapper: label, optional description/hint, the
- * control itself, and an error line. Using one wrapper everywhere keeps
- * spacing and the label/`for` association consistent.
+ * control itself, and an error line. Built on `@azurekiln/webui`'s
+ * `.ak-field` / `.ak-label` / `.ak-hint` / `.ak-field-error`.
  *
  * The `for` target is generated when `id` is omitted, so callers can nest any
  * control and still get a clickable label.
@@ -30,26 +30,26 @@ const controlId = computed(() => props.id ?? `field-${generatedId}`);
 </script>
 
 <template>
-  <div class="field" :class="{ inline }">
-    <label v-if="label" :for="controlId">
+  <div class="ak-field" :class="{ 'is-inline': inline }">
+    <label v-if="label" class="ak-label" :for="controlId">
       {{ label }}
-      <span v-if="required" class="required" aria-hidden="true">*</span>
+      <span v-if="required" class="ak-required" aria-hidden="true">*</span>
     </label>
 
     <slot :id="controlId" :invalid="!!error" />
 
-    <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <p v-else-if="hint" class="hint">{{ hint }}</p>
+    <p v-if="error" class="ak-field-error" role="alert">{{ error }}</p>
+    <p v-else-if="hint" class="ak-hint">{{ hint }}</p>
   </div>
 </template>
 
 <style scoped>
-.field.inline {
+.ak-field.is-inline {
   justify-items: start;
 }
 
-.required {
-  color: var(--danger);
+.ak-required {
+  color: var(--ak-danger);
   margin-left: 2px;
 }
 </style>

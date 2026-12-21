@@ -11,7 +11,7 @@
  * the summaries are still loading.
  */
 import { computed } from "vue";
-import { Info } from "lucide-vue-next";
+import { Info } from "@/ui/ak-icons";
 import { useRead, useUser } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 

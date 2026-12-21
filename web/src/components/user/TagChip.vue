@@ -18,8 +18,8 @@ function colorClass(): string {
 <template>
   <span class="tag-chip" :class="colorClass()">
     <template v-if="props.tag?.name || props.name">{{ props.tag?.name ?? props.name }}</template>
-    <span v-else-if="props.loading" class="muted">…</span>
-    <span v-else class="muted">{{ t("common.unknown") }}</span>
+    <span v-else-if="props.loading" class="ak-muted">…</span>
+    <span v-else class="ak-muted">{{ t("common.unknown") }}</span>
   </span>
 </template>
 

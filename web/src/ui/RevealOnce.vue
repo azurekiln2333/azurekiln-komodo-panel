@@ -46,19 +46,19 @@ function reveal() {
 </script>
 
 <template>
-  <span class="reveal-once">
-    <span class="secret" :aria-label="t('common.secretValue')">
+  <span class="ak-reveal-once">
+    <span class="ak-reveal-secret" :aria-label="t('common.secretValue')">
       {{ display }}
     </span>
 
     <button
       v-if="revealable && !revealed"
-      class="btn sm"
+      class="ak-btn is-sm"
       type="button"
       @click="reveal"
     >
       <svg
-        class="icon"
+        class="icon ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

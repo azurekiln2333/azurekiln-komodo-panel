@@ -58,7 +58,7 @@ const confirmsRemoval = computed(
     <label class="pubkey-label" :for="`pubkey-${id}`">
       {{ tr("docker.peripheryPublicKey") }}
     </label>
-    <p class="hint">
+    <p class="ak-hint">
       {{ PERIPHERY_PUBLIC_KEY_DESCRIPTION }}
     </p>
 
@@ -66,7 +66,7 @@ const confirmsRemoval = computed(
       <input
         :id="`pubkey-${id}`"
         v-model="draft"
-        class="input mono"
+        class="ak-input ak-mono"
         type="text"
         :placeholder="tr('docker.pubkeyPlaceholder')"
         :disabled="disabled"
@@ -95,7 +95,7 @@ const confirmsRemoval = computed(
       >
         <template #icon-left>
           <svg
-            class="icon"
+            class="ak-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -111,7 +111,7 @@ const confirmsRemoval = computed(
       </Button>
     </div>
 
-    <p v-if="confirmsRemoval" class="hint warn">{{ tr("docker.postQuantumRemovalHint") }}</p>
+    <p v-if="confirmsRemoval" class="ak-hint warn">{{ tr("docker.postQuantumRemovalHint") }}</p>
   </div>
 </template>
 
@@ -134,18 +134,18 @@ const confirmsRemoval = computed(
   align-items: center;
 }
 
-.pubkey-row .input {
+.pubkey-row .ak-input {
   flex: 1 1 260px;
   min-width: 0;
 }
 
-.hint {
+.ak-hint {
   margin: 0;
   font-size: 12px;
   color: var(--muted);
 }
 
-.hint.warn {
+.ak-hint.warn {
   color: var(--warn);
 }
 </style>

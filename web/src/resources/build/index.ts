@@ -1,5 +1,5 @@
 import type { Component } from "vue";
-import { Hammer } from "lucide-vue-next";
+import { Hammer } from "@/ui/ak-icons";
 import type { Types } from "@/api/komodo-client";
 import { useListItem, useRead } from "@/lib/hooks";
 import type { RequiredResourceComponents } from "./bundle-types";

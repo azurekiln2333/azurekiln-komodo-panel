@@ -7,7 +7,7 @@
  * `komodo-main/ui/src/resources/deployment/update-available.tsx`.
  */
 import { computed } from "vue";
-import { Sparkles } from "lucide-vue-next";
+import { Sparkles } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import { useI18n } from "@/i18n";
 import { useDeployment } from "@/resources/deployment/use-deployment";
