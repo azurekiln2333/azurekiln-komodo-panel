@@ -28,7 +28,7 @@ const enabled = computed(() => !!alerter?.info?.enabled);
             :label="enabled ? t('Enabled') : t('Disabled')"
             :tone="enabled ? 'running' : 'error'"
           />
-          <span v-if="alerter?.info?.endpoint_type" class="muted">
+          <span v-if="alerter?.info?.endpoint_type" class="ak-muted">
             {{ alerter.info.endpoint_type }}
           </span>
         </div>

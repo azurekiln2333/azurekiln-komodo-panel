@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
         >
           <span v-if="item.name === selected" class="terminal-dot" aria-hidden="true" />
           <strong>{{ item.name }}</strong>
-          <span class="muted">{{ Math.round(item.stored_size_kb) }} KiB</span>
+          <span class="ak-muted">{{ Math.round(item.stored_size_kb) }} KiB</span>
           <IconBtn
             :label="t('terminals.delete')"
             size="sm"
@@ -200,7 +200,7 @@ onBeforeUnmount(() => {
         </Button>
         <RouterLink
           v-if="selected"
-          class="btn sm btn-link"
+          class="ak-btn is-sm btn-link"
           :to="targetPath({ name: selected, target } as Types.Terminal)"
         >
           <ExternalLink :size="14" />
@@ -220,8 +220,8 @@ onBeforeUnmount(() => {
       />
     </div>
 
-    <div v-else-if="terminalsData" class="empty">
-      <div class="empty-illustration">
+    <div v-else-if="terminalsData" class="ak-empty">
+      <div class="ak-empty-icon">
         <TerminalIcon :size="22" />
       </div>
       <strong>{{ t("terminals.noTerminals") }}</strong>

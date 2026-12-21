@@ -170,26 +170,26 @@ watch(
       <div v-if="!disabled" class="log-controls">
         <input
           v-model="termDraft"
-          class="input sm log-search"
+          class="ak-input is-sm log-search"
           type="text"
           :placeholder="L.search()"
           :aria-label="L.search()"
           @keydown.enter.prevent="addTerm"
         />
-        <button class="btn sm" type="button" @click="addTerm">
+        <button class="ak-btn is-sm" type="button" @click="addTerm">
           {{ L.addTerm() }}
         </button>
         <button
           v-for="term in terms"
           :key="term"
-          class="btn sm danger"
+          class="ak-btn is-sm is-danger"
           type="button"
           :title="L.removeTerm()"
           @click="removeTerm(term)"
         >
           {{ term }} ×
         </button>
-        <button v-if="terms.length" class="btn sm ghost" type="button" @click="clearSearch">
+        <button v-if="terms.length" class="ak-btn is-sm is-ghost" type="button" @click="clearSearch">
           {{ t("common.clear") }}
         </button>
 
@@ -203,19 +203,19 @@ watch(
         <Switch v-model="inverted" :label="L.invert()" />
         <Switch v-model="timestamps" :label="L.timestamps()" />
         <Switch v-model="poll" :label="L.poll()" />
-        <select v-model="tail" class="select sm log-tail" :aria-label="L.tail()">
+        <select v-model="tail" class="ak-select is-sm log-tail" :aria-label="L.tail()">
           <option v-for="option in tailOptions" :key="option.value" :value="option.value">
             {{ L.lines(option.value) }}
           </option>
         </select>
-        <button class="btn sm ghost" type="button" :aria-label="t('common.refresh')" @click="refresh">
+        <button class="ak-btn is-sm is-ghost" type="button" :aria-label="t('common.refresh')" @click="refresh">
           {{ t("common.refresh") }}
         </button>
       </div>
     </template>
 
-    <p v-if="disabled" class="muted small">{{ L.unavailable() }}</p>
-    <p v-else-if="activeError && !log.stdout && !log.stderr" class="alert danger">
+    <p v-if="disabled" class="ak-muted ak-small">{{ L.unavailable() }}</p>
+    <p v-else-if="activeError && !log.stdout && !log.stderr" class="ak-alert is-danger">
       {{ activeError }}
     </p>
     <LogViewer v-else :log="log[activeStream]" />

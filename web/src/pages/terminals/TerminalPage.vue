@@ -184,7 +184,7 @@ const crumbs = computed(() => [
   <ResourceNotFound v-if="!supported" :type="undefined" />
 
   <PageFrame v-else-if="!target">
-    <p class="muted">{{ t("terminals.missingService") }}</p>
+    <p class="ak-muted">{{ t("terminals.missingService") }}</p>
   </PageFrame>
 
   <PageFrame v-else>
@@ -199,7 +199,7 @@ const crumbs = computed(() => [
             <TerminalIcon :size="18" />
           </template>
           <template #eyebrow>
-            <span class="small muted">{{ t("terminals.terminal") }}</span>
+            <span class="ak-small ak-muted">{{ t("terminals.terminal") }}</span>
           </template>
           <template #subtitle>
             <span class="term-target">
@@ -279,22 +279,22 @@ const crumbs = computed(() => [
           <div class="command-runner">
             <input
               v-model="command"
-              class="input mono"
+              class="ak-input is-mono"
               type="text"
               autocomplete="off"
               spellcheck="false"
               :placeholder="t('terminals.commandPlaceholder')"
               @keydown.enter.prevent="runCommand"
             />
-            <div class="log-viewer">
-              <div class="log-viewer-scroll">
+            <div class="ak-log-viewer">
+              <div class="ak-log-scroll">
                 <pre v-if="output.length">{{ output.join("\n") }}</pre>
-                <p v-else class="log-viewer-empty">
+                <p v-else class="ak-log-empty">
                   {{ t("terminals.commandEmpty") }}
                 </p>
               </div>
             </div>
-            <p v-if="exitCode !== undefined" class="small muted">
+            <p v-if="exitCode !== undefined" class="ak-small ak-muted">
               {{ t("terminals.exitCode", { code: exitCode }) }}
             </p>
           </div>

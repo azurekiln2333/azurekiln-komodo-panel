@@ -49,7 +49,7 @@ function openTarget() {
 
 <template>
   <div class="alert-details">
-    <div v-if="!alert" class="muted">{{ t("common.loading") }}…</div>
+    <div v-if="!alert" class="ak-muted">{{ t("common.loading") }}…</div>
     <template v-else>
       <div class="alert-details-head">
         <div>
@@ -58,11 +58,11 @@ function openTarget() {
             <button v-if="!isSystem" type="button" class="link-btn" @click="openTarget">
               {{ alert.target.type }} · {{ alert.target.id }}
             </button>
-            <span v-else class="muted">{{ t("alerts.system") }}</span>
-            <span class="muted small">{{ fmtDateWithMinutes(new Date(alert.ts)) }}</span>
-            <span class="muted small">{{ duration }}</span>
+            <span v-else class="ak-muted">{{ t("alerts.system") }}</span>
+            <span class="ak-muted ak-small">{{ fmtDateWithMinutes(new Date(alert.ts)) }}</span>
+            <span class="ak-muted ak-small">{{ duration }}</span>
             <AlertLevelBadge :level="alert.level" />
-            <span class="pill" :class="alert.resolved ? 'ok' : 'danger'">
+            <span class="ak-badge" :class="alert.resolved ? 'is-success' : 'is-danger'">
               {{ alert.resolved ? t("alerts.resolved") : t("alerts.open") }}
             </span>
           </div>

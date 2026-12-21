@@ -190,7 +190,7 @@ function issuerOf(row: Record<string, unknown>): IssuerRow {
           >
             <template #cell-name="{ row }">
               <span class="cell-name">{{ row.name }}</span>
-              <span class="small muted">{{ providerOf(row).kind }}</span>
+              <span class="ak-small ak-muted">{{ providerOf(row).kind }}</span>
             </template>
 
             <template #cell-kind="{ row }">{{ row.kind }}</template>

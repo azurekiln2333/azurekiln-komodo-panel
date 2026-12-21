@@ -82,30 +82,30 @@ async function confirm() {
   <div class="stack-services-executions">
     <Button :disabled="disabled || isPending" :title="t('stacks.services.execute')" @click="menuOpen = !menuOpen">
       <template #icon-left>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 4l13 8-13 8V4z" />
         </svg>
       </template>
       {{ t("stacks.services.execute") }}
     </Button>
 
-    <div v-if="menuOpen" class="stack-services-executions__menu dd-menu" role="menu">
+    <div v-if="menuOpen" class="stack-services-executions__menu ak-menu" role="menu">
       <button
         v-for="key in EXECUTIONS"
         :key="key"
         type="button"
         role="menuitem"
-        class="dd-item"
+        class="ak-menu-item"
         :disabled="disabled"
         @click="pick(key)"
       >
         {{ label(key) }}
       </button>
-      <div class="dd-sep" />
+      <div class="ak-menu-divider" />
       <button
         type="button"
         role="menuitem"
-        class="dd-item danger"
+        class="ak-menu-item is-danger"
         :disabled="disabled"
         @click="pick('DestroyStack' as ServicesExecution)"
       >
@@ -125,7 +125,7 @@ async function confirm() {
     >
       <p>{{ t("stacks.services.batchConfirm", { count: selected.length }) }}</p>
       <ul class="stack-services-executions__list">
-        <li v-for="service in selected" :key="service" class="mono">{{ service }}</li>
+        <li v-for="service in selected" :key="service" class="ak-mono">{{ service }}</li>
       </ul>
     </ConfirmModal>
   </div>

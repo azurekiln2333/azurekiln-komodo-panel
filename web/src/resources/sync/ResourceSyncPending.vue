@@ -136,10 +136,10 @@ const deployCount = computed(() => pendingDeploys.value.length);
 </script>
 
 <template>
-  <section class="sync-pending panel">
+  <section class="sync-pending ak-card">
     <header class="sync-pending__head">
       <div class="sync-pending__mode">
-        <span class="muted">{{ t("{view} Mode", { view }) }}:</span>
+        <span class="ak-muted">{{ t("{view} Mode", { view }) }}:</span>
         <span v-if="view === 'Execute'">
           {{ t("Update resources in the UI to match the file changes.") }}
         </span>
@@ -199,10 +199,10 @@ const deployCount = computed(() => pendingDeploys.value.length);
       <div v-for="deploy in pendingDeploys" :key="deploy.target.type + deploy.target.id" class="sync-pending__deploy">
         <ResourceLink :type="deploy.target.type as never" :id="deploy.target.id" />
         <pre class="sync-pending__log">
-<span class="muted">{{ t("Reason") }}:</span> {{ deploy.reason }}
+<span class="ak-muted">{{ t("Reason") }}:</span> {{ deploy.reason }}
         </pre>
         <div v-if="deploy.after.length" class="sync-pending__after">
-          <span class="muted">{{ t("After") }}:</span>
+          <span class="ak-muted">{{ t("After") }}:</span>
           <ResourceLink
             v-for="after in deploy.after"
             :key="after.type + after.id"
@@ -355,7 +355,7 @@ const deployCount = computed(() => pendingDeploys.value.length);
       />
     </div>
 
-    <p v-if="!hasAnything" class="sync-pending__empty muted">
+    <p v-if="!hasAnything" class="sync-pending__empty ak-muted">
       {{ t("No pending changes.") }}
     </p>
 

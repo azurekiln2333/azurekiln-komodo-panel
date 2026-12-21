@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
 <template>
   <span v-if="error" ref="root" class="schedule-error">
     <button
-      class="pill danger"
+      class="ak-badge is-danger"
       type="button"
       :aria-expanded="open"
       @click="toggle"
@@ -66,9 +66,9 @@ onBeforeUnmount(() => {
       {{ t("schedule.error") }}
     </button>
 
-    <Transition name="dropdown-pop">
+    <Transition name="ak-dropdown-pop">
       <div v-if="open" class="schedule-error-pop">
-        <pre class="mono" v-html="updateLogToHtml(error)" />
+        <pre class="ak-mono" v-html="updateLogToHtml(error)" />
       </div>
     </Transition>
   </span>

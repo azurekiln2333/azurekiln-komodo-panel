@@ -1,6 +1,6 @@
 <template>
   <div class="json-editor">
-    <button type="button" class="btn btn-ghost" @click="open">
+    <button type="button" class="ak-btn is-ghost" @click="open">
       {{ buttonLabel }}
     </button>
 
@@ -8,7 +8,7 @@
       <div class="json-editor-body">
         <p v-if="note" class="cfg-row-desc">{{ note }}</p>
         <textarea
-          class="field-input field-textarea json-editor-text"
+          class="ak-textarea json-editor-text"
           :value="text"
           :readonly="disabled"
           rows="14"
@@ -18,13 +18,13 @@
         <p v-if="error" class="json-editor-error">{{ error }}</p>
       </div>
       <template #footer>
-        <button type="button" class="btn btn-ghost" @click="isOpen = false">
+        <button type="button" class="ak-btn is-ghost" @click="isOpen = false">
           {{ t("resources.common.cancel") }}
         </button>
         <button
           v-if="!disabled"
           type="button"
-          class="btn btn-primary"
+          class="ak-btn is-primary"
           @click="commit"
         >
           {{ t("resources.procedure.editor.update") }}

@@ -94,13 +94,13 @@ function alertOf(row: Record<string, unknown>): Types.Alert {
   <PageFrame :title="t('alerts.title')" :subtitle="t('alerts.description')">
     <div class="alerts-page">
       <div class="alerts-filters">
-        <select class="select" :value="type ?? ''" @change="(e: Event) => setParam('type', (e.target as HTMLSelectElement).value)">
+        <select class="ak-select" :value="type ?? ''" @change="(e: Event) => setParam('type', (e.target as HTMLSelectElement).value)">
           <option value="">{{ t("alerts.allResourceTypes") }}</option>
           <option v-for="rt in RESOURCE_TYPES" :key="rt" :value="rt">{{ rt }}</option>
         </select>
         <select
           v-if="type"
-          class="select"
+          class="ak-select"
           :value="alertType ?? ''"
           @change="(e: Event) => setParam('alertType', (e.target as HTMLSelectElement).value)"
         >
@@ -114,13 +114,13 @@ function alertOf(row: Record<string, unknown>): Types.Alert {
         <button
           v-if="Object.keys(route.query).length"
           type="button"
-          class="btn sm danger"
+          class="ak-btn is-sm is-danger"
           @click="router.replace({ query: {} })"
         >
           {{ t("common.reset") }}
         </button>
         <ListPagination
-          class="alerts-pagination"
+          class="alerts-pagination ak-pager-nav"
           :page="page"
           :has-next-page="!!alerts?.next_page"
           @update:page="setPage"
@@ -136,7 +136,7 @@ function alertOf(row: Record<string, unknown>): Types.Alert {
       >
         <template #cell-resource="{ row }">{{ resourceTargetLabel(alertOf(row)) }}</template>
         <template #cell-status="{ row }">
-          <span class="pill" :class="row.resolved ? 'ok' : 'danger'">
+          <span class="ak-badge" :class="row.resolved ? 'is-success' : 'is-danger'">
             {{ row.resolved ? t("alerts.resolved") : t("alerts.open") }}
           </span>
         </template>

@@ -2,9 +2,10 @@
 /**
  * Tabs with an animated panel.
  *
- * Two skins: `line` (underline indicator, the default for page sections) and
- * `segmented` (pill track, for compact filters). Panels are rendered from the
- * `panel-<value>` slot and crossfaded with `<Transition name="tab-fade">`.
+ * Two skins from `@azurekiln/webui`: `line` (underline indicator, the default
+ * for page sections, `.ak-tabs` / `.ak-tab`) and `segmented` (pill track, for
+ * compact filters, `.ak-segmented`). Panels are rendered from the
+ * `panel-<value>` slot and crossfaded with `<Transition name="ak-tab-fade">`.
  *
  * The selected value is controlled: the parent owns `v-model:value`, so a
  * remembered "last tab" (`useSettingsView`, `useTabsView`) can drive it.
@@ -38,7 +39,9 @@ const emit = defineEmits<{
 }>();
 
 const activeTab = computed(
-  () => props.tabs.find((tab) => tab.value === props.value && !tab.disabled) ?? props.tabs.find((tab) => tab.value === props.value),
+  () =>
+    props.tabs.find((tab) => tab.value === props.value && !tab.disabled) ??
+    props.tabs.find((tab) => tab.value === props.value),
 );
 
 const disabledHints = computed(() =>
@@ -48,6 +51,8 @@ const disabledHints = computed(() =>
     .join(" "),
 );
 
+const isSegmented = computed(() => props.variant === "segmented");
+
 function select(tab: TabItem) {
   if (tab.disabled || tab.value === props.value) return;
   emit("update:value", tab.value);
@@ -55,18 +60,20 @@ function select(tab: TabItem) {
 </script>
 
 <template>
-  <div class="tabs">
+  <div class="ak-tabs-root">
     <div
-      class="tabs-bar"
-      :class="{ 'is-segmented': variant === 'segmented', full: full && variant === 'segmented' }"
+      :class="isSegmented ? 'ak-segmented' : 'ak-tabs'"
+      :style="isSegmented ? { '--ak-tabs-count': tabs.length } : undefined"
       role="tablist"
       :aria-label="ariaLabel"
     >
       <button
         v-for="tab in tabs"
         :key="tab.value"
-        class="tab"
-        :class="{ active: tab.value === value }"
+        :class="{
+          'ak-tab': !isSegmented,
+          'is-active': tab.value === value,
+        }"
         type="button"
         role="tab"
         :aria-selected="tab.value === value"
@@ -77,19 +84,15 @@ function select(tab: TabItem) {
       >
         <slot :name="`tab-icon-${tab.value}`" />
         <span>{{ tab.label }}</span>
-        <span v-if="tab.count != null" class="tab-count">{{ tab.count }}</span>
+        <span v-if="tab.count != null" class="ak-tab-count">{{ tab.count }}</span>
       </button>
     </div>
 
-    <p v-if="disabledHints" class="small muted">{{ disabledHints }}</p>
+    <p v-if="disabledHints" class="ak-small ak-muted">{{ disabledHints }}</p>
 
-    <div
-      class="tabs-panel"
-      role="tabpanel"
-      :id="`tabpanel-${value}`"
-    >
-      <Transition name="tab-fade" mode="out-in">
-        <div :key="value" class="tabs-panel-inner">
+    <div class="ak-tabs-panel" role="tabpanel" :id="`tabpanel-${value}`">
+      <Transition name="ak-tab-fade" mode="out-in">
+        <div :key="value" class="ak-tabs-panel-inner">
           <slot :name="`panel-${value}`" :tab="activeTab">
             <slot />
           </slot>
@@ -100,16 +103,11 @@ function select(tab: TabItem) {
 </template>
 
 <style scoped>
-.tabs-panel-inner {
+.ak-tabs-panel-inner {
   min-width: 0;
 }
 
-.tabs-bar.full {
+.ak-segmented.ak-segmented {
   display: flex;
-}
-
-.tabs-bar.full .tab {
-  flex: 1;
-  justify-content: center;
 }
 </style>

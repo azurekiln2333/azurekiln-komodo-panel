@@ -10,6 +10,7 @@
 import { computed } from "vue";
 import { useI18n } from "@/i18n";
 import { useRead } from "@/lib/hooks";
+import { HelpCircle, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from "@/ui/ak-icons";
 import LocaleThemeControls from "./LocaleThemeControls.vue";
 import TopbarAlerts from "./TopbarAlerts.vue";
 import TopbarUpdates from "./TopbarUpdates.vue";
@@ -52,21 +53,17 @@ const toggleLabel = computed(() => {
   return props.collapsed ? t("nav.expandSidebar") : t("nav.collapseSidebar");
 });
 
-const togglePath = computed(() => {
-  if (props.mobile) {
-    return props.drawerOpen ? "M18 6 6 18M6 6l12 12" : "M4 7h16M4 12h16M4 17h16";
-  }
-  return props.collapsed
-    ? "M4 5h16v14H4V5Zm4 0v14m3-9 3 3-3 3"
-    : "M4 5h16v14H4V5Zm4 0v14m7-9-3 3 3 3";
+const ToggleIcon = computed(() => {
+  if (props.mobile) return props.drawerOpen ? X : Menu;
+  return props.collapsed ? PanelLeftOpen : PanelLeftClose;
 });
 </script>
 
 <template>
-  <header class="topbar" :inert="mobile && drawerOpen">
-    <div class="topbar-start">
+  <header class="ak-topbar" :inert="mobile && drawerOpen">
+    <div class="ak-topbar-start">
       <button
-        class="icon-btn nav-toggle"
+        class="ak-icon-btn nav-toggle"
         type="button"
         :aria-label="toggleLabel"
         :title="toggleLabel"
@@ -74,59 +71,42 @@ const togglePath = computed(() => {
         :aria-expanded="mobile ? drawerOpen : !collapsed"
         @click="emit('toggle-sidebar')"
       >
-        <svg
-          class="icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path :d="togglePath" />
-        </svg>
+        <component :is="ToggleIcon" class="ak-ico" :size="20" aria-hidden="true" />
       </button>
 
-      <RouterLink to="/" class="brand brand-link" :title="t('app.title')">
-        <img src="/favicon.svg" alt="" width="30" height="30" />
-        <div>
-          <h1>{{ t("app.title") }}</h1>
-          <p>{{ t("app.subtitle") }}</p>
-        </div>
+      <RouterLink to="/" class="ak-brand" :title="t('app.title')">
+        <span class="ak-brand-mark">
+          <img src="/favicon.svg" alt="" width="30" height="30" />
+        </span>
+        <h1 class="ak-brand-name">{{ t("app.title") }}</h1>
+        <p class="ak-brand-sub">{{ t("app.subtitle") }}</p>
       </RouterLink>
     </div>
 
-    <div class="topbar-center">
+    <div class="ak-topbar-center">
       <button
-        class="omni-trigger"
+        class="ak-omni-trigger"
         type="button"
         :aria-label="t('search.open')"
         @click="emit('open-search')"
       >
-        <svg
-          class="icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.2-3.2" />
-        </svg>
+        <Search class="ak-ico" :size="18" aria-hidden="true" />
         <span>{{ t("search.label") }}</span>
-        <span class="kbd">shift + s</span>
+        <span class="ak-kbd">shift + s</span>
       </button>
     </div>
 
-    <div class="top-actions">
-      <a class="topbar-link hide-sm" href="/docs" target="_blank" rel="noreferrer noopener">
+    <div class="ak-topbar-end">
+      <a
+        class="ak-btn is-ghost is-sm hide-sm"
+        href="/docs"
+        target="_blank"
+        rel="noreferrer noopener"
+      >
         {{ t("topbar.apiDocs") }}
       </a>
       <a
-        class="topbar-link hide-sm"
+        class="ak-btn is-ghost is-sm hide-sm"
         href="https://komo.do/docs/intro"
         target="_blank"
         rel="noreferrer noopener"
@@ -135,7 +115,7 @@ const togglePath = computed(() => {
       </a>
       <a
         v-if="version"
-        class="topbar-link hide-sm mono"
+        class="ak-btn is-ghost is-sm hide-sm ak-mono"
         href="https://github.com/moghtech/komodo/releases"
         target="_blank"
         rel="noreferrer noopener"
@@ -145,25 +125,13 @@ const togglePath = computed(() => {
       </a>
 
       <button
-        class="icon-btn hide-sm"
+        class="ak-icon-btn hide-sm"
         type="button"
         :aria-label="t('shortcuts.title')"
         :title="t('shortcuts.title')"
         @click="emit('open-shortcuts')"
       >
-        <svg
-          class="icon icon-20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="2" y="6" width="20" height="12" rx="2" />
-          <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
-        </svg>
+        <HelpCircle class="ak-ico" :size="20" aria-hidden="true" />
       </button>
 
       <WebsocketStatus />
@@ -175,3 +143,11 @@ const togglePath = computed(() => {
     </div>
   </header>
 </template>
+
+<style scoped>
+@media (max-width: 767px) {
+  .hide-sm {
+    display: none;
+  }
+}
+</style>

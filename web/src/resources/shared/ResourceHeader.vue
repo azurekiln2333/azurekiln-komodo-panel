@@ -83,7 +83,7 @@ const tags = computed(() => full.value?.tags ?? []);
       </ul>
 
       <div class="resource-header-tags">
-        <span v-if="!tags.length" class="small muted">
+        <span v-if="!tags.length" class="ak-small ak-muted">
           {{ t("resources.sectionTags") }}:
         </span>
         <ResourceTags

@@ -41,7 +41,7 @@
     <button
       v-if="cloneVisible"
       type="button"
-      class="btn btn-ghost"
+      class="ak-btn is-ghost"
       :disabled="clonePending || cloning"
       :title="cloneTitle"
       @click="cloneOpen = true"
@@ -52,7 +52,7 @@
     <button
       v-if="pullVisible"
       type="button"
-      class="btn btn-ghost"
+      class="ak-btn is-ghost"
       :disabled="pullPending || pulling"
       :title="t('resources.repo.executions.pull')"
       @click="pullOpen = true"
@@ -63,7 +63,7 @@
     <button
       v-if="buildVisible && !building"
       type="button"
-      class="btn btn-primary"
+      class="ak-btn is-primary"
       :disabled="buildPending"
       :title="t('resources.repo.executions.build')"
       @click="buildOpen = true"
@@ -74,7 +74,7 @@
     <button
       v-if="buildVisible && building"
       type="button"
-      class="btn btn-danger"
+      class="ak-btn is-danger"
       :disabled="cancelDisabled"
       :title="t('resources.repo.executions.cancel')"
       @click="buildOpen = true"

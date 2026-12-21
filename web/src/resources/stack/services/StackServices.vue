@@ -201,7 +201,7 @@ function rowCanRun(row: Record<string, unknown>): boolean {
         />
         <input
           v-model="search"
-          class="input"
+          class="ak-input"
           type="search"
           :placeholder="t('stacks.services.searchPlaceholder')"
           :aria-label="t('common.search')"
@@ -228,15 +228,15 @@ function rowCanRun(row: Record<string, unknown>): boolean {
       </template>
 
       <template #cell-imageText="{ row }">
-        <span class="mono small">{{ rowText(row, 'imageText') }}</span>
+        <span class="ak-mono ak-small">{{ rowText(row, 'imageText') }}</span>
       </template>
 
       <template #cell-networkText="{ row }">
-        <span class="mono small">{{ rowText(row, 'networkText') }}</span>
+        <span class="ak-mono ak-small">{{ rowText(row, 'networkText') }}</span>
       </template>
 
       <template #cell-portText="{ row }">
-        <span class="mono small">{{ rowText(row, 'portText') }}</span>
+        <span class="ak-mono ak-small">{{ rowText(row, 'portText') }}</span>
       </template>
 
       <template #cell-service="{ row }">
@@ -250,7 +250,7 @@ function rowCanRun(row: Record<string, unknown>): boolean {
           <button
             v-if="canExecute && rowCanRun(row)"
             type="button"
-            class="btn sm stack-services__run"
+            class="ak-btn is-sm stack-services__run"
             :title="t('stacks.runService.title')"
             @click.stop="runTarget = rowService(row)"
           >
@@ -278,7 +278,7 @@ function rowCanRun(row: Record<string, unknown>): boolean {
   gap: 8px;
 }
 
-.stack-services__toolbar .input {
+.stack-services__toolbar .ak-input {
   width: 200px;
 }
 

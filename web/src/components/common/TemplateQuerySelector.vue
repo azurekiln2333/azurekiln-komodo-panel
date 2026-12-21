@@ -39,7 +39,7 @@ function onChange(event: Event) {
     </span>
     <select
       :id="id"
-      class="select template-query-select"
+      class="ak-select template-query-select"
       :value="modelValue"
       :disabled="disabled"
       :aria-label="t('template.queryLabel')"

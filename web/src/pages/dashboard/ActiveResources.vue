@@ -159,7 +159,7 @@ const activeCount = computed(() => entries.value.length);
       </span>
     </template>
 
-    <TransitionGroup name="fade" tag="div" class="dashboard-active__grid">
+    <TransitionGroup name="ak-fade" tag="div" class="dashboard-active__grid">
       <div v-for="entry in entries" :key="entry.key" class="dashboard-active__item">
         <ResourceLink
           v-if="entry.type !== 'System'"

@@ -46,22 +46,29 @@ const valueText = computed(() => {
   if (clamped.value == null) return t("common.unavailable");
   return `${clamped.value.toFixed(1)}%`;
 });
+
+const PROGRESS_CLASS: Record<string, string> = {
+  ok: "is-success",
+  accent: "",
+  warn: "is-warning",
+  danger: "is-danger",
+};
 </script>
 
 <template>
-  <div class="stat-bar">
-    <div class="stat-bar-head">
-      <span class="stat-bar-label">
+  <div class="ak-meter">
+    <div class="ak-meter-head">
+      <span class="ak-meter-label">
         <slot name="icon" />
         {{ label }}
       </span>
-      <span class="stat-bar-value">{{ valueText }}</span>
+      <span class="ak-meter-value">{{ valueText }}</span>
     </div>
 
     <div
       v-if="clamped != null"
-      class="progress"
-      :class="resolvedTone"
+      class="ak-progress"
+      :class="PROGRESS_CLASS[resolvedTone]"
       role="progressbar"
       :aria-valuenow="Math.round(clamped)"
       aria-valuemin="0"
@@ -71,6 +78,6 @@ const valueText = computed(() => {
       <i :style="{ width: `${clamped}%` }" />
     </div>
 
-    <span v-if="sub" class="stat-bar-sub">{{ sub }}</span>
+    <span v-if="sub" class="ak-meter-sub">{{ sub }}</span>
   </div>
 </template>

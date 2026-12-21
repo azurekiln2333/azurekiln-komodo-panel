@@ -92,7 +92,7 @@ function volumeAt(row: Record<string, unknown>): Types.ListVolumesResponse[numbe
             :server-id="id"
             :name="volumeAt(row).name"
           />
-          <span v-if="!volumeAt(row).in_use" class="pill sm warn">
+          <span v-if="!volumeAt(row).in_use" class="ak-badge is-sm is-warning">
             {{ tr("docker.unused") }}
           </span>
         </div>

@@ -150,19 +150,19 @@ function onSort(sort: DataTableSort | null) {
     <template #cell-LoadAverage="{ row }">
       <div v-if="serverAt(row).info.stats?.load_average" class="load-cell">
         <span>
-          <i class="muted">1m</i>
+          <i class="ak-muted">1m</i>
           {{ serverAt(row).info.stats!.load_average!.one.toFixed(2) }}
         </span>
         <span>
-          <i class="muted">5m</i>
+          <i class="ak-muted">5m</i>
           {{ serverAt(row).info.stats!.load_average!.five.toFixed(2) }}
         </span>
         <span>
-          <i class="muted">15m</i>
+          <i class="ak-muted">15m</i>
           {{ serverAt(row).info.stats!.load_average!.fifteen.toFixed(2) }}
         </span>
       </div>
-      <span v-else class="muted">—</span>
+      <span v-else class="ak-muted">—</span>
     </template>
 
     <template #cell-Network="{ row }">
@@ -173,9 +173,9 @@ function onSort(sort: DataTableSort | null) {
               (serverAt(row).info.stats!.network_egress_bytes ?? 0),
           )
         }}
-        <i class="muted">/s</i>
+        <i class="ak-muted">/s</i>
       </span>
-      <span v-else class="muted">—</span>
+      <span v-else class="ak-muted">—</span>
     </template>
 
     <template #cell-Version="{ row }">

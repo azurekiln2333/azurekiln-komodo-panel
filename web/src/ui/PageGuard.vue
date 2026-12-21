@@ -38,9 +38,9 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <div v-if="loading" class="page-guard" role="status" aria-live="polite">
+  <div v-if="loading" class="page-guard ak-row" role="status" aria-live="polite">
     <svg
-      class="icon icon-20 spin"
+      class="icon ak-icon ak-spin"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -50,13 +50,13 @@ const { t } = useI18n();
     >
       <path d="M21 12a9 9 0 1 1-6.2-8.56" />
     </svg>
-    <span class="muted">{{ loadingLabel ?? t("common.loading") }}</span>
+    <span class="ak-muted">{{ loadingLabel ?? t("common.loading") }}</span>
   </div>
 
-  <div v-else-if="forbidden" class="empty">
-    <div class="empty-illustration">
+  <div v-else-if="forbidden" class="ak-empty">
+    <div class="ak-empty-icon">
       <svg
-        class="icon"
+        class="icon ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -69,13 +69,13 @@ const { t } = useI18n();
         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
       </svg>
     </div>
-    <h3>{{ t("common.noPermission") }}</h3>
+    <h3 class="ak-empty-title">{{ t("common.noPermission") }}</h3>
     <p>{{ forbiddenLabel ?? t("common.noPermissionHint") }}</p>
   </div>
 
-  <div v-else-if="error" class="alert danger" role="alert">
+  <div v-else-if="error" class="ak-alert is-danger" role="alert">
     <svg
-      class="icon"
+      class="icon ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -86,8 +86,8 @@ const { t } = useI18n();
     >
       <path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
     </svg>
-    <div class="grow">{{ error }}</div>
-    <button v-if="retryable" class="btn sm" type="button" @click="emit('retry')">
+    <div class="ak-grow">{{ error }}</div>
+    <button v-if="retryable" class="ak-btn is-sm" type="button" @click="emit('retry')">
       {{ t("common.retry") }}
     </button>
   </div>
@@ -102,7 +102,7 @@ const { t } = useI18n();
   justify-content: center;
   gap: 10px;
   padding: 40px 16px;
-  color: var(--muted);
+  color: var(--ak-muted);
   font-size: 13px;
 }
 </style>

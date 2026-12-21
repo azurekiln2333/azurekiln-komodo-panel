@@ -2,7 +2,7 @@
   <div class="procedure-stage">
     <header class="procedure-stage-head">
       <input
-        class="field-input procedure-stage-name"
+        class="ak-input procedure-stage-name"
         type="text"
         :value="stage.name"
         :aria-label="t('resources.procedure.stageName')"
@@ -18,7 +18,7 @@
       <div class="procedure-stage-menu">
         <button
           type="button"
-          class="btn btn-ghost"
+          class="ak-btn is-ghost"
           :aria-label="t('resources.procedure.stageMenu')"
           :disabled="disabled"
           @click="menuOpen = !menuOpen"
@@ -29,7 +29,7 @@
           <button
             v-if="!disabled"
             type="button"
-            class="btn btn-ghost"
+            class="ak-btn is-ghost"
             role="menuitem"
             @click="run(() => emit('moveUp'))"
           >
@@ -38,7 +38,7 @@
           <button
             v-if="!disabled"
             type="button"
-            class="btn btn-ghost"
+            class="ak-btn is-ghost"
             role="menuitem"
             @click="run(() => emit('moveDown'))"
           >
@@ -47,7 +47,7 @@
           <button
             v-if="!disabled"
             type="button"
-            class="btn btn-ghost"
+            class="ak-btn is-ghost"
             role="menuitem"
             @click="run(() => emit('insertAbove'))"
           >
@@ -56,7 +56,7 @@
           <button
             v-if="!disabled"
             type="button"
-            class="btn btn-ghost"
+            class="ak-btn is-ghost"
             role="menuitem"
             @click="run(() => emit('insertBelow'))"
           >
@@ -65,7 +65,7 @@
           <button
             v-if="!disabled"
             type="button"
-            class="btn btn-ghost is-critical"
+            class="ak-btn is-ghost is-critical"
             role="menuitem"
             @click="run(() => emit('remove'))"
           >
@@ -113,7 +113,7 @@
             <div class="procedure-stage-exec-actions">
               <button
                 type="button"
-                class="btn btn-ghost"
+                class="ak-btn is-ghost"
                 :aria-label="t('resources.procedure.addExecBelow')"
                 :disabled="disabled"
                 @click="addBelow(index)"
@@ -122,7 +122,7 @@
               </button>
               <button
                 type="button"
-                class="btn btn-ghost"
+                class="ak-btn is-ghost"
                 :aria-label="t('resources.procedure.removeExec')"
                 :disabled="disabled"
                 @click="removeAt(index)"
@@ -138,7 +138,7 @@
     <button
       v-if="!executions.length && !disabled"
       type="button"
-      class="btn btn-ghost"
+      class="ak-btn is-ghost"
       @click="addBelow(-1)"
     >
       + {{ t("resources.procedure.addExecution") }}

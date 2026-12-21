@@ -15,7 +15,7 @@
       <div class="cfg-savebar-actions">
         <button
           type="button"
-          class="btn btn-ghost"
+          class="ak-btn is-ghost"
           :disabled="disabled || !dirty || saving"
           @click="emit('reset')"
         >
@@ -23,7 +23,7 @@
         </button>
         <button
           type="button"
-          class="btn btn-primary"
+          class="ak-btn is-primary"
           :disabled="disabled || !dirty || saving"
           @click="emit('save')"
         >

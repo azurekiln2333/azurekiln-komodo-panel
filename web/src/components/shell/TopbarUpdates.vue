@@ -9,6 +9,7 @@
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useI18n } from "@/i18n";
 import { useRead, useUser, useWrite } from "@/lib/hooks";
+import { Bell } from "@/ui/ak-icons";
 
 const { t } = useI18n();
 
@@ -94,48 +95,36 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="topbar-menu">
+  <div ref="root" class="ak-menu-wrap">
     <button
-      class="icon-btn"
+      class="ak-icon-btn topbar-update-btn"
       type="button"
       :aria-label="t('updates.title')"
       :aria-expanded="open"
       :title="t('updates.title')"
       @click="toggle"
     >
-      <svg
-        class="icon icon-20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-        <path d="M13.7 21a2 2 0 0 1-3.4 0" />
-      </svg>
-      <span v-if="hasUnseen" class="topbar-badge accent" aria-hidden="true" />
+      <Bell class="ak-ico" :size="20" aria-hidden="true" />
+      <span v-if="hasUnseen" class="topbar-dot" aria-hidden="true" />
     </button>
 
-    <Transition name="dropdown-pop">
-      <div v-if="open" class="topbar-pop" role="menu">
-        <div class="topbar-pop-head">{{ t("updates.title") }}</div>
-        <div class="topbar-pop-body thin-scroll">
+    <Transition name="ak-dropdown-pop">
+      <div v-if="open" class="ak-menu topbar-pop" role="menu">
+        <div class="topbar-pop-head ak-muted ak-small">{{ t("updates.title") }}</div>
+        <div class="topbar-pop-body ak-scroll">
           <RouterLink
             v-for="(update, index) in visible"
             :key="update.id ?? index"
-            class="dd-item"
+            class="ak-menu-item"
             :to="update.id ? `/updates/${update.id}` : '/updates'"
             @click="open = false"
           >
-            <span class="grow truncate">
+            <span class="ak-grow ak-truncate">
               {{ update.operation ?? t("updates.unknown") }}
             </span>
-            <span class="pill sm">{{ update.status ?? "—" }}</span>
+            <span class="ak-badge">{{ update.status ?? "—" }}</span>
           </RouterLink>
-          <p v-if="!visible.length" class="small muted pop-empty">
+          <p v-if="!visible.length" class="ak-small ak-muted pop-empty">
             {{ t("updates.none") }}
           </p>
         </div>
@@ -148,6 +137,59 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.topbar-update-btn {
+  position: relative;
+}
+
+.topbar-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--ak-radius-full);
+  background: var(--ak-primary);
+}
+
+.topbar-pop {
+  min-width: 300px;
+  padding: 0;
+}
+
+.topbar-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ak-border);
+}
+
+.topbar-pop-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.topbar-pop-foot {
+  display: block;
+  padding: 9px 12px;
+  border-top: 1px solid var(--ak-border);
+  color: var(--ak-primary-text);
+  font-size: var(--ak-fs-sm);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.topbar-pop-foot:hover {
+  background: var(--ak-hover);
+  text-decoration: none;
+}
+
 .pop-empty {
   padding: 12px 8px;
   text-align: center;

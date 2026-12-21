@@ -2,6 +2,9 @@
 /**
  * Bordered content panel with an optional head (title + icon + actions) and
  * a body. The workhorse container for dashboard and detail sections.
+ *
+ * Styling comes from `@azurekiln/webui`: `.ak-card`, `.ak-card-head`,
+ * `.ak-card-title`, `.ak-card-actions`, `.ak-card-body`.
  */
 withDefaults(
   defineProps<{
@@ -10,7 +13,7 @@ withDefaults(
     subtitle?: string;
     /** Tightens padding for nested panels. */
     compact?: boolean;
-    /** Adds a subtle panel-2 fill instead of the plain surface. */
+    /** Adds a subtle fill instead of the plain surface. */
     subtle?: boolean;
   }>(),
   { compact: false, subtle: false },
@@ -18,23 +21,25 @@ withDefaults(
 </script>
 
 <template>
-  <section class="panel" :class="{ 'panel-subtle': subtle }">
-    <header v-if="title || subtitle || $slots.actions" class="panel-head">
+  <section class="ak-card" :class="{ 'is-subtle': subtle }">
+    <header v-if="title || subtitle || $slots.actions" class="ak-card-head">
       <slot name="icon" />
-      <div v-if="title || subtitle" class="grow">
+      <div v-if="title || subtitle" class="ak-card-title">
         <h2 v-if="title">{{ title }}</h2>
-        <p v-if="subtitle" class="small muted">{{ subtitle }}</p>
+        <p v-if="subtitle" class="ak-small ak-muted">{{ subtitle }}</p>
       </div>
-      <slot name="actions" />
+      <div v-if="$slots.actions" class="ak-card-actions">
+        <slot name="actions" />
+      </div>
     </header>
-    <div :class="compact ? 'panel-body compact' : 'panel-body'">
+    <div class="ak-card-body" :class="{ 'is-compact': compact }">
       <slot />
     </div>
   </section>
 </template>
 
 <style scoped>
-.panel-body.compact {
+.ak-card-body.is-compact {
   padding-top: 4px;
 }
 </style>

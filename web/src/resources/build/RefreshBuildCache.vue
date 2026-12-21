@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="btn btn-ghost"
+    class="ak-btn is-ghost"
     :disabled="pending"
     :title="t('resources.build.executions.refresh')"
     @click="refresh"

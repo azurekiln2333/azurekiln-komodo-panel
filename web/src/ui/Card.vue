@@ -2,6 +2,9 @@
 /**
  * Plain surface card. Like `Panel` but headless and content-first: used where
  * the card *is* the layout (summary tiles, resource cards, chart cards).
+ *
+ * Styling comes from `@azurekiln/webui`: `.ak-card` with `is-interactive` and
+ * `is-tone-*` modifiers.
  */
 withDefaults(
   defineProps<{
@@ -16,55 +19,46 @@ withDefaults(
 
 <template>
   <article
-    class="card"
-    :class="[{ interactive, [`tone-${tone}`]: tone !== 'none' }]"
+    class="ak-card"
+    :class="[
+      {
+        'is-interactive': interactive,
+        'is-subtle': tone === 'none' ? false : true,
+      },
+      tone !== 'none' ? `is-tone-${tone}` : '',
+    ]"
   >
     <slot />
   </article>
 </template>
 
 <style scoped>
-.card {
+.ak-card {
   display: flex;
   flex-direction: column;
   gap: 12px;
   min-width: 0;
   max-width: 100%;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--panel);
   overflow-wrap: anywhere;
-  transition: border-color 140ms ease;
 }
 
-.card.interactive {
+.ak-card.is-interactive {
   cursor: pointer;
 }
 
-.card.interactive:hover {
-  border-color: var(--border-strong);
+.ak-card.is-tone-ok {
+  border-left: 3px solid var(--ak-ok);
 }
 
-.card.tone-ok {
-  border-left: 3px solid var(--ok);
+.ak-card.is-tone-warn {
+  border-left: 3px solid var(--ak-warn);
 }
 
-.card.tone-warn {
-  border-left: 3px solid var(--warn);
+.ak-card.is-tone-danger {
+  border-left: 3px solid var(--ak-danger);
 }
 
-.card.tone-danger {
-  border-left: 3px solid var(--danger);
-}
-
-.card.tone-accent {
-  border-left: 3px solid var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
-  }
+.ak-card.is-tone-accent {
+  border-left: 3px solid var(--ak-accent);
 }
 </style>

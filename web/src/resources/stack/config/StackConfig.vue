@@ -147,13 +147,13 @@ const allServices = computed(() => services.value);
   <div v-if="config" class="stack-config">
     <Panel :title="t('stacks.config.title')">
       <div class="stack-config__mode">
-        <span class="label">{{ t("stacks.config.mode") }}</span>
-        <div class="segmented" role="group" :aria-label="t('stacks.config.mode')">
+        <span class="ak-label">{{ t("stacks.config.mode") }}</span>
+        <div class="ak-segmented" role="group" :aria-label="t('stacks.config.mode')">
           <button
             v-for="option in modeOptions"
             :key="option.value"
             type="button"
-            :class="{ active: mode === option.value }"
+            :class="{ 'is-active': mode === option.value }"
             :disabled="disabled"
             :aria-pressed="mode === option.value"
             @click="setMode(option.value)"
@@ -161,7 +161,7 @@ const allServices = computed(() => services.value);
             {{ option.label }}
           </button>
         </div>
-        <span class="hint">{{ t("stacks.config.modeHint") }}</span>
+        <span class="ak-hint">{{ t("stacks.config.modeHint") }}</span>
       </div>
 
       <!-- Deploy target -->
@@ -175,8 +175,9 @@ const allServices = computed(() => services.value);
 
       <!-- Source: UI defined -->
       <div v-if="mode === 'ui'" class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.composeFile") }}</h3>
-        <p class="config-section-desc">{{ t("stacks.config.composeFileHint") }}</p>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.composeFile") }}</h3></header>
+
+        <p class="ak-hint">{{ t("stacks.config.composeFileHint") }}</p>
         <StackCodeEditor
           :value="value('file_contents') || DEFAULT_STACK_FILE_CONTENTS"
           language="yaml"
@@ -191,18 +192,18 @@ const allServices = computed(() => services.value);
       <!-- Source: files on host / git repo -->
       <template v-if="mode === 'host' || mode === 'repo'">
         <div v-if="mode === 'host'" class="stack-config__block">
-          <h3 class="config-section-head">{{ t("stacks.config.files") }}</h3>
-          <label class="field">
-            <span class="label">{{ t("stacks.config.runDirectory") }}</span>
+          <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.files") }}</h3></header>
+          <label class="ak-field">
+            <span class="ak-label">{{ t("stacks.config.runDirectory") }}</span>
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="value('run_directory')"
               :placeholder="t('stacks.config.runDirectoryPlaceholder')"
               :disabled="disabled"
               @input="set({ run_directory: ($event.target as HTMLInputElement).value })"
             />
-            <span class="hint">{{ t("stacks.config.runDirectoryHint", { name }) }}</span>
+            <span class="ak-hint">{{ t("stacks.config.runDirectoryHint", { name }) }}</span>
           </label>
           <StackExtraArgs
             :field-label="t('stacks.config.filePaths')"
@@ -215,35 +216,35 @@ const allServices = computed(() => services.value);
         </div>
 
         <div v-if="mode === 'repo'" class="stack-config__block">
-          <h3 class="config-section-head">{{ t("stacks.config.source") }}</h3>
-          <label class="field">
-            <span class="label">{{ t("stacks.config.linkedRepo") }}</span>
+          <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.source") }}</h3></header>
+          <label class="ak-field">
+            <span class="ak-label">{{ t("stacks.config.linkedRepo") }}</span>
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="value('linked_repo')"
               :placeholder="t('stacks.config.linkedRepoPlaceholder')"
               :disabled="disabled"
               @input="set({ linked_repo: ($event.target as HTMLInputElement).value })"
             />
-            <span class="hint">{{ t("stacks.config.linkedRepoHint") }}</span>
+            <span class="ak-hint">{{ t("stacks.config.linkedRepoHint") }}</span>
           </label>
-          <label class="field">
-            <span class="label">{{ t("stacks.config.repo") }}</span>
+          <label class="ak-field">
+            <span class="ak-label">{{ t("stacks.config.repo") }}</span>
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="value('repo')"
               placeholder="namespace/repo"
               :disabled="disabled"
               @input="set({ repo: ($event.target as HTMLInputElement).value })"
             />
-            <span class="hint">{{ t("stacks.config.repoHint") }}</span>
+            <span class="ak-hint">{{ t("stacks.config.repoHint") }}</span>
           </label>
-          <label class="field">
-            <span class="label">{{ t("stacks.config.branch") }}</span>
+          <label class="ak-field">
+            <span class="ak-label">{{ t("stacks.config.branch") }}</span>
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="value('branch')"
               placeholder="main"
@@ -251,10 +252,10 @@ const allServices = computed(() => services.value);
               @input="set({ branch: ($event.target as HTMLInputElement).value })"
             />
           </label>
-          <label class="field">
-            <span class="label">{{ t("stacks.config.commit") }}</span>
+          <label class="ak-field">
+            <span class="ak-label">{{ t("stacks.config.commit") }}</span>
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="value('commit')"
               :placeholder="t('stacks.config.commitPlaceholder')"
@@ -262,10 +263,10 @@ const allServices = computed(() => services.value);
               @input="set({ commit: ($event.target as HTMLInputElement).value })"
             />
           </label>
-          <label class="field">
-            <span class="label">{{ t("stacks.config.clonePath") }}</span>
+          <label class="ak-field">
+            <span class="ak-label">{{ t("stacks.config.clonePath") }}</span>
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="value('clone_path')"
               :placeholder="t('stacks.config.clonePathPlaceholder')"
@@ -280,17 +281,17 @@ const allServices = computed(() => services.value);
             :disabled="disabled"
             @update:model-value="set({ reclone: $event })"
           />
-          <label class="field">
-            <span class="label">{{ t("stacks.config.runDirectory") }}</span>
+          <label class="ak-field">
+            <span class="ak-label">{{ t("stacks.config.runDirectory") }}</span>
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="value('run_directory')"
               placeholder="path/to/folder"
               :disabled="disabled"
               @input="set({ run_directory: ($event.target as HTMLInputElement).value })"
             />
-            <span class="hint">{{ t("stacks.config.runDirectoryRepoHint") }}</span>
+            <span class="ak-hint">{{ t("stacks.config.runDirectoryRepoHint") }}</span>
           </label>
           <StackExtraArgs
             :field-label="t('stacks.config.filePaths')"
@@ -305,14 +306,15 @@ const allServices = computed(() => services.value);
 
       <!-- Environment -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.environment") }}</h3>
-        <p class="config-section-desc">
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.environment") }}</h3></header>
+
+          <p class="ak-hint">
           {{ t(isSwarm ? "stacks.config.environmentSwarmHint" : "stacks.config.environmentHint") }}
         </p>
-        <label class="field">
-          <span class="label">{{ t("stacks.config.envFilePath") }}</span>
+        <label class="ak-field">
+          <span class="ak-label">{{ t("stacks.config.envFilePath") }}</span>
           <input
-            class="input mono"
+            class="ak-input ak-mono"
             type="text"
             :value="value('env_file_path')"
             placeholder=".env"
@@ -333,8 +335,9 @@ const allServices = computed(() => services.value);
 
       <!-- Additional env files (host / repo modes only) -->
       <div v-if="mode === 'host' || mode === 'repo'" class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.additionalEnvFiles") }}</h3>
-        <p class="config-section-desc">{{ t("stacks.config.additionalEnvFilesHint") }}</p>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.additionalEnvFiles") }}</h3></header>
+
+        <p class="ak-hint">{{ t("stacks.config.additionalEnvFilesHint") }}</p>
         <StackExtraArgs
           :field-label="t('stacks.config.additionalEnvFiles')"
           :values="(value('additional_env_files') ?? []).map((file) => (typeof file === 'string' ? file : file.path))"
@@ -350,8 +353,9 @@ const allServices = computed(() => services.value);
 
       <!-- Tracked config files -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.configFiles") }}</h3>
-        <p class="config-section-desc">{{ t("stacks.config.configFilesHint") }}</p>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.configFiles") }}</h3></header>
+
+        <p class="ak-hint">{{ t("stacks.config.configFilesHint") }}</p>
         <StackConfigFiles
           :services="allServices"
           :value="value('config_files')"
@@ -362,7 +366,7 @@ const allServices = computed(() => services.value);
 
       <!-- Auto update -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.autoUpdate") }}</h3>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.autoUpdate") }}</h3></header>
         <Switch
           :model-value="autoUpdate"
           :label="t('stacks.config.autoUpdateLabel')"
@@ -389,7 +393,7 @@ const allServices = computed(() => services.value);
 
       <!-- Deploy behaviour -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.deploy") }}</h3>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.deploy") }}</h3></header>
         <Switch
           v-if="!isSwarm"
           :model-value="bool('auto_pull')"
@@ -435,15 +439,16 @@ const allServices = computed(() => services.value);
 
       <!-- Ignore services -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.ignoreServices") }}</h3>
-        <p class="config-section-desc">{{ t("stacks.config.ignoreServicesHint") }}</p>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.ignoreServices") }}</h3></header>
+
+        <p class="ak-hint">{{ t("stacks.config.ignoreServicesHint") }}</p>
         <div class="stack-config__chips">
           <button
             v-for="service in allServices"
             :key="service"
             type="button"
-            class="pill sm"
-            :class="{ accent: value('ignore_services')?.includes(service) }"
+            class="ak-badge is-sm"
+            :class="{ 'is-primary': value('ignore_services')?.includes(service) }"
             :aria-pressed="!!value('ignore_services')?.includes(service)"
             :disabled="disabled"
             @click="
@@ -456,7 +461,7 @@ const allServices = computed(() => services.value);
           >
             {{ service }}
           </button>
-          <span v-if="!allServices.length" class="small muted">
+          <span v-if="!allServices.length" class="ak-small ak-muted">
             {{ t("stacks.config.noServices") }}
           </span>
         </div>
@@ -464,8 +469,9 @@ const allServices = computed(() => services.value);
 
       <!-- Commands -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.preDeploy") }}</h3>
-        <p class="config-section-desc">{{ t("stacks.config.preDeployHint") }}</p>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.preDeploy") }}</h3></header>
+
+        <p class="ak-hint">{{ t("stacks.config.preDeployHint") }}</p>
         <StackSystemCommand
           :value="value('pre_deploy')"
           :disabled="disabled"
@@ -474,8 +480,9 @@ const allServices = computed(() => services.value);
       </div>
 
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.postDeploy") }}</h3>
-        <p class="config-section-desc">{{ t("stacks.config.postDeployHint") }}</p>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.postDeploy") }}</h3></header>
+
+        <p class="ak-hint">{{ t("stacks.config.postDeployHint") }}</p>
         <StackSystemCommand
           :value="value('post_deploy')"
           :disabled="disabled"
@@ -485,8 +492,9 @@ const allServices = computed(() => services.value);
 
       <!-- Wrapper -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.wrapper") }}</h3>
-        <p class="config-section-desc">{{ t("stacks.config.wrapperHint") }}</p>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.wrapper") }}</h3></header>
+
+        <p class="ak-hint">{{ t("stacks.config.wrapperHint") }}</p>
         <StackCodeEditor
           :value="value('compose_cmd_wrapper') ?? ''"
           language="shell"
@@ -502,8 +510,8 @@ const allServices = computed(() => services.value);
               : ['config', 'build', 'pull', 'up', 'run']"
             :key="command"
             type="button"
-            class="pill sm"
-            :class="{ accent: value('compose_cmd_wrapper_include')?.includes(command) }"
+            class="ak-badge is-sm"
+            :class="{ 'is-primary': value('compose_cmd_wrapper_include')?.includes(command) }"
             :aria-pressed="!!value('compose_cmd_wrapper_include')?.includes(command)"
             :disabled="disabled"
             @click="
@@ -521,8 +529,9 @@ const allServices = computed(() => services.value);
 
       <!-- Extra args -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.extraArgs") }}</h3>
-        <p class="config-section-desc">
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.extraArgs") }}</h3></header>
+
+        <p class="ak-hint">
           {{ t(isSwarm ? "stacks.config.extraArgsSwarmHint" : "stacks.config.extraArgsHint") }}
         </p>
         <StackExtraArgs
@@ -537,24 +546,24 @@ const allServices = computed(() => services.value);
 
       <!-- Project name -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.projectName") }}</h3>
-        <label class="field">
-          <span class="label">{{ t("stacks.config.projectName") }}</span>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.projectName") }}</h3></header>
+        <label class="ak-field">
+          <span class="ak-label">{{ t("stacks.config.projectName") }}</span>
           <input
-            class="input mono"
+            class="ak-input ak-mono"
             type="text"
             :value="value('project_name')"
             :placeholder="t('stacks.config.projectNamePlaceholder')"
             :disabled="disabled"
             @input="set({ project_name: ($event.target as HTMLInputElement).value })"
           />
-          <span class="hint">{{ t("stacks.config.projectNameHint") }}</span>
+          <span class="ak-hint">{{ t("stacks.config.projectNameHint") }}</span>
         </label>
       </div>
 
       <!-- Alerts -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.alerts") }}</h3>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.alerts") }}</h3></header>
         <Switch
           :model-value="bool('send_alerts')"
           :label="t('stacks.config.sendAlerts')"
@@ -573,7 +582,7 @@ const allServices = computed(() => services.value);
 
       <!-- Links -->
       <div class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.links") }}</h3>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.links") }}</h3></header>
         <StackLinksEditor
           :values="value('links') ?? []"
           :disabled="disabled"
@@ -583,7 +592,7 @@ const allServices = computed(() => services.value);
 
       <!-- Webhooks -->
       <div v-if="mode === 'repo'" class="stack-config__block">
-        <h3 class="config-section-head">{{ t("stacks.config.webhooks") }}</h3>
+        <header class="ak-config-section-head"><h3 class="ak-config-section-title">{{ t("stacks.config.webhooks") }}</h3></header>
         <StackWebhookSection
           :stack-id="props.id"
           :name="name"
@@ -601,9 +610,9 @@ const allServices = computed(() => services.value);
     </Panel>
 
     <!-- Save bar -->
-    <div v-if="!disabled" class="config-save-bar">
-      <span v-if="dirty" class="dirty-note">{{ t("common.unsavedChanges") }}</span>
-      <span class="spacer" />
+    <div v-if="!disabled" class="ak-save-bar is-bleed">
+      <span v-if="dirty" class="ak-dirty-note">{{ t("common.unsavedChanges") }}</span>
+      <span class="ak-spacer" />
       <Button :disabled="!dirty || saving" @click="removeDraft">
         {{ t("common.reset") }}
       </Button>
@@ -612,7 +621,7 @@ const allServices = computed(() => services.value);
       </Button>
     </div>
 
-    <p v-else class="small muted">{{ t("stacks.config.readOnly") }}</p>
+    <p v-else class="ak-small ak-muted">{{ t("stacks.config.readOnly") }}</p>
   </div>
 </template>
 
@@ -648,37 +657,37 @@ const allServices = computed(() => services.value);
   gap: 6px;
 }
 
-.stack-config__chips .pill {
+.stack-config__chips .ak-badge {
   cursor: pointer;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text-2);
 }
 
-.stack-config__chips .pill.accent {
+.stack-config__chips .ak-badge.is-primary {
   background: var(--accent-weak);
   border-color: var(--accent);
   color: var(--accent-text);
 }
 
-.stack-config__chips .pill:disabled {
+.stack-config__chips .ak-badge:disabled {
   cursor: default;
   opacity: 0.6;
 }
 
-.stack-config .field {
+.stack-config .ak-field {
   display: grid;
   gap: 6px;
   max-width: 640px;
 }
 
-.stack-config .label {
+.stack-config .ak-label {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-2);
 }
 
-.stack-config .hint {
+.stack-config .ak-hint {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.55;

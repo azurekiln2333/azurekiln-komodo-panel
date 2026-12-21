@@ -33,13 +33,13 @@ function openTarget() {
     <div class="alert-card-first">
       <span class="alert-card-icon" :class="iconKind">●</span>
       <span class="alert-card-type">{{ fmtUpperCamelcase(props.alert.data.type) }}</span>
-      <span class="alert-card-date muted small">{{ fmtDate(new Date(props.alert.ts)) }}</span>
+      <span class="alert-card-date ak-muted ak-small">{{ fmtDate(new Date(props.alert.ts)) }}</span>
     </div>
     <div v-if="props.large" class="alert-card-second">
       <button v-if="!isSystem" type="button" class="link-btn" @click.stop="openTarget">
         {{ props.alert.target.type }} · {{ props.alert.target.id }}
       </button>
-      <span v-else class="muted">{{ t("alerts.system") }}</span>
+      <span v-else class="ak-muted">{{ t("alerts.system") }}</span>
       <AlertLevelBadge :level="props.alert.level" />
     </div>
   </div>

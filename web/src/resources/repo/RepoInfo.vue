@@ -35,7 +35,7 @@
           {{ repoPath || repoLink }}
         </a>
         <span v-else-if="repoPath">{{ repoPath }}</span>
-        <span v-if="branch" class="pill sm">
+        <span v-if="branch" class="ak-badge is-sm">
           <svg
             class="icon"
             viewBox="0 0 24 24"

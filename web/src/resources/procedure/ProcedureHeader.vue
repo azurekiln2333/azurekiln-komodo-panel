@@ -11,9 +11,9 @@
             :label="state ?? t('resources.common.unknown')"
             :tone="tone"
           />
-          <span class="muted">{{ stageText }}</span>
+          <span class="ak-muted">{{ stageText }}</span>
           <ScheduleErrorBadge :error="procedure?.info?.schedule_error" />
-          <span v-if="procedure?.info?.next_scheduled_run" class="muted">
+          <span v-if="procedure?.info?.next_scheduled_run" class="ak-muted">
             {{ t("resources.common.nextRun") }}:
             {{ fmtNextRun(procedure.info.next_scheduled_run) }}
           </span>

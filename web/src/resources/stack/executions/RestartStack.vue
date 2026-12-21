@@ -52,7 +52,7 @@ const busy = computed(() => isPending.value || stackBusy.value);
   >
     <template #icon-left>
       <svg
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

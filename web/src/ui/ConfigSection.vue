@@ -16,12 +16,12 @@ withDefaults(
 </script>
 
 <template>
-  <section class="config-section">
-    <header v-if="!labelHidden" class="config-section-head">
-      <h3>{{ title }}</h3>
+  <section class="ak-config-section">
+    <header v-if="!labelHidden" class="ak-config-section-head">
+      <h3 class="ak-config-section-title">{{ title }}</h3>
       <slot name="actions" />
     </header>
-    <p v-if="description" class="config-section-desc">{{ description }}</p>
+    <p v-if="description" class="ak-hint">{{ description }}</p>
     <slot />
   </section>
 </template>

@@ -216,7 +216,7 @@ const roster = computed(() =>
         }}
       </Button>
 
-      <Transition name="dropdown-pop">
+      <Transition name="ak-dropdown-pop">
         <div v-if="menuOpen" class="batch-menu" role="menu">
           <button
             v-for="execution in available"
@@ -239,8 +239,8 @@ const roster = computed(() =>
       </Transition>
     </div>
 
-    <Transition name="fade">
-      <span v-if="results" class="batch-result small">
+    <Transition name="ak-fade">
+      <span v-if="results" class="batch-result ak-small">
         {{
           results.failed
             ? t("docker.batchPartial", {
@@ -271,7 +271,7 @@ const roster = computed(() =>
       <ul class="batch-roster">
         <li v-for="item in roster" :key="`${item.server} ${item.name}`">
           <span class="batch-roster-name">{{ item.name }}</span>
-          <span class="batch-roster-server muted small">{{ item.server }}</span>
+          <span class="batch-roster-server ak-muted ak-small">{{ item.server }}</span>
         </li>
       </ul>
     </ConfirmModal>

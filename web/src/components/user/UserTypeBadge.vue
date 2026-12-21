@@ -36,5 +36,5 @@ const tone = computed(() => {
 </script>
 
 <template>
-  <span class="pill" :class="tone">{{ label }}</span>
+  <span class="ak-badge" :class="tone">{{ label }}</span>
 </template>

@@ -557,7 +557,7 @@ const crumbs = computed(() => [
         <div class="rp-meta-row">
           <span class="rp-meta-label">{{ t("common.name") }}</span>
           <input
-            class="input sm rp-meta-input"
+            class="ak-input is-sm rp-meta-input"
             type="text"
             :value="name"
             :disabled="!canWrite || renaming"
@@ -576,7 +576,7 @@ const crumbs = computed(() => [
           <template v-if="editingDescription">
             <textarea
               v-model="descriptionDraft"
-              class="input"
+              class="ak-input"
               rows="3"
               :aria-label="t('common.description')"
             />
@@ -654,10 +654,10 @@ const crumbs = computed(() => [
         <component :is="configComponent" v-if="configComponent" :id="id" />
 
         <div v-else class="rp-config-fallback">
-          <p class="muted">
+          <p class="ak-muted">
             {{ t("resources.empty", { type: typeLabel }) }}
           </p>
-          <p class="muted small">{{ t("resources.emptyHint", { type: typeLabel }) }}</p>
+          <p class="ak-muted ak-small">{{ t("resources.emptyHint", { type: typeLabel }) }}</p>
         </div>
       </template>
 

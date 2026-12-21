@@ -7,10 +7,11 @@
  * `web/src/main.ts`). There are no local hex values and no local dark-mode
  * declarations here: the design-system layer owns light/dark completely.
  *
- * Only the panel's own aliases and shell geometry live in this file; the
- * host stylesheet (`base.css`, `shell.css`, `dialogs.css`, `console.css`,
- * `transitions.css`) keeps reading the `--*` names, so the whole console
- * follows the shared design system by changing one file.
+ * Only the panel's own aliases and shell geometry live in this file. The
+ * base, shell, dialog, console and transition styles are all provided by
+ * `@azurekiln/webui` (imported before this sheet in `web/src/main.ts`); they
+ * read the `--*` names declared here, so the whole console follows the shared
+ * design system by changing one file.
  */
 
 :root {

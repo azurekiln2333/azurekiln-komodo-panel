@@ -235,14 +235,14 @@ onBeforeUnmount(() => {
     @update:open="(v: boolean) => emit('update:open', v)"
   >
     <div class="quick-exec">
-      <p v-if="errorText" class="alert danger quick-exec-error" role="alert">
+      <p v-if="errorText" class="ak-alert is-danger quick-exec-error" role="alert">
         <CircleAlert :size="14" />
         {{ errorText }}
       </p>
 
       <div class="quick-exec-target">
         <FormField v-slot="{ id }" :label="L.targetType()">
-          <select :id="id" v-model="kind" class="select" :disabled="running">
+          <select :id="id" v-model="kind" class="ak-select" :disabled="running">
             <option v-for="option in QUICK_EXEC_KINDS" :key="option" :value="option">
               {{ (KIND_LABELS[option] ?? (() => option))() }}
             </option>
@@ -253,7 +253,7 @@ onBeforeUnmount(() => {
           <input
             :id="id"
             v-model="server"
-            class="input mono"
+            class="ak-input ak-mono"
             :disabled="running"
             placeholder="server-name"
           />
@@ -263,7 +263,7 @@ onBeforeUnmount(() => {
           <input
             :id="id"
             v-model="container"
-            class="input mono"
+            class="ak-input ak-mono"
             :disabled="running"
             placeholder="container-name"
           />
@@ -273,7 +273,7 @@ onBeforeUnmount(() => {
           <input
             :id="id"
             v-model="deployment"
-            class="input mono"
+            class="ak-input ak-mono"
             :disabled="running"
             placeholder="deployment-name"
           />
@@ -283,7 +283,7 @@ onBeforeUnmount(() => {
           <input
             :id="id"
             v-model="stack"
-            class="input mono"
+            class="ak-input ak-mono"
             :disabled="running"
             placeholder="stack-name"
           />
@@ -293,7 +293,7 @@ onBeforeUnmount(() => {
           <input
             :id="id"
             v-model="service"
-            class="input mono"
+            class="ak-input ak-mono"
             :disabled="running"
             placeholder="service"
           />
@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
           <input
             :id="id"
             v-model="shell"
-            class="input mono"
+            class="ak-input ak-mono"
             :disabled="running"
             :placeholder="L.shellPlaceholder()"
           />
@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
           <input
             :id="id"
             v-model="terminal"
-            class="input mono"
+            class="ak-input ak-mono"
             :disabled="running"
             :placeholder="L.terminalPlaceholder()"
           />
@@ -326,7 +326,7 @@ onBeforeUnmount(() => {
         <textarea
           :id="id"
           v-model="command"
-          class="input mono quick-exec-command"
+          class="ak-input ak-mono quick-exec-command"
           rows="2"
           :disabled="running"
           :placeholder="L.commandPlaceholder()"
@@ -355,15 +355,15 @@ onBeforeUnmount(() => {
         </span>
       </div>
 
-      <p v-if="!targetComplete" class="alert warn small">{{ L.missingTarget() }}</p>
-      <p v-else-if="!command.trim()" class="alert warn small">{{ L.noCommand() }}</p>
+      <p v-if="!targetComplete" class="ak-alert is-warning ak-small">{{ L.missingTarget() }}</p>
+      <p v-else-if="!command.trim()" class="ak-alert is-warning ak-small">{{ L.noCommand() }}</p>
 
       <div class="quick-exec-output">
         <div class="quick-exec-output-head">
           <strong>{{ L.output() }}</strong>
         </div>
         <LogViewer :log="outputText" height="300px" />
-        <p v-if="!rawLines.length" class="muted small quick-exec-empty">{{ L.empty() }}</p>
+        <p v-if="!rawLines.length" class="ak-muted ak-small quick-exec-empty">{{ L.empty() }}</p>
       </div>
     </div>
 

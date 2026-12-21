@@ -32,7 +32,7 @@ async function create() {
       <input
         id="alerter-new-name"
         v-model="name"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         :placeholder="t('Input name')"

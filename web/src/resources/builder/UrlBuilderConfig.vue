@@ -88,7 +88,7 @@ function reset() {
     <ConfigSection :title="t('General')" label-hidden>
       <ConfigItem :label="t('Address')" :description="t('The address of the Periphery agent')">
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="address"
           placeholder="wss://periphery:8120"
@@ -108,7 +108,7 @@ function reset() {
         "
       >
         <input
-          class="input"
+          class="ak-input"
           type="text"
           :value="pick('periphery_public_key') ?? ''"
           placeholder="custom-public-key"

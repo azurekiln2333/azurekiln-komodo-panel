@@ -214,7 +214,7 @@ const rows = computed<TypeRow[]>(() =>
 
         <TransitionGroup
           v-if="row.recents.length"
-          name="fade"
+          name="ak-fade"
           tag="div"
           class="dashboard-recents__grid"
         >
@@ -227,7 +227,7 @@ const rows = computed<TypeRow[]>(() =>
           />
         </TransitionGroup>
 
-        <p v-else class="small muted dashboard-recents__empty">
+        <p v-else class="ak-small ak-muted dashboard-recents__empty">
           {{ t("common.empty") }}
         </p>
       </div>
@@ -246,7 +246,7 @@ const rows = computed<TypeRow[]>(() =>
             {{ t("common.viewAll") }}
           </RouterLink>
         </header>
-        <p class="small muted dashboard-recents__empty">
+        <p class="ak-small ak-muted dashboard-recents__empty">
           {{ t("docker.description") }}
         </p>
       </div>

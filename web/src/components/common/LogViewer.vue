@@ -61,52 +61,53 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="log-viewer">
+  <div class="ak-log-viewer">
     <div
       ref="viewport"
-      class="log-viewer-scroll thin-scroll"
+      class="ak-log-scroll ak-scroll"
       :style="{ height }"
       @scroll.passive="onScroll"
     >
-      <pre v-if="lines.length" class="log-pre"><span
+      <pre v-if="lines.length" class="ak-log-pre"><span
         v-for="(line, index) in lines"
         :key="index"
-        class="log-line"
+        class="ak-log-line"
         v-html="logLineToHtml(line) || '&nbsp;'"
       /></pre>
-      <p v-else class="log-viewer-empty">{{ t("logs.none") }}</p>
+      <p v-else class="ak-log-empty">{{ t("logs.none") }}</p>
     </div>
 
-    <button
-      v-if="!atBottom"
-      class="icon-btn log-viewer-scroll-btn"
-      type="button"
-      :aria-label="t('logs.scrollToBottom')"
-      :title="t('logs.scrollToBottom')"
-      @click="scrollToBottom"
-    >
-      <svg
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+    <div v-if="!atBottom" class="ak-log-actions">
+      <button
+        class="ak-btn is-sm"
+        type="button"
+        :aria-label="t('logs.scrollToBottom')"
+        :title="t('logs.scrollToBottom')"
+        @click="scrollToBottom"
       >
-        <path d="m6 9 6 6 6-6M12 3v12" />
-      </svg>
-    </button>
+        <svg
+          class="icon ak-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6M12 3v12" />
+        </svg>
+      </button>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.log-pre {
+.ak-log-pre {
   display: block;
 }
 
-.log-line {
+.ak-log-line {
   display: block;
 }
 </style>

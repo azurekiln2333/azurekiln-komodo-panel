@@ -41,7 +41,7 @@
         <div class="cfg-inline">
           <button
             type="button"
-            class="btn btn-ghost"
+            class="ak-btn is-ghost"
             :disabled="disabled"
             @click="set({ git_https: !gitHttps })"
           >
@@ -151,7 +151,7 @@
       :hidden="!showWebhooks"
     >
       <template #actions>
-        <button type="button" class="btn btn-ghost" @click="showWebhooks = !showWebhooks">
+        <button type="button" class="ak-btn is-ghost" @click="showWebhooks = !showWebhooks">
           {{ showWebhooks ? "−" : "+" }}
         </button>
       </template>

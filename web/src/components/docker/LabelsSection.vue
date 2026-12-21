@@ -41,7 +41,7 @@ const filtered = computed(() => {
       <input
         v-if="searchable"
         v-model="search"
-        class="input labels-search"
+        class="ak-input labels-search"
         type="search"
         :placeholder="t('docker.searchLabels')"
         :aria-label="t('docker.searchLabels')"
@@ -61,7 +61,7 @@ const filtered = computed(() => {
         <span class="label-eq">=</span>
         <span class="label-value">{{ value }}</span>
       </span>
-      <p v-if="!filtered.length" class="small muted">
+      <p v-if="!filtered.length" class="ak-small ak-muted">
         {{ t("common.noResults") }}
       </p>
     </div>

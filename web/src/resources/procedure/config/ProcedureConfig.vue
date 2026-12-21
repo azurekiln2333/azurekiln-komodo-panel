@@ -106,7 +106,7 @@
       </CfgShell>
     </template>
 
-    <p v-else class="muted">{{ t("resources.common.loading") }}</p>
+    <p v-else class="ak-muted">{{ t("resources.common.loading") }}</p>
   </div>
 </template>
 

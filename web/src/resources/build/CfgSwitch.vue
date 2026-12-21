@@ -1,14 +1,13 @@
 <template>
-  <label class="switch" :class="{ 'switch-disabled': disabled }">
+  <label class="ak-check">
     <input
-      class="switch-input"
+      class="ak-switch"
       type="checkbox"
       :checked="modelValue"
       :disabled="disabled"
       @change="onChange"
     />
-    <span class="switch-track" aria-hidden="true"><span class="switch-knob" /></span>
-    <span v-if="label" class="switch-label">{{ label }}</span>
+    <span v-if="label" class="ak-switch-text">{{ label }}</span>
   </label>
 </template>
 

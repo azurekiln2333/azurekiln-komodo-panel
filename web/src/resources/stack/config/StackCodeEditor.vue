@@ -208,11 +208,11 @@ function onFallbackInput(event: Event) {
 </script>
 
 <template>
-  <div class="monaco-frame stack-editor" :style="{ '--editor-height': height }">
-    <div v-if="loaded" ref="host" class="monaco-host" />
+  <div class="ak-editor-frame stack-editor" :style="{ '--editor-height': height }">
+    <div v-if="loaded" ref="host" class="ak-editor-host" />
     <div v-else-if="failed" class="stack-editor-fallback">
       <textarea
-        class="code-input mono thin-scroll"
+        class="ak-code-input ak-mono ak-scroll"
         :value="value ?? ''"
         :readonly="readOnly"
         :aria-label="ariaLabel"
@@ -220,7 +220,7 @@ function onFallbackInput(event: Event) {
         @input="onFallbackInput"
       />
     </div>
-    <div v-else class="monaco-loading" role="status">
+    <div v-else class="ak-editor-loading" role="status">
       <span class="stack-editor-spinner" aria-hidden="true" />
     </div>
   </div>
@@ -231,9 +231,9 @@ function onFallbackInput(event: Event) {
   min-width: 0;
 }
 
-.stack-editor :deep(.monaco-host),
+.stack-editor :deep(.ak-editor-host),
 .stack-editor .stack-editor-fallback,
-.stack-editor .monaco-loading {
+.stack-editor .ak-editor-loading {
   height: var(--editor-height, 320px);
   min-height: 120px;
 }
@@ -251,7 +251,7 @@ function onFallbackInput(event: Event) {
   border-radius: var(--radius-sm);
 }
 
-.monaco-loading {
+.ak-editor-loading {
   display: grid;
   place-items: center;
   border: 1px solid var(--border);

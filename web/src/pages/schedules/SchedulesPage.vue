@@ -234,13 +234,13 @@ function onSort(next: DataTableSort | null) {
           >
             {{ t("Error") }}
           </Pill>
-          <span v-if="rowScheduleTimezone(row)" class="muted">
+          <span v-if="rowScheduleTimezone(row)" class="ak-muted">
             {{ rowScheduleTimezone(row) }}
           </span>
         </template>
 
         <template #cell-next_scheduled_run="{ row }">
-          <span :class="{ muted: !rowHasNextRun(row) }">
+          <span :class="{ 'ak-muted': !rowHasNextRun(row) }">
             {{ rowNextRun(row) }}
           </span>
         </template>
@@ -281,7 +281,7 @@ function onSort(next: DataTableSort | null) {
   min-width: 0;
 }
 
-.schedules__toolbar > :deep(.pagination) {
+.schedules__toolbar > :deep(.ak-pager-nav) {
   margin-left: auto;
 }
 

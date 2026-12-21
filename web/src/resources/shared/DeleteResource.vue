@@ -84,7 +84,7 @@ function confirm() {
       <button
         v-else
         type="button"
-        class="btn danger"
+        class="ak-btn is-danger"
         @click="open = true"
       >
         <Trash2 :size="14" />

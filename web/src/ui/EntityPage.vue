@@ -20,18 +20,18 @@ withDefaults(
 </script>
 
 <template>
-  <div v-if="notFound" class="empty">
+  <div v-if="notFound" class="ak-empty">
     <slot name="notFound" />
   </div>
 
-  <div v-else class="entity-page" :class="{ 'has-aside': hasAside }">
+  <div v-else class="entity-page ak-stack" :class="{ 'has-aside': hasAside }">
     <slot name="header" />
     <slot name="tabs" />
 
     <div v-if="loading" class="entity-loading" role="status">
-      <div class="dt-skel-row" />
-      <div class="dt-skel-row" />
-      <div class="dt-skel-row" />
+      <div class="ak-skeleton ak-skeleton-line" />
+      <div class="ak-skeleton ak-skeleton-line" />
+      <div class="ak-skeleton ak-skeleton-line" />
     </div>
 
     <div v-else class="entity-body">

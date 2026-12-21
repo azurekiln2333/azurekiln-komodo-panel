@@ -26,7 +26,7 @@ function drawerEl(): HTMLElement | null {
 /** The topbar toggle lives in `Topbar`; focus returns there after closing. */
 function focusNavToggle() {
   document
-    .querySelector<HTMLElement>(".topbar .nav-toggle")
+    .querySelector<HTMLElement>(".ak-topbar .nav-toggle")
     ?.focus({ preventScroll: true });
 }
 
@@ -65,7 +65,7 @@ async function openDrawer() {
   if (!drawerOpen.value) return;
   const el = drawerEl();
   const target =
-    el?.querySelector<HTMLElement>(".nav-item.active") ?? el;
+    el?.querySelector<HTMLElement>(".ak-nav-item.is-active") ?? el;
   target?.focus({ preventScroll: true });
 }
 
@@ -82,7 +82,7 @@ function onDrawerKey(event: KeyboardEvent) {
   if (!isMobile.value || !drawerOpen.value) return;
   const el = drawerEl();
   if (!el) return;
-  if (document.querySelector(".modal-backdrop")) return;
+  if (document.querySelector(".ak-modal-backdrop")) return;
 
   if (event.key === "Escape") {
     event.preventDefault();
@@ -150,12 +150,12 @@ onBeforeUnmount(() => {
 });
 
 const layoutClasses = computed(() => ({
-  "sidebar-collapsed": collapsed.value,
+  "is-collapsed": collapsed.value,
 }));
 </script>
 
 <template>
-  <div class="app" :class="layoutClasses">
+  <div class="ak-app" :class="layoutClasses">
     <Topbar
       :collapsed="collapsed"
       :mobile="isMobile"
@@ -165,10 +165,10 @@ const layoutClasses = computed(() => ({
       @open-shortcuts="shortcutsOpen = true"
     />
 
-    <div class="layout">
+    <div class="ak-layout">
       <div
         v-if="isMobile"
-        class="nav-overlay"
+        class="ak-nav-overlay"
         :class="{ 'is-visible': drawerOpen }"
         aria-hidden="true"
         @click="closeDrawer()"
@@ -182,10 +182,10 @@ const layoutClasses = computed(() => ({
         @close="closeDrawer()"
       />
 
-      <main class="main">
+      <main class="ak-inset">
         <RouterView v-slot="{ Component, route: current }">
-          <Transition name="route-fade" mode="out-in">
-            <div class="main-view">
+          <Transition name="ak-route-fade" mode="out-in">
+            <div class="main-view ak-page">
               <component :is="Component" :key="current.path" />
             </div>
           </Transition>
@@ -202,7 +202,7 @@ const layoutClasses = computed(() => ({
 
 <style scoped>
 /* The routed page sits inside this wrapper, which is the direct child of
- * `.main`. `.main > *` in shell.css already sets `flex-shrink: 0` and
+ * `.ak-inset`. `.ak-inset > *` in shell.css already sets `flex-shrink: 0` and
  * `min-width: 0`; these rules keep the routed view inside the column so a wide
  * table or chart scrolls inside its own card instead of stretching the shell. */
 .main-view {

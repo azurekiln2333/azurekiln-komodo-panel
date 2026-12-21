@@ -153,21 +153,21 @@ watch(
       <div v-if="!disabled" class="log-controls">
         <input
           v-model="termDraft"
-          class="input sm log-search"
+          class="ak-input is-sm log-search"
           type="text"
           :placeholder="t('logs.search')"
           :aria-label="t('logs.search')"
           @keydown.enter.prevent="addTerm"
         />
 
-        <button class="btn sm" type="button" @click="addTerm">
+        <button class="ak-btn is-sm" type="button" @click="addTerm">
           {{ t("logs.addTerm") }}
         </button>
 
         <button
           v-for="term in terms"
           :key="term"
-          class="btn sm danger"
+          class="ak-btn is-sm is-danger"
           type="button"
           :title="t('logs.removeTerm')"
           @click="removeTerm(term)"
@@ -177,7 +177,7 @@ watch(
 
         <button
           v-if="terms.length"
-          class="btn sm ghost"
+          class="ak-btn is-sm is-ghost"
           type="button"
           @click="clearSearch"
         >
@@ -195,7 +195,7 @@ watch(
         <Switch v-model="timestamps" :label="t('logs.timestamps')" />
         <Switch v-model="poll" :label="t('logs.poll')" />
 
-        <select v-model="tail" class="select sm log-tail" :aria-label="t('logs.tail')">
+        <select v-model="tail" class="ak-select is-sm log-tail" :aria-label="t('logs.tail')">
           <option v-for="option in tailOptions" :key="option.value" :value="option.value">
             {{ t("logs.lines", { count: option.value }) }}
           </option>
@@ -203,7 +203,7 @@ watch(
       </div>
     </template>
 
-    <p v-if="disabled" class="muted small">
+    <p v-if="disabled" class="ak-muted ak-small">
       {{ disabledText ?? t("logs.unavailable") }}
     </p>
     <LogViewer v-else :log="log[activeStream]" />

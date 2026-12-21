@@ -269,9 +269,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="terminal-frame"
+    class="ak-terminal-frame"
     :style="{ display: selected ? undefined : 'none' }"
   >
-    <div ref="host" class="terminal-host" />
+    <div ref="host" class="ak-terminal-host" />
   </div>
 </template>

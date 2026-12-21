@@ -17,19 +17,19 @@ withDefaults(
 </script>
 
 <template>
-  <div class="page-frame" :class="{ narrow }">
+  <div class="ak-stack" :class="{ narrow }">
     <div v-if="$slots.breadcrumbs" class="page-frame-breadcrumbs">
       <slot name="breadcrumbs" />
     </div>
 
-    <header v-if="title || subtitle || $slots.header" class="page-frame-head">
+    <header v-if="title || subtitle || $slots.header" class="ak-row-between page-frame-head">
       <slot name="header">
         <div class="page-frame-head-text">
-          <h1 v-if="title">{{ title }}</h1>
+          <h1 v-if="title" class="ak-page-title">{{ title }}</h1>
           <p v-if="subtitle" class="page-frame-sub">{{ subtitle }}</p>
         </div>
       </slot>
-      <div v-if="$slots.actions" class="page-frame-actions">
+      <div v-if="$slots.actions" class="ak-row page-frame-actions">
         <slot name="actions" />
       </div>
     </header>
@@ -39,7 +39,7 @@ withDefaults(
 </template>
 
 <style scoped>
-.page-frame.narrow > :not(:first-child) {
+.ak-stack.narrow > :not(:first-child) {
   max-width: 880px;
 }
 
@@ -65,7 +65,7 @@ withDefaults(
 }
 
 .page-frame-head-text h1 {
-  color: var(--text);
+  color: var(--ak-ink);
   font-size: 20px;
   font-weight: 650;
   line-height: 1.35;
@@ -73,7 +73,7 @@ withDefaults(
 }
 
 .page-frame-sub {
-  color: var(--muted);
+  color: var(--ak-muted);
   font-size: 12.5px;
   line-height: 1.6;
   overflow-wrap: anywhere;

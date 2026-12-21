@@ -136,7 +136,7 @@ function askDelete(name: string) {
           </Button>
           <CopyText :value="String(row.value ?? '')" :label="t('settings.variables.value')" />
         </div>
-        <span v-if="!row.is_secret && looksSecret(String(row.name ?? ''))" class="pill warn">{{ t("settings.variables.notSecretWarning") }}</span>
+        <span v-if="!row.is_secret && looksSecret(String(row.name ?? ''))" class="ak-badge is-warning">{{ t("settings.variables.notSecretWarning") }}</span>
       </template>
       <template #cell-description="{ row }">
         <Button size="sm" class="settings-value-btn" @click="openEdit(String(row.name ?? ''), 'description', String(row.description ?? ''), !!row.is_secret)">
@@ -157,19 +157,19 @@ function askDelete(name: string) {
     </DataTable>
 
     <div v-if="secrets?.length" class="settings-secrets">
-      <span class="muted">{{ t("settings.variables.coreSecrets") }}:</span>
-      <span v-for="s in secrets" :key="s" class="pill">{{ s }}</span>
+      <span class="ak-muted">{{ t("settings.variables.coreSecrets") }}:</span>
+      <span v-for="s in secrets" :key="s" class="ak-badge">{{ s }}</span>
     </div>
 
     <Modal :open="createOpen" :title="t('settings.variables.newVariable')" @update:open="(v: boolean) => (createOpen = v)">
       <FormField :label="t('settings.variables.name')">
-        <input v-model="newName" class="input" :placeholder="t('settings.variables.namePlaceholder')" />
+        <input v-model="newName" class="ak-input" :placeholder="t('settings.variables.namePlaceholder')" />
       </FormField>
       <FormField :label="t('settings.variables.secret')">
         <Switch v-model="newSecret" />
       </FormField>
       <FormField :label="t('settings.variables.value')">
-        <textarea v-model="newValue" class="input" rows="3" />
+        <textarea v-model="newValue" class="ak-input" rows="3" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="createOpen = false">{{ t("common.cancel") }}</Button>
@@ -181,7 +181,7 @@ function askDelete(name: string) {
 
     <Modal :open="editOpen" :title="editName" @update:open="(v: boolean) => (editOpen = v)">
       <FormField :label="editField === 'value' ? t('settings.variables.value') : t('settings.variables.description')">
-        <textarea v-model="editValue" class="input" rows="3" />
+        <textarea v-model="editValue" class="ak-input" rows="3" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="editOpen = false">{{ t("common.cancel") }}</Button>

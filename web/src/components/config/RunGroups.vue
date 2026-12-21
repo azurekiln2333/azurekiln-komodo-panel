@@ -110,7 +110,7 @@ const schedulePlaceholder = computed(() =>
     <section class="run-group">
       <header class="run-group-head">
         <h3>{{ t("runGroups.schedule") }}</h3>
-        <p class="small muted">
+        <p class="ak-small ak-muted">
           {{ t("runGroups.scheduleDescription", { kind: kind.toLowerCase() }) }}
         </p>
       </header>
@@ -131,7 +131,7 @@ const schedulePlaceholder = computed(() =>
         :description="t('runGroups.formatHint')"
       >
         <select
-          class="select run-select"
+          class="ak-select run-select"
           :value="format"
           :disabled="disabled"
           :aria-label="t('runGroups.format')"
@@ -145,7 +145,7 @@ const schedulePlaceholder = computed(() =>
 
       <ConfigItem :label="t('runGroups.expression')" :description="scheduleHint">
         <input
-          class="input mono run-expression"
+          class="ak-input ak-mono run-expression"
           type="text"
           :value="schedule"
           :disabled="disabled"
@@ -183,7 +183,7 @@ const schedulePlaceholder = computed(() =>
     <section class="run-group">
       <header class="run-group-head">
         <h3>{{ t("webhook.title") }}</h3>
-        <p class="small muted">{{ t("runGroups.webhookDescription") }}</p>
+        <p class="ak-small ak-muted">{{ t("runGroups.webhookDescription") }}</p>
       </header>
 
       <ConfigItem :label="t('webhook.url')" :description="t('webhook.urlHint')">
@@ -200,7 +200,7 @@ const schedulePlaceholder = computed(() =>
       >
         <div class="run-webhook-branch">
           <input
-            class="input"
+            class="ak-input"
             type="text"
             :value="branch === '__ANY__' ? '' : branch"
             :disabled="disabled || anyBranch"
@@ -229,7 +229,7 @@ const schedulePlaceholder = computed(() =>
 
       <ConfigItem :label="t('webhook.secret')" :description="t('webhook.secretHint')">
         <input
-          class="input mono run-select"
+          class="ak-input ak-mono run-select"
           type="text"
           :value="value('webhook_secret') ?? ''"
           :disabled="disabled"
@@ -298,7 +298,7 @@ const schedulePlaceholder = computed(() =>
   min-width: 0;
 }
 
-.run-webhook-branch .input {
+.run-webhook-branch .ak-input {
   flex: 1 1 160px;
   min-width: 120px;
   max-width: 260px;

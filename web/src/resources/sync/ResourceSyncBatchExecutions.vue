@@ -131,14 +131,14 @@ async function commitBatch() {
         <span v-if="commitViews[name] === 'refused'" class="is-critical">
           {{ t("Core would refuse the commit (not managed, or no '.toml' resource path).") }}
         </span>
-        <span v-else-if="commitViews[name] === 'none'" class="muted">
+        <span v-else-if="commitViews[name] === 'none'" class="ak-muted">
           {{ t("No pending changes") }}
         </span>
         <span v-else-if="commitViews[name] === 'first'" class="is-info">
           {{ t("First commit: writes the resources it includes") }}
         </span>
         <span v-else-if="commitViews[name]" class="is-info">{{ t("Ready to commit") }}</span>
-        <span v-else class="muted">{{ t("Loading pending changes…") }}</span>
+        <span v-else class="ak-muted">{{ t("Loading pending changes…") }}</span>
       </li>
     </ul>
     <template #footer>

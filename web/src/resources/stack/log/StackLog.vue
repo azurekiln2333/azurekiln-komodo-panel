@@ -168,7 +168,7 @@ function toggleService(service: string) {
           v-for="term in terms"
           :key="term"
           type="button"
-          class="pill sm danger stack-log__term"
+          class="ak-badge is-sm is-danger stack-log__term"
           :title="t('stacks.log.removeTerm')"
           @click="removeTerm(terms.indexOf(term))"
         >
@@ -177,7 +177,7 @@ function toggleService(service: string) {
 
         <input
           v-model="search"
-          class="input"
+          class="ak-input"
           type="search"
           :placeholder="t('stacks.log.searchPlaceholder')"
           :aria-label="t('stacks.log.searchPlaceholder')"
@@ -194,35 +194,35 @@ function toggleService(service: string) {
       </div>
     </template>
 
-    <p v-if="disabled" class="small muted">{{ disabledText }}</p>
+    <p v-if="disabled" class="ak-small ak-muted">{{ disabledText }}</p>
 
     <template v-else>
       <div class="stack-log__controls">
         <div class="stack-log__services">
-          <span class="small muted">{{ t("stacks.log.services") }}</span>
+          <span class="ak-small ak-muted">{{ t("stacks.log.services") }}</span>
           <button
             v-for="service in allServices"
             :key="service"
             type="button"
-            class="pill sm"
-            :class="{ accent: logServices.includes(service) }"
+            class="ak-badge is-sm"
+            :class="{ 'is-primary': logServices.includes(service) }"
             :aria-pressed="logServices.includes(service)"
             @click="toggleService(service)"
           >
             {{ service }}
           </button>
-          <span v-if="!allServices.length" class="small muted">{{ t("stacks.log.noServices") }}</span>
+          <span v-if="!allServices.length" class="ak-small ak-muted">{{ t("stacks.log.noServices") }}</span>
         </div>
 
-        <label class="stack-log__check">
-          <input v-model="invert" type="checkbox" />
+        <label class="ak-check stack-log__check">
+          <input v-model="invert" class="ak-checkbox" type="checkbox" />
           {{ t("stacks.log.invert") }}
         </label>
 
-        <div class="segmented" role="group" :aria-label="t('stacks.log.stream')">
+        <div class="ak-segmented" role="group" :aria-label="t('stacks.log.stream')">
           <button
             type="button"
-            :class="{ active: shownStream === 'stdout' }"
+            :class="{ 'is-active': shownStream === 'stdout' }"
             :disabled="streamSelectDisabled && !hasStdout"
             @click="stream = 'stdout'"
           >
@@ -230,7 +230,7 @@ function toggleService(service: string) {
           </button>
           <button
             type="button"
-            :class="{ active: shownStream === 'stderr' }"
+            :class="{ 'is-active': shownStream === 'stderr' }"
             :disabled="streamSelectDisabled && !hasStderr"
             @click="stream = 'stderr'"
           >
@@ -238,17 +238,17 @@ function toggleService(service: string) {
           </button>
         </div>
 
-        <label class="stack-log__check">
-          <input v-model="timestamps" type="checkbox" />
+        <label class="ak-check stack-log__check">
+          <input v-model="timestamps" class="ak-checkbox" type="checkbox" />
           {{ t("stacks.log.timestamps") }}
         </label>
 
-        <label class="stack-log__check">
-          <input v-model="poll" type="checkbox" />
+        <label class="ak-check stack-log__check">
+          <input v-model="poll" class="ak-checkbox" type="checkbox" />
           {{ t("stacks.log.poll") }}
         </label>
 
-        <select v-model="tail" class="select" :aria-label="t('stacks.log.tail')">
+        <select v-model="tail" class="ak-select" :aria-label="t('stacks.log.tail')">
           <option value="100">100 lines</option>
           <option value="500">500 lines</option>
           <option value="1000">1000 lines</option>
@@ -256,7 +256,7 @@ function toggleService(service: string) {
         </select>
       </div>
 
-      <pre class="stack-log__viewer thin-scroll" :aria-label="t('stacks.log.title')">{{
+      <pre class="stack-log__viewer ak-scroll" :aria-label="t('stacks.log.title')">{{
         lines || t("stacks.log.empty")
       }}</pre>
     </template>
@@ -271,7 +271,7 @@ function toggleService(service: string) {
   gap: 6px;
 }
 
-.stack-log__toolbar .input {
+.stack-log__toolbar .ak-input {
   width: 200px;
 }
 
@@ -294,14 +294,14 @@ function toggleService(service: string) {
   gap: 6px;
 }
 
-.stack-log__services .pill {
+.stack-log__services .ak-badge {
   cursor: pointer;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text-2);
 }
 
-.stack-log__services .pill.accent {
+.stack-log__services .ak-badge.is-primary {
   background: var(--accent-weak);
   border-color: var(--accent);
   color: var(--accent-text);

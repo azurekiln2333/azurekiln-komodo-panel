@@ -104,24 +104,20 @@ const serviceKey = (row: SwarmServiceListItem) => row.Name ?? row.ID ?? "";
       />
     </template>
     <template #cell-Image="{ row }">
-      <span class="mono muted">{{ row.Image ?? t("common.unknown") }}</span>
+      <span class="ak-mono ak-muted">{{ row.Image ?? t("common.unknown") }}</span>
     </template>
     <template #cell-Replicas="{ row }">
-      <span class="mono">{{ row.RunningTasks ?? 0 }}/{{ row.Replicas ?? 0 }}</span>
+      <span class="ak-mono">{{ row.RunningTasks ?? 0 }}/{{ row.Replicas ?? 0 }}</span>
     </template>
     <template #cell-ID="{ row }">
-      <span class="mono muted">{{ row.ID ?? t("common.unknown") }}</span>
+      <span class="ak-mono ak-muted">{{ row.ID ?? t("common.unknown") }}</span>
     </template>
     <template #cell-UpdatedAt="{ row }">{{ fmtDateTime(row.UpdatedAt) }}</template>
   </SwarmTableSection>
 </template>
 
 <style scoped>
-.mono {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+.ak-mono {
   font-size: 0.86em;
-}
-.muted {
-  color: var(--muted);
 }
 </style>

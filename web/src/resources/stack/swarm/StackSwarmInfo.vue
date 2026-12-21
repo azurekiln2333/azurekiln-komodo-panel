@@ -65,14 +65,14 @@ const serviceJson = computed(() =>
               v-for="service in serviceNames"
               :key="service"
               type="button"
-              class="pill sm"
-              :class="{ accent: serviceTarget === service }"
+              class="ak-badge is-sm"
+              :class="{ 'is-primary': serviceTarget === service }"
               :aria-pressed="serviceTarget === service"
               @click="selectedService = service"
             >
               {{ service }}
             </button>
-            <span v-if="!serviceNames.length" class="small muted">
+            <span v-if="!serviceNames.length" class="ak-small ak-muted">
               {{ t("stacks.swarmInfo.noServices") }}
             </span>
           </div>
@@ -86,7 +86,7 @@ const serviceJson = computed(() =>
           height="420px"
           :aria-label="t('stacks.swarmInfo.serviceTitle')"
         />
-        <p v-else class="small muted">{{ t("stacks.swarmInfo.noServices") }}</p>
+        <p v-else class="ak-small ak-muted">{{ t("stacks.swarmInfo.noServices") }}</p>
       </Panel>
     </template>
 
@@ -107,14 +107,14 @@ const serviceJson = computed(() =>
   gap: 6px;
 }
 
-.stack-swarm-info__services .pill {
+.stack-swarm-info__services .ak-badge {
   cursor: pointer;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text-2);
 }
 
-.stack-swarm-info__services .pill.accent {
+.stack-swarm-info__services .ak-badge.is-primary {
   background: var(--accent-weak);
   border-color: var(--accent);
   color: var(--accent-text);

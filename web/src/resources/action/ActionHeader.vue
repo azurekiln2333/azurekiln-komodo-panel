@@ -12,11 +12,11 @@
             :tone="tone"
           />
           <ScheduleErrorBadge :error="action?.info?.schedule_error" />
-          <span v-if="action?.info?.next_scheduled_run" class="muted">
+          <span v-if="action?.info?.next_scheduled_run" class="ak-muted">
             {{ t("resources.common.nextRun") }}:
             {{ fmtNextRun(action.info.next_scheduled_run) }}
           </span>
-          <span v-else class="muted">
+          <span v-else class="ak-muted">
             {{ t("resources.action.neverRun") }}
           </span>
         </div>

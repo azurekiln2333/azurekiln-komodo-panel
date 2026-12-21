@@ -9,7 +9,7 @@
       <input
         id="repo-new-name"
         v-model="name"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         spellcheck="false"
@@ -21,7 +21,7 @@
     <FormField :label="t('resources.repo.gitProvider')">
       <input
         v-model="gitProvider"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         spellcheck="false"
@@ -32,7 +32,7 @@
     <FormField :label="t('resources.repo.repo')">
       <input
         v-model="repoPath"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         spellcheck="false"
@@ -43,7 +43,7 @@
     <FormField :label="t('resources.repo.branch')">
       <input
         v-model="branch"
-        class="input"
+        class="ak-input"
         type="text"
         autocomplete="off"
         spellcheck="false"
@@ -61,12 +61,12 @@
     </FormField>
 
     <template #footer>
-      <button type="button" class="btn" :disabled="creating" @click="open = false">
+      <button type="button" class="ak-btn" :disabled="creating" @click="open = false">
         {{ t("resources.common.cancel") }}
       </button>
       <button
         type="button"
-        class="btn primary"
+        class="ak-btn is-primary"
         :disabled="creating || !name.trim() || !repoPath.trim()"
         @click="submit"
       >
@@ -75,7 +75,7 @@
     </template>
   </Modal>
 
-  <button type="button" class="btn btn-primary" @click="show">
+  <button type="button" class="ak-btn is-primary" @click="show">
     {{ t("resources.repo.new.title") }}
   </button>
 </template>

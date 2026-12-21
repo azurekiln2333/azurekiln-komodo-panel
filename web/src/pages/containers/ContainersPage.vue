@@ -237,7 +237,7 @@ const hasNextPage = computed(() => containers.value.length >= PAGE_SIZE);
         >
           {{ containerAt(row).server_name ?? containerAt(row).server_id }}
         </RouterLink>
-        <span v-else class="muted">—</span>
+        <span v-else class="ak-muted">—</span>
       </template>
 
       <template #cell-state="{ row }">
@@ -258,7 +258,7 @@ const hasNextPage = computed(() => containers.value.length >= PAGE_SIZE);
           :name="containerAt(row).image"
           :id="containerAt(row).image_id"
         />
-        <span v-else class="muted">—</span>
+        <span v-else class="ak-muted">—</span>
       </template>
 
       <template #cell-ports="{ row }">
@@ -278,7 +278,7 @@ const hasNextPage = computed(() => containers.value.length >= PAGE_SIZE);
             :name="volume"
           />
         </div>
-        <span v-else class="muted">—</span>
+        <span v-else class="ak-muted">—</span>
       </template>
     </DataTable>
     </template>

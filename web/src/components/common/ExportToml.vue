@@ -123,7 +123,7 @@ const loading = computed(() => unwrap<boolean>(activeQuery.value.isPending) === 
 <template>
   <button
     v-if="props.open === undefined"
-    class="btn"
+    class="ak-btn"
     type="button"
     @click="setOpen(true)"
   >
@@ -147,7 +147,7 @@ const loading = computed(() => unwrap<boolean>(activeQuery.value.isPending) === 
           <CopyButton :content="toml" />
         </template>
       </CodeEditor>
-      <p v-if="loading" class="small muted">{{ t("common.loading") }}</p>
+      <p v-if="loading" class="ak-small ak-muted">{{ t("common.loading") }}</p>
     </div>
   </Modal>
 </template>

@@ -312,7 +312,7 @@ const showUpdateFilter = computed(
   min-width: 0;
 }
 
-.resource-table-toolbar :deep(.input-wrap) {
+.resource-table-toolbar :deep(.ak-input-wrap) {
   min-width: 180px;
   flex: 0 1 280px;
 }

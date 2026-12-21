@@ -43,18 +43,18 @@ const targetPath = computed(() => {
     <template #actions>
       <button
         type="button"
-        class="btn sm ghost"
+        class="ak-btn is-sm is-ghost"
         @click="router.push('/updates')"
       >
         {{ t("common.back") }}
       </button>
-      <RouterLink v-if="targetPath" class="btn sm ghost" :to="targetPath">
+      <RouterLink v-if="targetPath" class="ak-btn is-sm is-ghost" :to="targetPath">
         {{ tUpdate("updates.targetResource") }}
       </RouterLink>
     </template>
 
     <div class="update-page">
-      <p v-if="missing" class="muted">
+      <p v-if="missing" class="ak-muted">
         {{ tUpdate("updates.notFound") }}
       </p>
       <UpdateDetails v-else :update-id="props.id" />

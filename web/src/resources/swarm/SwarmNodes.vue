@@ -196,7 +196,7 @@ const columns = computed<SwarmTableColumn<SwarmNodeListItem>[]>(() => [
       <SwarmResourceLink type="Node" :swarm-id="id" :resource-id="row.ID" :name="row.Hostname" />
     </template>
     <template #cell-ID="{ row }">
-      <span class="mono muted">{{ row.ID ?? t("common.unknown") }}</span>
+      <span class="ak-mono ak-muted">{{ row.ID ?? t("common.unknown") }}</span>
     </template>
     <template #cell-Role="{ row }">
       <StatusBadge :label="row.Role ?? t('common.unknown')" :tone="intentionTone(swarmNodeRoleIntention(row.Role))" />
@@ -245,11 +245,11 @@ const columns = computed<SwarmTableColumn<SwarmNodeListItem>[]>(() => [
   border: 1px solid var(--border);
   border-radius: var(--radius-4, 4px);
 }
-.mono {
+.ak-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
   font-size: 0.86em;
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

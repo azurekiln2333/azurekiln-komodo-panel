@@ -155,7 +155,7 @@ async function submit() {
       <FormField :label="t('resources.sectionName')">
         <input
           v-model="name"
-          class="input"
+          class="ak-input"
           type="text"
           autofocus
           autocomplete="off"

@@ -42,7 +42,7 @@ const width = computed(() =>
         <i :style="{ width }" />
       </div>
     </template>
-    <span v-else class="muted">—</span>
+    <span v-else class="ak-muted">—</span>
   </div>
 </template>
 

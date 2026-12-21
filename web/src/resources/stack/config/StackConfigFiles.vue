@@ -91,7 +91,7 @@ function requiresLabel(requires: Types.StackFileRequires | undefined): string {
   <div class="stack-config-files">
     <Button v-if="!disabled" size="sm" variant="default" @click="add">
       <template #icon-left>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M12 5v14M5 12h14" />
         </svg>
       </template>
@@ -103,7 +103,7 @@ function requiresLabel(requires: Types.StackFileRequires | undefined): string {
         <FormField :label="t('stacks.config.filePath')">
           <div class="stack-config-files__path">
             <input
-              class="input mono"
+              class="ak-input ak-mono"
               type="text"
               :value="file.path"
               :placeholder="t('stacks.config.filePathPlaceholder')"
@@ -118,7 +118,7 @@ function requiresLabel(requires: Types.StackFileRequires | undefined): string {
               danger
               @click="remove(index)"
             >
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
             </IconButton>
@@ -131,15 +131,15 @@ function requiresLabel(requires: Types.StackFileRequires | undefined): string {
               v-for="service in services"
               :key="service"
               type="button"
-              class="pill sm"
-              :class="file.services?.includes(service) ? 'accent' : ''"
+              class="ak-badge is-sm"
+              :class="file.services?.includes(service) ? 'is-primary' : ''"
               :aria-pressed="!!file.services?.includes(service)"
               :disabled="disabled"
               @click="toggleService(index, service)"
             >
               {{ service }}
             </button>
-            <span v-if="!services.length" class="small muted">
+            <span v-if="!services.length" class="ak-small ak-muted">
               {{ t("stacks.config.noServices") }}
             </span>
           </div>
@@ -151,8 +151,8 @@ function requiresLabel(requires: Types.StackFileRequires | undefined): string {
               v-for="option in requiresOptions"
               :key="option"
               type="button"
-              class="pill sm"
-              :class="(file.requires ?? Types.StackFileRequires.Restart) === option ? 'accent' : ''"
+              class="ak-badge is-sm"
+              :class="(file.requires ?? Types.StackFileRequires.Restart) === option ? 'is-primary' : ''"
               :aria-pressed="(file.requires ?? Types.StackFileRequires.Restart) === option"
               :disabled="disabled"
               @click="setRequires(index, option)"
@@ -197,7 +197,7 @@ function requiresLabel(requires: Types.StackFileRequires | undefined): string {
   gap: 6px;
 }
 
-.stack-config-files__path .input {
+.stack-config-files__path .ak-input {
   flex: 1 1 240px;
   min-width: 0;
 }
@@ -209,16 +209,16 @@ function requiresLabel(requires: Types.StackFileRequires | undefined): string {
   gap: 6px;
 }
 
-.stack-config-files__services .pill,
-.stack-config-files__requires .pill {
+.stack-config-files__services .ak-badge,
+.stack-config-files__requires .ak-badge {
   cursor: pointer;
   border: 1px solid var(--border);
   background: var(--panel);
   color: var(--text-2);
 }
 
-.stack-config-files__services .pill.accent,
-.stack-config-files__requires .pill.accent {
+.stack-config-files__services .ak-badge.is-primary,
+.stack-config-files__requires .ak-badge.is-primary {
   background: var(--accent-weak);
   border-color: var(--accent);
   color: var(--accent-text);

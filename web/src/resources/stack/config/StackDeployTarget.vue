@@ -43,10 +43,10 @@ function pickServer(value: string) {
 
 <template>
   <div class="stack-deploy-target">
-    <label v-if="showSwarm" class="field">
-      <span class="label">{{ t("stacks.config.swarm") }}</span>
+    <label v-if="showSwarm" class="ak-field">
+      <span class="ak-label">{{ t("stacks.config.swarm") }}</span>
       <select
-        class="select"
+        class="ak-select"
         :value="swarmId ?? ''"
         :disabled="disabled"
         @change="pickSwarm(($event.target as HTMLSelectElement).value)"
@@ -56,13 +56,13 @@ function pickServer(value: string) {
           {{ swarm.name }}
         </option>
       </select>
-      <span class="hint">{{ t("stacks.config.swarmHint") }}</span>
+      <span class="ak-hint">{{ t("stacks.config.swarmHint") }}</span>
     </label>
 
-    <label v-if="showServer" class="field">
-      <span class="label">{{ t("stacks.config.server") }}</span>
+    <label v-if="showServer" class="ak-field">
+      <span class="ak-label">{{ t("stacks.config.server") }}</span>
       <select
-        class="select"
+        class="ak-select"
         :value="serverId ?? ''"
         :disabled="disabled"
         @change="pickServer(($event.target as HTMLSelectElement).value)"
@@ -72,10 +72,10 @@ function pickServer(value: string) {
           {{ server.name }}
         </option>
       </select>
-      <span class="hint">{{ t("stacks.config.serverHint") }}</span>
+      <span class="ak-hint">{{ t("stacks.config.serverHint") }}</span>
     </label>
 
-    <p class="small muted">{{ t("stacks.config.deployTargetHint") }}</p>
+    <p class="ak-small ak-muted">{{ t("stacks.config.deployTargetHint") }}</p>
   </div>
 </template>
 
@@ -86,18 +86,18 @@ function pickServer(value: string) {
   max-width: 640px;
 }
 
-.stack-deploy-target .field {
+.stack-deploy-target .ak-field {
   display: grid;
   gap: 6px;
 }
 
-.stack-deploy-target .label {
+.stack-deploy-target .ak-label {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--text-2);
 }
 
-.stack-deploy-target .hint {
+.stack-deploy-target .ak-hint {
   font-size: 12px;
   color: var(--muted);
 }

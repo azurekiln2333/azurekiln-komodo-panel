@@ -38,12 +38,12 @@ function add() {
 
 <template>
   <div class="stack-links">
-    <p class="small muted">{{ t("stacks.config.linksHint") }}</p>
+    <p class="ak-small ak-muted">{{ t("stacks.config.linksHint") }}</p>
 
     <div v-if="values.length" class="stack-links__rows">
       <div v-for="(value, index) in values" :key="index" class="stack-links__row">
         <input
-          class="input mono"
+          class="ak-input ak-mono"
           type="url"
           :value="value"
           placeholder="https://"
@@ -53,7 +53,7 @@ function add() {
           @input="setAt(index, ($event.target as HTMLInputElement).value)"
         />
         <IconButton v-if="!disabled" :label="t('common.remove')" danger @click="removeAt(index)">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </IconButton>
@@ -62,7 +62,7 @@ function add() {
 
     <Button v-if="!disabled" size="sm" variant="ghost" @click="add">
       <template #icon-left>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg class="ak-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M12 5v14M5 12h14" />
         </svg>
       </template>
@@ -90,7 +90,7 @@ function add() {
   gap: 6px;
 }
 
-.stack-links__row .input {
+.stack-links__row .ak-input {
   flex: 1 1 220px;
   min-width: 0;
 }

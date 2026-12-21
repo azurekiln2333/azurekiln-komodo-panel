@@ -40,11 +40,11 @@ const copyLabel = computed(() => (copied.value ? t("common.copied") : t("common.
 </script>
 
 <template>
-  <span class="stack-copy-text">
-    <code class="stack-copy-text__value" :class="{ mono }">{{ content }}</code>
+  <span class="ak-copy-text">
+    <code class="ak-copy-text-value ak-truncate" :class="{ 'ak-mono': mono }">{{ content }}</code>
     <button
       type="button"
-      class="btn sm"
+      class="ak-btn is-sm"
       :title="label ? `${copyLabel} ${label}` : copyLabel"
       :aria-label="label ? `${copyLabel} ${label}` : copyLabel"
       @click="copy"
@@ -55,14 +55,14 @@ const copyLabel = computed(() => (copied.value ? t("common.copied") : t("common.
 </template>
 
 <style scoped>
-.stack-copy-text {
+.ak-copy-text {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
   max-width: 100%;
 }
-.stack-copy-text__value {
+.ak-copy-text-value {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

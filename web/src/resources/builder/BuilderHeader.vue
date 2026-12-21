@@ -33,13 +33,13 @@ const serverIds = computed(() =>
       <div>
         <h1 class="builder-header__name">{{ builder?.name ?? props.id }}</h1>
         <div class="builder-header__meta">
-          <span v-if="builder?.info?.builder_type" class="muted">
+          <span v-if="builder?.info?.builder_type" class="ak-muted">
             {{ t("Provider") }}: {{ builder.info.builder_type }}
           </span>
           <template v-if="serverIds.length">
             <ResourceLink v-for="serverId in serverIds" :key="serverId" type="Server" :id="serverId" />
           </template>
-          <span v-else-if="builder?.info?.instance_type" class="muted">
+          <span v-else-if="builder?.info?.instance_type" class="ak-muted">
             {{ builder.info.instance_type }}
           </span>
         </div>

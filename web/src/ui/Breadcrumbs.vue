@@ -13,15 +13,15 @@ defineProps<{ crumbs: Crumb[] }>();
 </script>
 
 <template>
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="ak-breadcrumbs" aria-label="Breadcrumb">
     <template v-for="(crumb, index) in crumbs" :key="`${crumb.label}-${index}`">
-      <span v-if="index > 0" class="sep" aria-hidden="true">/</span>
+      <span v-if="index > 0" class="ak-breadcrumbs-sep" aria-hidden="true">/</span>
       <RouterLink v-if="crumb.to && index < crumbs.length - 1" :to="crumb.to">
         {{ crumb.label }}
       </RouterLink>
       <span
         v-else
-        :class="{ current: index === crumbs.length - 1 }"
+        :class="{ 'ak-breadcrumbs-current': index === crumbs.length - 1 }"
         :aria-current="index === crumbs.length - 1 ? 'page' : undefined"
       >
         {{ crumb.label }}

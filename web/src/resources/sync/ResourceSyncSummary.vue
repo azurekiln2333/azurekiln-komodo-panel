@@ -12,12 +12,27 @@ const summary = useRead("GetResourceSyncsSummary", {}, { refetchInterval: 10_000
 
 <template>
   <Card :title="t('Resource Syncs')" intent="neutral">
-    <ul class="summary-list">
-      <li><span class="status-dot is-good" /> {{ t("Ok") }}: {{ summary?.ok ?? 0 }}</li>
-      <li><span class="status-dot is-warning" /> {{ t("Syncing") }}: {{ summary?.syncing ?? 0 }}</li>
-      <li><span class="status-dot is-neutral" /> {{ t("Pending") }}: {{ summary?.pending ?? 0 }}</li>
-      <li><span class="status-dot is-critical" /> {{ t("Failed") }}: {{ summary?.failed ?? 0 }}</li>
-      <li><span class="status-dot is-unknown" /> {{ t("Unknown") }}: {{ summary?.unknown ?? 0 }}</li>
+    <ul class="ak-summary" style="margin: 0; padding: 0; list-style: none">
+      <li class="ak-summary-item">
+        <span class="ak-summary-key"><span class="ak-badge-dot is-success" /> {{ t("Ok") }}</span>
+        <span class="ak-summary-val">{{ summary?.ok ?? 0 }}</span>
+      </li>
+      <li class="ak-summary-item">
+        <span class="ak-summary-key"><span class="ak-badge-dot is-warning" /> {{ t("Syncing") }}</span>
+        <span class="ak-summary-val">{{ summary?.syncing ?? 0 }}</span>
+      </li>
+      <li class="ak-summary-item">
+        <span class="ak-summary-key"><span class="ak-badge-dot" /> {{ t("Pending") }}</span>
+        <span class="ak-summary-val">{{ summary?.pending ?? 0 }}</span>
+      </li>
+      <li class="ak-summary-item">
+        <span class="ak-summary-key"><span class="ak-badge-dot is-danger" /> {{ t("Failed") }}</span>
+        <span class="ak-summary-val">{{ summary?.failed ?? 0 }}</span>
+      </li>
+      <li class="ak-summary-item">
+        <span class="ak-summary-key"><span class="ak-badge-dot" /> {{ t("Unknown") }}</span>
+        <span class="ak-summary-val">{{ summary?.unknown ?? 0 }}</span>
+      </li>
     </ul>
   </Card>
 </template>

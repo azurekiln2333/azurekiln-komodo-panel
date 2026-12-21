@@ -106,11 +106,11 @@ function onKey(event: KeyboardEvent, item: DonutItem, index: number) {
 </script>
 
 <template>
-  <div class="donut">
-    <div class="donut-svg-wrap">
+  <div class="ak-donut">
+    <div class="ak-donut-svg-wrap">
       <svg viewBox="0 0 100 100" role="img" :aria-label="centerLabel ?? t('common.summary')">
         <circle
-          class="donut-track"
+          class="ak-donut-track"
           cx="50"
           cy="50"
           :r="RADIUS"
@@ -119,7 +119,7 @@ function onKey(event: KeyboardEvent, item: DonutItem, index: number) {
         <circle
           v-for="segment in segments"
           :key="segment.item.label"
-          class="donut-seg"
+          class="ak-donut-seg"
           :class="{ 'is-active': hovered === segment.index }"
           cx="50"
           cy="50"
@@ -143,33 +143,64 @@ function onKey(event: KeyboardEvent, item: DonutItem, index: number) {
         />
       </svg>
 
-      <div class="donut-center">
-        <div class="donut-total">{{ total }}</div>
-        <div v-if="centerLabel" class="donut-total-label">{{ centerLabel }}</div>
+      <div class="ak-donut-center">
+        <div class="ak-donut-total">{{ total }}</div>
+        <div v-if="centerLabel" class="ak-donut-label">{{ centerLabel }}</div>
       </div>
     </div>
 
-    <ul v-if="showLegend && !isEmpty" class="donut-legend">
+    <ul v-if="showLegend && !isEmpty" class="ak-donut-legend">
       <li v-for="segment in segments" :key="`legend-${segment.item.label}`">
         <button
           type="button"
-          :style="{ '--seg-color': segment.item.color }"
+          :style="{ '--ak-seg-color': segment.item.color }"
           @mouseenter="hovered = segment.index"
           @mouseleave="hovered = null"
           @focus="hovered = segment.index"
           @blur="hovered = null"
           @click="onSelect(segment.item, segment.index)"
         >
-          <span class="swatch" />
-          <span class="label">{{ segment.item.label }}</span>
-          <span class="value">{{ segment.item.value }}</span>
-          <span class="pct">{{ percentOf(segment.item.value) }}</span>
+          <span class="ak-swatch" />
+          <span class="ak-donut-legend-label">{{ segment.item.label }}</span>
+          <span class="ak-donut-legend-val">{{ segment.item.value }}</span>
+          <span class="ak-donut-legend-pct">{{ percentOf(segment.item.value) }}</span>
         </button>
       </li>
     </ul>
 
-    <p v-else-if="showLegend && isEmpty" class="donut-empty small">
+    <p v-else-if="showLegend && isEmpty" class="ak-chart-empty ak-small">
       {{ t("common.noResults") }}
     </p>
   </div>
 </template>
+
+<style scoped>
+.ak-donut {
+  grid-template-columns: minmax(76px, 92px) minmax(0, 1fr);
+  gap: 14px;
+  container-type: inline-size;
+}
+
+.ak-donut svg {
+  overflow: hidden;
+}
+
+.ak-donut-total {
+  font-size: 18px;
+}
+
+@container (max-width: 240px) {
+  .ak-donut {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .ak-donut-svg-wrap {
+    max-width: 120px;
+  }
+
+  .ak-donut-legend {
+    width: 100%;
+  }
+}
+</style>

@@ -105,7 +105,7 @@ function onKey(event: KeyboardEvent) {
 <template>
   <div ref="wrap" class="add-extra-arg">
     <button
-      class="btn sm add-arg-btn"
+      class="ak-btn is-sm add-arg-btn"
       type="button"
       :disabled="disabled"
       :aria-expanded="OPEN"
@@ -126,7 +126,7 @@ function onKey(event: KeyboardEvent) {
       {{ t("extraArgs.add") }}
     </button>
 
-    <Transition name="dropdown-pop">
+    <Transition name="ak-dropdown-pop">
       <div v-if="OPEN" class="arg-pop" role="listbox">
         <div
           v-for="suggestion in suggestions"
@@ -143,7 +143,7 @@ function onKey(event: KeyboardEvent) {
         <div class="arg-custom">
           <input
             v-model="customDraft"
-            class="input sm mono"
+            class="ak-input is-sm ak-mono"
             type="text"
             :disabled="disabled"
             :placeholder="t('extraArgs.customPlaceholder')"
@@ -153,7 +153,7 @@ function onKey(event: KeyboardEvent) {
             @keydown="onKey"
           />
           <button
-            class="btn sm"
+            class="ak-btn is-sm"
             type="button"
             :disabled="!customDraft.trim()"
             @click="choose(customDraft.trim())"
@@ -216,7 +216,7 @@ function onKey(event: KeyboardEvent) {
   border-top: 1px solid var(--border);
 }
 
-.arg-custom .input {
+.arg-custom .ak-input {
   min-width: 0;
 }
 </style>

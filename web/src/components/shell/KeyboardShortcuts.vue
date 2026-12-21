@@ -16,6 +16,7 @@
 import { computed, onBeforeUnmount, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "@/i18n";
+import { X } from "@/ui/ak-icons";
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ (e: "update:open", value: boolean): void }>();
@@ -63,7 +64,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 function onKeydown(event: KeyboardEvent) {
   if (event.metaKey || event.ctrlKey || event.altKey) return;
-  if (document.querySelector(".modal-backdrop") || document.querySelector(".omni-backdrop")) {
+  if (document.querySelector(".ak-modal-backdrop") || document.querySelector(".ak-omni-backdrop")) {
     return;
   }
 
@@ -89,44 +90,35 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
 
 <template>
   <Teleport to="body">
-    <Transition name="modal-pop">
-      <div v-if="open" class="modal-backdrop" @click.self="emit('update:open', false)">
+    <Transition name="ak-modal-pop">
+      <div v-if="open" class="ak-modal-backdrop" @click.self="emit('update:open', false)">
         <section
-          class="modal wide"
+          class="ak-modal is-lg"
           role="dialog"
           aria-modal="true"
           :aria-label="t('shortcuts.title')"
         >
-          <header class="modal-head">
-            <div class="grow">
-              <h2>{{ t("shortcuts.title") }}</h2>
-              <p>{{ t("shortcuts.subtitle") }}</p>
+          <header class="ak-modal-head">
+            <div class="ak-modal-titles ak-grow">
+              <h2 class="ak-modal-title">{{ t("shortcuts.title") }}</h2>
+              <p class="ak-modal-subtitle">{{ t("shortcuts.subtitle") }}</p>
             </div>
             <button
-              class="icon-btn"
+              class="ak-icon-btn"
               type="button"
               :aria-label="t('common.close')"
               @click="emit('update:open', false)"
             >
-              <svg
-                class="icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
+              <X class="ak-ico" :size="18" aria-hidden="true" />
             </button>
           </header>
 
-          <div class="modal-body">
+          <div class="ak-modal-body">
             <div class="shortcut-grid">
               <div v-for="item in shortcuts" :key="item.label" class="shortcut-row">
                 <span class="shortcut-label">{{ item.label }}</span>
                 <span class="shortcut-keys">
-                  <span v-for="key in item.keys" :key="key" class="kbd">{{ key }}</span>
+                  <span v-for="key in item.keys" :key="key" class="ak-kbd">{{ key }}</span>
                 </span>
               </div>
             </div>
@@ -150,7 +142,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
   justify-content: space-between;
   gap: 10px;
   padding: 6px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--ak-border);
 }
 
 .shortcut-row:last-child {
@@ -158,7 +150,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
 }
 
 .shortcut-label {
-  color: var(--text-2);
+  color: var(--ak-ink-2);
   font-size: 13px;
   font-weight: 550;
 }

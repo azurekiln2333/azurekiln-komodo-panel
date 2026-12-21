@@ -76,7 +76,7 @@ const headingTag = computed(() => `h${props.level}`);
   <header class="entity-header">
     <button
       v-if="$slots.back"
-      class="icon-btn"
+      class="ak-icon-btn"
       type="button"
       :aria-label="t('common.back')"
       :title="t('common.back')"
@@ -107,7 +107,7 @@ const headingTag = computed(() => `h${props.level}`);
           v-if="editing"
           ref="inputEl"
           v-model="draft"
-          class="rename-input"
+          class="rename-input ak-input is-sm"
           type="text"
           :aria-label="t('common.rename')"
           autocomplete="off"
@@ -148,8 +148,66 @@ const headingTag = computed(() => `h${props.level}`);
       </div>
     </div>
 
-    <div v-if="$slots.actions" class="entity-header-actions">
+    <div v-if="$slots.actions" class="entity-header-actions ak-row">
       <slot name="actions" />
     </div>
   </header>
 </template>
+
+<style scoped>
+.entity-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.entity-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-primary-soft);
+  color: var(--ak-primary-text);
+}
+
+.entity-header-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.entity-header-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ak-ink);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.entity-header-sub {
+  margin-top: 2px;
+  color: var(--ak-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.entity-header-actions {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.rename-input {
+  width: auto;
+  min-width: 220px;
+  max-width: 100%;
+}
+</style>

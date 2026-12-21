@@ -40,6 +40,6 @@ function onOpen(open: boolean) {
     @update:open="onOpen"
   >
     <UpdateDetails v-if="props.open && props.updateId" :update-id="props.updateId" />
-    <div v-else-if="props.open" class="muted small">{{ t("common.loading") }}</div>
+    <div v-else-if="props.open" class="ak-muted ak-small">{{ t("common.loading") }}</div>
   </Modal>
 </template>

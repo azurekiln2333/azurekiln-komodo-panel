@@ -1,7 +1,7 @@
 <template>
   <div class="exec-selector">
     <select
-      class="field-input field-select"
+      class="ak-select"
       :value="type"
       :disabled="disabled"
       :aria-label="t('resources.procedure.execution')"

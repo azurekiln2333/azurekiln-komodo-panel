@@ -93,6 +93,6 @@ const overflow = computed(() =>
       @remove="emit('remove', tag.id)"
       @click="clickable && emit('click', tag.id)"
     />
-    <span v-if="overflow > 0" class="pill sm">+{{ overflow }}</span>
+    <span v-if="overflow > 0" class="ak-badge sm">+{{ overflow }}</span>
   </span>
 </template>

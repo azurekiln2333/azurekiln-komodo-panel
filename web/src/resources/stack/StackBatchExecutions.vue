@@ -205,7 +205,7 @@ async function confirm() {
     >
       <template #icon-left>
         <svg
-          class="icon"
+          class="ak-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -221,14 +221,14 @@ async function confirm() {
       <span v-if="selected.length" class="stack-batch__count">{{ selected.length }}</span>
     </Button>
 
-    <div v-if="menuOpen" class="stack-batch__menu dd-menu" role="menu">
+    <div v-if="menuOpen" class="stack-batch__menu ak-menu" role="menu">
       <button
         v-for="action in ACTIONS"
         :key="action.key"
         type="button"
         role="menuitem"
-        class="dd-item"
-        :class="{ danger: action.danger }"
+        class="ak-menu-item"
+        :class="{ 'is-danger': action.danger }"
         :disabled="disabled"
         @click="pick(action)"
       >
@@ -248,7 +248,7 @@ async function confirm() {
     >
       <p>{{ t("stacks.batch.confirm", { count: selected.length }) }}</p>
       <ul class="stack-batch__list">
-        <li v-for="stack in selected" :key="stack" class="mono">{{ stack }}</li>
+        <li v-for="stack in selected" :key="stack" class="ak-mono">{{ stack }}</li>
       </ul>
     </ConfirmModal>
   </div>

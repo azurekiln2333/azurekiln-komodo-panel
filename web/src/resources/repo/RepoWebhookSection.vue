@@ -19,7 +19,7 @@
       :description="t('resources.repo.webhook.description', { integration: integrationLabel })"
     >
       <select
-        class="select repo-webhook__select"
+        class="ak-select repo-webhook__select"
         :value="integration"
         :disabled="disabled"
         :aria-label="t('resources.repo.webhookBuilder')"
@@ -40,7 +40,7 @@
       :description="t('resources.repo.webhook.idOrNameHint')"
     >
       <select
-        class="select repo-webhook__select"
+        class="ak-select repo-webhook__select"
         :value="idOrName"
         :disabled="disabled"
         :aria-label="t('resources.repo.webhookIdOrName')"

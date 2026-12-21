@@ -13,7 +13,7 @@
 
     <button
       type="button"
-      class="btn btn-ghost"
+      class="ak-btn is-ghost"
       :disabled="pending || !ids.length"
       :title="t('resources.repo.executions.batchPull')"
       @click="ask('pull')"
@@ -22,7 +22,7 @@
     </button>
     <button
       type="button"
-      class="btn btn-ghost"
+      class="ak-btn is-ghost"
       :disabled="pending || !ids.length"
       :title="t('resources.repo.executions.batchClone')"
       @click="ask('clone')"
@@ -31,14 +31,14 @@
     </button>
     <button
       type="button"
-      class="btn btn-primary"
+      class="ak-btn is-primary"
       :disabled="pending || !ids.length"
       :title="t('resources.repo.executions.batchBuild')"
       @click="ask('build')"
     >
       {{ t("resources.repo.executions.batchBuild") }}
     </button>
-    <span v-if="!ids.length" class="small muted">
+    <span v-if="!ids.length" class="ak-small ak-muted">
       {{ t("resources.repo.executions.selectRepos") }}
     </span>
   </div>

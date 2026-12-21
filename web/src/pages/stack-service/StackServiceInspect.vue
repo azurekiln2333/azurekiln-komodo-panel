@@ -78,8 +78,8 @@ const error = computed(() => {
 
 <template>
   <SectionCard :title="t('resources.tabInspect')" :loading="loading">
-    <p v-if="error" class="small muted">{{ error }}</p>
-    <p v-else-if="!json" class="small muted">{{ t("stacks.service.inspectEmpty") }}</p>
+    <p v-if="error" class="ak-small ak-muted">{{ error }}</p>
+    <p v-else-if="!json" class="ak-small ak-muted">{{ t("stacks.service.inspectEmpty") }}</p>
     <CodeEditor v-else :model-value="json" language="json" read-only :height="480" />
   </SectionCard>
 </template>

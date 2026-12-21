@@ -241,8 +241,8 @@ function askDeleteRegistry(id: string, domain: string) {
       </DataTable>
 
       <div v-if="configEntries.git.length" class="providers-from-config">
-        <span class="muted">{{ t("settings.providers.fromConfig") }}:</span>
-        <span v-for="entry in configEntries.git" :key="`${entry.domain}-${entry.username}`" class="pill">
+        <span class="ak-muted">{{ t("settings.providers.fromConfig") }}:</span>
+        <span v-for="entry in configEntries.git" :key="`${entry.domain}-${entry.username}`" class="ak-badge">
           {{ entry.domain }} - {{ entry.username }}
         </span>
       </div>
@@ -286,8 +286,8 @@ function askDeleteRegistry(id: string, domain: string) {
       </DataTable>
 
       <div v-if="configEntries.reg.length" class="providers-from-config">
-        <span class="muted">{{ t("settings.providers.fromConfig") }}:</span>
-        <span v-for="entry in configEntries.reg" :key="`${entry.domain}-${entry.username}`" class="pill">
+        <span class="ak-muted">{{ t("settings.providers.fromConfig") }}:</span>
+        <span v-for="entry in configEntries.reg" :key="`${entry.domain}-${entry.username}`" class="ak-badge">
           {{ entry.domain }} - {{ entry.username }}
         </span>
       </div>
@@ -295,16 +295,16 @@ function askDeleteRegistry(id: string, domain: string) {
 
     <Modal :open="newGitOpen" :title="t('settings.providers.newGitAccount')" @update:open="(v: boolean) => { newGitOpen = v; if (!v) resetGitForm(); }">
       <FormField :label="t('settings.providers.domain')">
-        <input v-model="gitDomain" class="input" placeholder="git.example.com" />
+        <input v-model="gitDomain" class="ak-input" placeholder="git.example.com" />
       </FormField>
       <FormField :label="t('settings.providers.https')">
         <Switch v-model="gitHttps" />
       </FormField>
       <FormField :label="t('settings.providers.username')">
-        <input v-model="gitUsername" class="input" />
+        <input v-model="gitUsername" class="ak-input" />
       </FormField>
       <FormField :label="t('settings.providers.token')">
-        <input v-model="gitToken" class="input" type="password" autocomplete="new-password" />
+        <input v-model="gitToken" class="ak-input" type="password" autocomplete="new-password" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="newGitOpen = false">{{ t("common.cancel") }}</Button>
@@ -321,13 +321,13 @@ function askDeleteRegistry(id: string, domain: string) {
 
     <Modal :open="newRegOpen" :title="t('settings.providers.newRegistryAccount')" @update:open="(v: boolean) => { newRegOpen = v; if (!v) resetRegForm(); }">
       <FormField :label="t('settings.providers.domain')">
-        <input v-model="regDomain" class="input" placeholder="registry.example.com" />
+        <input v-model="regDomain" class="ak-input" placeholder="registry.example.com" />
       </FormField>
       <FormField :label="t('settings.providers.username')">
-        <input v-model="regUsername" class="input" />
+        <input v-model="regUsername" class="ak-input" />
       </FormField>
       <FormField :label="t('settings.providers.token')">
-        <input v-model="regToken" class="input" type="password" autocomplete="new-password" />
+        <input v-model="regToken" class="ak-input" type="password" autocomplete="new-password" />
       </FormField>
       <template #footer>
         <Button variant="secondary" @click="newRegOpen = false">{{ t("common.cancel") }}</Button>
@@ -344,9 +344,9 @@ function askDeleteRegistry(id: string, domain: string) {
 
     <Modal :open="editOpen" :title="`${t('settings.providers.edit')} · ${editField}`" @update:open="(v: boolean) => (editOpen = v)">
       <FormField :label="editField">
-        <input v-model="editValue" class="input" :type="editField === 'token' ? 'password' : 'text'" autocomplete="off" />
+        <input v-model="editValue" class="ak-input" :type="editField === 'token' ? 'password' : 'text'" autocomplete="off" />
       </FormField>
-      <p v-if="freshAccount" class="muted small providers-fresh">
+      <p v-if="freshAccount" class="ak-muted ak-small providers-fresh">
         {{ tf("settings.providers.detailLoaded", "Latest account loaded from Core.") }}
       </p>
       <template #footer>

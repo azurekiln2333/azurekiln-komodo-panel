@@ -55,14 +55,14 @@ watch(
     @update:open="(value: boolean) => emit('update:open', value)"
   >
     <div class="sync-preview">
-      <p v-if="!preview" class="muted">{{ t("Loading pending changes…") }}</p>
+      <p v-if="!preview" class="ak-muted">{{ t("Loading pending changes…") }}</p>
 
       <p v-else-if="refused" class="sync-preview__refused">
         <StatusBadge :label="t('Refused')" tone="error" />
         {{ refused }}
       </p>
 
-      <p v-else-if="!hasChanges" class="muted">
+      <p v-else-if="!hasChanges" class="ak-muted">
         <StatusBadge :label="t('No pending changes')" tone="idle" />
       </p>
 

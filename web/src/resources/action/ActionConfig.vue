@@ -14,7 +14,7 @@
           :description="t('resources.action.fileDescription')"
         >
           <div class="action-file-toolbar">
-            <span class="muted">{{ t("resources.action.docs") }}</span>
+            <span class="ak-muted">{{ t("resources.action.docs") }}</span>
             <a
               v-for="api in ['read', 'execute', 'write']"
               :key="api"
@@ -172,7 +172,7 @@
       </CfgShell>
     </template>
 
-    <p v-else class="muted">{{ t("resources.common.loading") }}</p>
+    <p v-else class="ak-muted">{{ t("resources.common.loading") }}</p>
   </div>
 </template>
 

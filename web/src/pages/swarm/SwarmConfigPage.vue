@@ -111,12 +111,12 @@ const loadError = computed(() =>
             :label="inUse ? t('swarm.inUse') : t('swarm.unused')"
             :tone="badgeTone"
           />
-          <span class="muted">{{ t("swarm.config.immutableNote") }}</span>
+          <span class="ak-muted">{{ t("swarm.config.immutableNote") }}</span>
         </div>
 
         <Tabs v-model:value="tab" :tabs="tabs" />
 
-        <Transition name="tab-fade" mode="out-in">
+        <Transition name="ak-tab-fade" mode="out-in">
           <div :key="tab" class="swarm-page__panel">
             <SwarmConfigEditSection v-if="tab === 'Edit'" :swarm="swarmId" :config="configParam" />
             <SwarmServicesSection
@@ -155,8 +155,7 @@ const loadError = computed(() =>
   min-width: 0;
   margin-top: 16px;
 }
-.muted {
+.swarm-page__badges .ak-muted {
   font-size: 0.84rem;
-  color: var(--muted);
 }
 </style>

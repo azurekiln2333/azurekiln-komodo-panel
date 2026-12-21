@@ -109,7 +109,7 @@ function yesNo(value: boolean | undefined) {
       <Button variant="primary" @click="createOpen = true">
         <template #icon-left>
           <svg
-            class="icon"
+            class="ak-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -143,12 +143,12 @@ function yesNo(value: boolean | undefined) {
             :server-id="id"
             :name="networkAt(row).name"
           />
-          <span v-if="isSystem(networkAt(row).name)" class="pill sm">
+          <span v-if="isSystem(networkAt(row).name)" class="ak-badge is-sm">
             {{ tr("docker.systemNetwork") }}
           </span>
           <span
             v-else-if="!networkAt(row).in_use"
-            class="pill sm warn"
+            class="ak-badge is-sm is-warning"
           >
             {{ tr("docker.unused") }}
           </span>

@@ -171,16 +171,16 @@ const columns = computed<SwarmTableColumn<SwarmServiceListItem>[]>(() => [
       <SwarmResourceLink type="Service" :swarm-id="id" :resource-id="row.Name" :name="row.Name" />
     </template>
     <template #cell-ID="{ row }">
-      <span class="mono muted">{{ row.ID ?? t("common.unknown") }}</span>
+      <span class="ak-mono ak-muted">{{ row.ID ?? t("common.unknown") }}</span>
     </template>
     <template #cell-State="{ row }">
       <StatusBadge :label="row.State ?? t('common.unknown')" :tone="intentionTone(swarmStateIntention(row.State))" />
     </template>
     <template #cell-Image="{ row }">
-      <span class="mono muted">{{ row.Image ?? t("common.unknown") }}</span>
+      <span class="ak-mono ak-muted">{{ row.Image ?? t("common.unknown") }}</span>
     </template>
     <template #cell-Replicas="{ row }">
-      <span class="mono">{{ row.RunningTasks ?? 0 }}/{{ row.Replicas ?? 0 }}</span>
+      <span class="ak-mono">{{ row.RunningTasks ?? 0 }}/{{ row.Replicas ?? 0 }}</span>
     </template>
     <template #cell-UpdatedAt="{ row }">{{ fmtDateTime(row.UpdatedAt) }}</template>
     <template #cell-CreatedAt="{ row }">{{ fmtDateTime(row.CreatedAt) }}</template>
@@ -188,11 +188,11 @@ const columns = computed<SwarmTableColumn<SwarmServiceListItem>[]>(() => [
 </template>
 
 <style scoped>
-.mono {
+.ak-mono {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
   font-size: 0.86em;
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

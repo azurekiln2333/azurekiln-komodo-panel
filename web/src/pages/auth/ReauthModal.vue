@@ -111,15 +111,15 @@ function cancel() {
       <span class="reauth-emblem" aria-hidden="true">
         <ShieldCheck :size="26" />
       </span>
-      <p class="reauth-hint">{{ t("auth.reauthenticateHint") }}</p>
+      <p class="reauth-hint ak-muted">{{ t("auth.reauthenticateHint") }}</p>
 
-      <form class="reauth-form" @submit.prevent="submit">
+      <form class="reauth-form ak-stack" @submit.prevent="submit">
         <FormField v-slot="{ id }" :label="t('auth.password')" required>
           <input
             :id="id"
             ref="input"
             v-model="password"
-            class="input"
+            class="ak-input"
             type="password"
             autocomplete="current-password"
             :placeholder="t('auth.reauthenticatePasswordPlaceholder')"
@@ -128,7 +128,7 @@ function cancel() {
           />
         </FormField>
 
-        <p v-if="error" class="alert danger" role="alert">{{ error }}</p>
+        <p v-if="error" class="ak-alert is-danger" role="alert">{{ error }}</p>
 
         <div class="reauth-actions">
           <Button variant="ghost" type="button" @click="cancel">
@@ -165,24 +165,20 @@ function cancel() {
 .reauth-emblem {
   width: 52px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: var(--ak-radius-lg);
   display: grid;
   place-items: center;
-  background: var(--accent-weak);
-  color: var(--accent-text);
+  background: var(--ak-primary-fixed);
+  color: var(--ak-primary-text);
 }
 
 .reauth-hint {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--ak-fs-sm);
   line-height: 1.6;
 }
 
 .reauth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   width: 100%;
   text-align: left;
 }

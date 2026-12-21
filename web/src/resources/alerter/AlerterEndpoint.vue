@@ -94,7 +94,7 @@ function setEmail(email: string) {
     :description="t('Configure the endpoint to send the alert to.')"
   >
     <select
-      class="input"
+      class="ak-select"
       :value="current?.type ?? 'Custom'"
       :disabled="disabled"
       :aria-label="t('Endpoint Type')"
@@ -104,7 +104,7 @@ function setEmail(email: string) {
     </select>
 
     <input
-      class="input"
+      class="ak-input"
       type="password"
       :value="current?.params?.url ?? ''"
       :disabled="disabled"
@@ -125,7 +125,7 @@ function setEmail(email: string) {
     "
   >
     <input
-      class="input"
+      class="ak-input"
       type="email"
       :value="ntfyEmail"
       :disabled="disabled"

@@ -58,7 +58,7 @@ function statusLabel(status: Types.UpdateStatus): string {
           {{ row.operation }}
         </RouterLink>
 
-        <span class="update-meta muted small">
+        <span class="update-meta ak-muted ak-small">
           {{ fmtDate(new Date(row.start_ts)) }} · {{ row.username || row.operator }}
         </span>
 

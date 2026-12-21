@@ -59,15 +59,15 @@ const failed = computed(
 <template>
   <SectionCard :title="title ?? t('inspect.title')">
     <template #actions>
-      <button class="btn sm ghost" type="button" :aria-expanded="open" @click="open = !open">
+      <button class="ak-btn is-sm is-ghost" type="button" :aria-expanded="open" @click="open = !open">
         {{ open ? t("common.hide") : t("common.show") }}
       </button>
     </template>
 
     <div v-if="open" class="inspect-body">
-      <p v-if="pending" class="small muted">{{ t("common.loading") }}</p>
-      <p v-else-if="failed" class="small muted">{{ t("inspect.error") }}</p>
-      <p v-else-if="payload === undefined" class="small muted">{{ t("inspect.noData") }}</p>
+      <p v-if="pending" class="ak-small ak-muted">{{ t("common.loading") }}</p>
+      <p v-else-if="failed" class="ak-small ak-muted">{{ t("inspect.error") }}</p>
+      <p v-else-if="payload === undefined" class="ak-small ak-muted">{{ t("inspect.noData") }}</p>
       <CodeEditor
         v-else
         :model-value="JSON.stringify(payload, null, 2)"

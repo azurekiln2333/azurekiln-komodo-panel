@@ -90,7 +90,7 @@ async function submit() {
   <Button variant="primary" @click="open = true">
     <template #icon-left>
       <svg
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -111,7 +111,7 @@ async function submit() {
         <input
           id="stack-new-name"
           v-model="name"
-          class="input"
+          class="ak-input"
           type="text"
           autocomplete="off"
           spellcheck="false"
@@ -121,18 +121,18 @@ async function submit() {
       </FormField>
 
       <div class="stack-new__mode" role="radiogroup" :aria-label="t('stacks.config.deployTarget')">
-        <label class="stack-new__choice" :class="{ active: mode === 'server' }">
+        <label class="stack-new__choice" :class="{ 'is-selected': mode === 'server' }">
           <input v-model="mode" type="radio" value="server" />
           <span>
             <strong>{{ t("stacks.config.server") }}</strong>
-            <span class="small muted">{{ t("stacks.config.serverHint") }}</span>
+            <span class="ak-small ak-muted">{{ t("stacks.config.serverHint") }}</span>
           </span>
         </label>
-        <label class="stack-new__choice" :class="{ active: mode === 'swarm' }">
+        <label class="stack-new__choice" :class="{ 'is-selected': mode === 'swarm' }">
           <input v-model="mode" type="radio" value="swarm" />
           <span>
             <strong>{{ t("stacks.config.swarm") }}</strong>
-            <span class="small muted">{{ t("stacks.config.swarmHint") }}</span>
+            <span class="ak-small ak-muted">{{ t("stacks.config.swarmHint") }}</span>
           </span>
         </label>
       </div>
@@ -143,7 +143,7 @@ async function submit() {
         html-for="stack-new-server"
         required
       >
-        <select id="stack-new-server" v-model="serverId" class="select">
+        <select id="stack-new-server" v-model="serverId" class="ak-select">
           <option value="" disabled>{{ t("stacks.config.selectServer") }}</option>
           <option v-for="option in serverOptions" :key="option.value" :value="option.value">
             {{ option.label }}
@@ -157,7 +157,7 @@ async function submit() {
         html-for="stack-new-swarm"
         required
       >
-        <select id="stack-new-swarm" v-model="swarmId" class="select">
+        <select id="stack-new-swarm" v-model="swarmId" class="ak-select">
           <option value="" disabled>{{ t("stacks.config.selectSwarm") }}</option>
           <option v-for="option in swarmOptions" :key="option.value" :value="option.value">
             {{ option.label }}
@@ -205,7 +205,7 @@ async function submit() {
   cursor: pointer;
 }
 
-.stack-new__choice.active {
+.stack-new__choice.is-selected {
   border-color: var(--accent);
   background: var(--accent-weak);
 }

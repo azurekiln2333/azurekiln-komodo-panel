@@ -67,7 +67,7 @@ const logs = computed(() => update.value?.logs ?? []);
 
 <template>
   <div class="update-details">
-    <div v-if="!update" class="muted update-details-loading">
+    <div v-if="!update" class="ak-muted update-details-loading">
       {{ t("common.loading") }}
     </div>
 
@@ -80,7 +80,7 @@ const logs = computed(() => update.value?.logs ?? []);
               {{ fmtVersion(update.version) }}
             </span>
           </h2>
-          <span v-if="update.no_op" class="muted small">{{ t("updates.noOp") }}</span>
+          <span v-if="update.no_op" class="ak-muted ak-small">{{ t("updates.noOp") }}</span>
         </div>
         <UpdateStatusBadge
           :status="update.status"
@@ -94,7 +94,7 @@ const logs = computed(() => update.value?.logs ?? []);
           <ResourceIcon :type="update.target.type" :size="15" />
           <span>{{ update.target.type }} · {{ update.target.id }}</span>
         </RouterLink>
-        <span v-else class="update-details-system muted">
+        <span v-else class="update-details-system ak-muted">
           <ResourceIcon type="System" :size="15" />
           <span>{{ t("updates.operatorSystem") }}</span>
         </span>
@@ -107,8 +107,8 @@ const logs = computed(() => update.value?.logs ?? []);
           {{ update.operator }}
         </RouterLink>
 
-        <span class="muted small">{{ fmtDateWithMinutes(new Date(update.start_ts)) }}</span>
-        <span class="muted small">
+        <span class="ak-muted ak-small">{{ fmtDateWithMinutes(new Date(update.start_ts)) }}</span>
+        <span class="ak-muted ak-small">
           {{ t("updates.duration") }}: {{ duration }}
         </span>
         <CopyButton
@@ -135,7 +135,7 @@ const logs = computed(() => update.value?.logs ?? []);
             :title="log.stage || `${tUpdate('updates.stage')} ${index + 1}`"
           >
             <template #titleRight>
-              <span class="muted small update-details-stage-meta">
+              <span class="ak-muted ak-small update-details-stage-meta">
                 <span>{{ index + 1 }} / {{ logs.length }}</span>
                 <span aria-hidden="true">·</span>
                 <span>{{ fmtDuration(log.start_ts, log.end_ts) }}</span>
@@ -144,27 +144,27 @@ const logs = computed(() => update.value?.logs ?? []);
 
             <div class="update-details-log-body">
               <div v-if="log.command" class="update-details-block">
-                <span class="label">{{ tUpdate('updates.command') }}</span>
+                <span class="ak-label">{{ tUpdate('updates.command') }}</span>
                 <pre class="update-details-config">{{ log.command }}</pre>
               </div>
               <div v-if="log.stdout" class="update-details-block">
-                <span class="label">{{ tUpdate('updates.stdout') }}</span>
+                <span class="ak-label">{{ tUpdate('updates.stdout') }}</span>
                 <UpdateLog :log="log.stdout" />
               </div>
               <div v-if="log.stderr" class="update-details-block">
-                <span class="label">{{ tUpdate('updates.stderr') }}</span>
+                <span class="ak-label">{{ tUpdate('updates.stderr') }}</span>
                 <UpdateLog :log="log.stderr" />
               </div>
               <div
                 v-if="!log.command && !log.stdout && !log.stderr"
-                class="muted small"
+                class="ak-muted ak-small"
               >
                 {{ tUpdate("updates.noLogOutput") }}
               </div>
             </div>
           </SectionCard>
         </div>
-        <p v-else class="muted small">
+        <p v-else class="ak-muted ak-small">
           {{ tUpdate("updates.noLogOutput") }}
         </p>
       </SectionCard>

@@ -2,15 +2,15 @@
   <section class="action-last-run">
     <header class="action-last-run-head">
       <h3>{{ t("resources.action.lastRun") }}</h3>
-      <span v-if="fullUpdate" class="muted">
+      <span v-if="fullUpdate" class="ak-muted">
         {{ fmtTimestamp(finishedTs, t("resources.common.never")) }}
       </span>
-      <span v-if="exitStatus !== undefined" class="muted">
+      <span v-if="exitStatus !== undefined" class="ak-muted">
         {{ t("resources.common.status") }}: {{ exitStatus }}
       </span>
     </header>
 
-    <p v-if="running" class="muted">
+    <p v-if="running" class="ak-muted">
       {{ t("resources.action.lastRunInProgress") }}
     </p>
 
@@ -27,13 +27,13 @@
         </header>
         <LogViewer :log="log.stderr" :auto-scroll="false" height="200px" />
       </div>
-      <p v-if="!log.stdout && !log.stderr" class="muted">
+      <p v-if="!log.stdout && !log.stderr" class="ak-muted">
         {{ t("resources.action.lastRunNone") }}
       </p>
     </template>
 
     <template v-else-if="errors.length">
-      <p class="muted">{{ t("resources.action.lastRunFailedEarly") }}</p>
+      <p class="ak-muted">{{ t("resources.action.lastRunFailedEarly") }}</p>
       <div
         v-for="(entry, i) in errors"
         :key="i"
@@ -46,7 +46,7 @@
       </div>
     </template>
 
-    <p v-else-if="!running" class="muted">
+    <p v-else-if="!running" class="ak-muted">
       {{ t("resources.action.neverRun") }}
     </p>
   </section>

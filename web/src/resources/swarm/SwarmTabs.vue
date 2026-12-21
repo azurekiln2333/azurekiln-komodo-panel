@@ -151,7 +151,7 @@ watch(
       </template>
     </Tabs>
 
-    <Transition name="tab-fade" mode="out-in">
+    <Transition name="ak-tab-fade" mode="out-in">
       <div :key="view" class="swarm-tabs__panel">
         <EmptyState
           v-if="unreachable"

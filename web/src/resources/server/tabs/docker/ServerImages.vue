@@ -101,14 +101,14 @@ function imageAt(row: Record<string, unknown>): Types.ListImagesResponse[number]
             :name="imageAt(row).name"
             :id="imageAt(row).id"
           />
-          <span v-if="!imageAt(row).in_use" class="pill sm warn">
+          <span v-if="!imageAt(row).in_use" class="ak-badge is-sm is-warning">
             {{ tr("docker.unused") }}
           </span>
         </div>
       </template>
 
       <template #cell-id="{ row }">
-        <span class="mono small">{{ (imageAt(row).id ?? "").slice(0, 12) }}</span>
+        <span class="ak-mono ak-small">{{ (imageAt(row).id ?? "").slice(0, 12) }}</span>
       </template>
 
       <template #cell-size="{ row }">

@@ -115,7 +115,7 @@ const loadError = computed(() =>
 
         <Tabs v-model:value="tab" :tabs="tabs" />
 
-        <Transition name="tab-fade" mode="out-in">
+        <Transition name="ak-tab-fade" mode="out-in">
           <div :key="tab" class="swarm-node__panel">
             <SwarmTasksSection
               v-if="tab === 'Tasks'"

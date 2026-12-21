@@ -26,7 +26,7 @@ const publicIp = computed(() => server.value?.info.public_ip);
 <template>
   <span class="server-info-badge">
     <Globe :size="14" aria-hidden="true" />
-    <span :class="{ mono: !!publicIp }">
+    <span :class="{ 'ak-mono': !!publicIp }">
       {{ publicIp || tr("common.unknown") }}
     </span>
     <CopyButton
@@ -47,7 +47,7 @@ const publicIp = computed(() => server.value?.info.public_ip);
   font-size: 12px;
 }
 
-.mono {
+.ak-mono {
   font-family: var(--mono);
 }
 </style>

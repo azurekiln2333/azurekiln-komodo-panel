@@ -5,9 +5,13 @@
  * The value is an immutable array: every change emits a fresh array so the
  * parent's `v-model` stays a plain comparison, and an empty trailing row is
  * only materialised on "Add".
+ *
+ * Controls and spacing come from `@azurekiln/webui`: `.ak-input`,
+ * `.ak-icon-btn`, `.ak-btn`, `.ak-row`, `.ak-stack`.
  */
 import { computed } from "vue";
 import { useI18n } from "@/i18n";
+import { MinusCircle, Plus } from "@/ui/ak-icons";
 
 const props = withDefaults(
   defineProps<{
@@ -57,11 +61,11 @@ function add() {
 </script>
 
 <template>
-  <div class="input-list">
-    <div v-for="(row, index) in rows" :key="index" class="input-list-row">
+  <div class="ak-input-list ak-stack-sm">
+    <div v-for="(row, index) in rows" :key="index" class="ak-row">
       <input
-        class="input"
-        :class="{ mono }"
+        class="ak-input"
+        :class="{ 'ak-mono': mono }"
         type="text"
         :value="row"
         :placeholder="rowPlaceholder ? rowPlaceholder(index) : placeholder"
@@ -72,67 +76,41 @@ function add() {
         @input="update(index, ($event.target as HTMLInputElement).value)"
       />
       <button
-        class="icon-btn danger"
+        class="ak-icon-btn is-danger is-sm"
         type="button"
         :aria-label="t('common.remove')"
         :title="t('common.remove')"
         :disabled="disabled"
         @click="remove(index)"
       >
-        <svg
-          class="icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
-          <path d="M5 12h14" />
-        </svg>
+        <MinusCircle :size="14" aria-hidden="true" />
       </button>
     </div>
 
     <button
-      class="btn sm add-row"
+      class="ak-btn is-secondary is-sm"
       type="button"
       :disabled="disabled || disableAdd"
       @click="add"
     >
-      <svg
-        class="icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-      >
-        <path d="M12 5v14M5 12h14" />
-      </svg>
+      <Plus :size="14" aria-hidden="true" />
       {{ addLabel ?? t("common.add") }}
     </button>
   </div>
 </template>
 
 <style scoped>
-.input-list {
+.ak-input-list {
   display: grid;
-  gap: 6px;
   min-width: 0;
 }
 
-.input-list-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-
-.input-list-row .input {
+.ak-input-list > .ak-row > .ak-input {
   flex: 1;
   min-width: 0;
 }
 
-.add-row {
+.ak-input-list > .ak-btn {
   justify-self: start;
 }
 </style>

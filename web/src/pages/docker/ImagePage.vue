@@ -264,7 +264,7 @@ const crumbs = computed(() => [
 
         <div class="image-hero__meta">
           <span class="image-hero__type">{{ t("docker.image") }}</span>
-          <code v-if="imageId" class="image-hero__id mono" :title="imageId">
+          <code v-if="imageId" class="image-hero__id ak-mono" :title="imageId">
             {{ imageId }}
           </code>
           <span v-if="size !== undefined" class="image-hero__size">
@@ -272,7 +272,7 @@ const crumbs = computed(() => [
           </span>
         </div>
 
-        <p class="small muted">
+        <p class="ak-small ak-muted">
           {{ unused ? tx("unusedHint") : inUse ? tx("usedHint") : "" }}
         </p>
       </header>
@@ -306,10 +306,10 @@ const crumbs = computed(() => [
             :empty-title="tx('noData')"
           >
             <template #cell-key="{ row }">
-              <span class="muted">{{ row.key }}</span>
+              <span class="ak-muted">{{ row.key }}</span>
             </template>
             <template #cell-value="{ row }">
-              <span class="mono">{{ row.value }}</span>
+              <span class="ak-mono">{{ row.value }}</span>
             </template>
           </DataTable>
         </SectionCard>
@@ -319,7 +319,7 @@ const crumbs = computed(() => [
             <span
               v-for="tag in tags"
               :key="tag"
-              class="image-chip mono"
+              class="image-chip ak-mono"
               :title="tag"
             >
               {{ tag }}
@@ -332,7 +332,7 @@ const crumbs = computed(() => [
             <span
               v-for="digest in digests"
               :key="digest"
-              class="image-chip mono"
+              class="image-chip ak-mono"
               :title="digest"
             >
               {{ digest }}
@@ -361,7 +361,7 @@ const crumbs = computed(() => [
               <StatusBadge :label="String(row.state ?? '')" />
             </template>
             <template #cell-image="{ row }">
-              <span class="mono muted">{{ row.image }}</span>
+              <span class="ak-mono ak-muted">{{ row.image }}</span>
             </template>
           </DataTable>
         </SectionCard>
@@ -377,13 +377,13 @@ const crumbs = computed(() => [
             :empty-title="tx('noData')"
           >
             <template #cell-CreatedBy="{ row }">
-              <span class="mono history-cmd">{{ row.CreatedBy }}</span>
+              <span class="ak-mono history-cmd">{{ row.CreatedBy }}</span>
             </template>
             <template #cell-Size="{ row }">
-              <span class="mono">{{ fmtBytes(Number(row.Size ?? 0)) }}</span>
+              <span class="ak-mono">{{ fmtBytes(Number(row.Size ?? 0)) }}</span>
             </template>
             <template #cell-Created="{ row }">
-              <span class="mono muted">{{ fmtHistoryDate(row.Created as number) }}</span>
+              <span class="ak-mono ak-muted">{{ fmtHistoryDate(row.Created as number) }}</span>
             </template>
           </DataTable>
         </SectionCard>

@@ -85,6 +85,6 @@ function refresh() {
     :disabled="isPending"
     @click="refresh"
   >
-    <RefreshCw :size="14" :class="{ spin: isPending }" />
+    <RefreshCw :size="14" :class="{ 'ak-spin': isPending }" />
   </IconBtn>
 </template>

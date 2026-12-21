@@ -189,14 +189,14 @@ function hasFilters() {
         <button
           v-if="hasFilters()"
           type="button"
-          class="btn sm ghost"
+          class="ak-btn is-sm is-ghost"
           @click="router.replace({ query: {} })"
         >
           {{ t("common.reset") }}
         </button>
 
         <ListPagination
-          class="updates-pagination"
+          class="updates-pagination ak-pager-nav"
           :page="page"
           :has-next-page="!!updates?.next_page"
           @update:page="setPage"
@@ -223,13 +223,13 @@ function hasFilters() {
             <ResourceIcon :type="updateOf(row).target.type" :size="14" />
             <span>{{ targetLabelOf(row) }}</span>
           </RouterLink>
-          <span v-else class="muted">{{ targetLabelOf(row) }}</span>
+          <span v-else class="ak-muted">{{ targetLabelOf(row) }}</span>
         </template>
         <template #cell-version="{ row }">
-          <span v-if="updateOf(row).version && !versionIsNone(updateOf(row).version)" class="pill sm">
+          <span v-if="updateOf(row).version && !versionIsNone(updateOf(row).version)" class="ak-badge">
             {{ fmtVersion(updateOf(row).version) }}
           </span>
-          <span v-else class="muted">—</span>
+          <span v-else class="ak-muted">—</span>
         </template>
         <template #cell-status="{ row }">
           <UpdateStatusBadge

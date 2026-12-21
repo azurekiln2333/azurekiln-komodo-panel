@@ -159,7 +159,7 @@ onBeforeUnmount(() => {
     <div v-if="!chipsOnly" class="tags-filter-picker">
       <button
         ref="trigger"
-        class="btn sm"
+        class="ak-btn is-sm"
         type="button"
         :aria-expanded="open"
         :aria-label="t('tags.filter')"
@@ -181,18 +181,18 @@ onBeforeUnmount(() => {
         {{ t("tags.filter") }}
       </button>
 
-      <Transition name="dropdown-pop">
+      <Transition name="ak-dropdown-pop">
         <div v-if="open" class="tags-picker-pop">
           <div class="tags-picker-search">
             <input
               v-model="query"
-              class="input sm"
+              class="ak-input is-sm"
               type="text"
               :placeholder="t('tags.search')"
               :aria-label="t('tags.search')"
             />
           </div>
-          <div class="tags-picker thin-scroll">
+          <div class="tags-picker ak-scroll">
             <button
               v-for="tag in available"
               :key="tag.id"
@@ -202,7 +202,7 @@ onBeforeUnmount(() => {
             >
               <TagBadge :name="tag.name" :color="tag.color" small />
             </button>
-            <p v-if="!available.length" class="small muted tags-picker-empty">
+            <p v-if="!available.length" class="ak-small ak-muted tags-picker-empty">
               {{ t("tags.none") }}
             </p>
           </div>
@@ -222,7 +222,7 @@ onBeforeUnmount(() => {
 
     <button
       v-if="selected.length"
-      class="btn sm ghost"
+      class="ak-btn is-sm is-ghost"
       type="button"
       :aria-label="t('tags.clear')"
       :title="t('tags.clear')"

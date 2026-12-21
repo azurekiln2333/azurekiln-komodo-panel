@@ -1,34 +1,34 @@
 <template>
   <Teleport to="body">
-    <Transition name="modal-pop">
+    <Transition name="ak-modal-pop">
       <div
         v-if="modelValue"
-        class="modal-backdrop"
+        class="ak-modal-backdrop"
         role="presentation"
         @mousedown.self="close"
       >
         <div
-          class="modal"
+          class="ak-modal"
           role="dialog"
           aria-modal="true"
           :aria-label="title"
           tabindex="-1"
           @keydown.esc.stop="close"
         >
-          <header class="modal-head">
-            <h2 class="modal-title">{{ title }}</h2>
+          <header class="ak-modal-head">
+            <h2 class="ak-modal-title">{{ title }}</h2>
             <button
               type="button"
-              class="btn btn-ghost modal-close"
+              class="ak-btn is-ghost modal-close"
               @click="close"
             >
               <X :size="14" aria-hidden="true" />
             </button>
           </header>
-          <div class="modal-body">
+          <div class="ak-modal-body">
             <slot />
           </div>
-          <footer v-if="$slots.footer" class="modal-foot">
+          <footer v-if="$slots.footer" class="ak-modal-foot">
             <slot name="footer" />
           </footer>
         </div>
@@ -57,7 +57,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 function syncBody() {
-  document.body.classList.toggle("modal-open", props.modelValue);
+  document.body.classList.toggle("ak-modal-open", props.modelValue);
 }
 
 watch(() => props.modelValue, syncBody);
@@ -67,6 +67,6 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKeydown);
-  document.body.classList.remove("modal-open");
+  document.body.classList.remove("ak-modal-open");
 });
 </script>

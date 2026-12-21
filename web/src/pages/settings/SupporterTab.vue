@@ -92,29 +92,29 @@ const sourceLabel = computed(() => {
 <template>
   <div class="settings-tab">
     <SectionCard :title="t('settings.supporter.title')">
-      <p class="muted">{{ t("settings.supporter.description") }}</p>
+      <p class="ak-muted">{{ t("settings.supporter.description") }}</p>
 
-      <div v-if="loadError" class="alert danger">{{ loadError }}</div>
-      <div v-else-if="loadingInfo" class="muted">{{ t("common.loading") }}…</div>
+      <div v-if="loadError" class="ak-alert is-danger">{{ loadError }}</div>
+      <div v-else-if="loadingInfo" class="ak-muted">{{ t("common.loading") }}…</div>
       <div v-else-if="keyInfo" class="supporter-status">
         <div class="supporter-row">
-          <span class="muted">{{ t("settings.supporter.source") }}:</span>
+          <span class="ak-muted">{{ t("settings.supporter.source") }}:</span>
           <b>{{ sourceLabel }}</b>
         </div>
         <div v-if="keyInfo.supporter" class="supporter-row">
-          <span class="muted">{{ t("settings.supporter.name") }}:</span>
+          <span class="ak-muted">{{ t("settings.supporter.name") }}:</span>
           <b>{{ keyInfo.supporter.name }}</b>
-          <span class="pill accent">{{ keyInfo.supporter.tier }}</span>
+          <span class="ak-badge is-primary">{{ keyInfo.supporter.tier }}</span>
         </div>
         <div v-if="keyInfo.supporter?.covers" class="supporter-row">
-          <span class="muted">{{ t("settings.supporter.covers") }}:</span>
+          <span class="ak-muted">{{ t("settings.supporter.covers") }}:</span>
           <b>{{ keyInfo.supporter.covers }}</b>
         </div>
-        <div v-if="keyInfo.problem" class="alert danger">{{ keyInfo.problem }}</div>
+        <div v-if="keyInfo.problem" class="ak-alert is-danger">{{ keyInfo.problem }}</div>
       </div>
 
       <FormField :label="t('settings.supporter.key')" :hint="t('settings.supporter.keyHint')">
-        <textarea v-model="keyInput" class="input mono" rows="3" :placeholder="t('settings.supporter.keyPlaceholder')" />
+        <textarea v-model="keyInput" class="ak-input ak-mono" rows="3" :placeholder="t('settings.supporter.keyPlaceholder')" />
       </FormField>
 
       <div class="supporter-actions">

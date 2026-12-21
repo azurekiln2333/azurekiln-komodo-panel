@@ -47,7 +47,7 @@ const explanation = computed(() => {
 <template>
   <span class="server-version" :class="glyph">
     <svg
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -80,15 +80,15 @@ const explanation = computed(() => {
   cursor: default;
 }
 
-.server-version.ok .icon {
+.server-version.ok .ak-icon {
   color: var(--ok);
 }
 
-.server-version.warning .icon {
+.server-version.warning .ak-icon {
   color: var(--warn);
 }
 
-.server-version.unknown .icon {
+.server-version.unknown .ak-icon {
   color: var(--faint);
 }
 

@@ -126,14 +126,14 @@ async function create() {
       @remove="removeTag(tagId)"
     />
 
-    <span v-if="!tags.length && !withPicker" class="small muted">
+    <span v-if="!tags.length && !withPicker" class="ak-small ak-muted">
       {{ t("resources.sectionTags") }}: {{ t("common.none") }}
     </span>
 
     <div v-if="withPicker && !disabled" class="resource-tags-picker">
       <button
         type="button"
-        class="btn sm ghost"
+        class="ak-btn is-sm is-ghost"
         :aria-expanded="pickerOpen"
         :aria-label="t('tags.filter')"
         :title="t('resources.sectionTags')"
@@ -142,11 +142,11 @@ async function create() {
         <Plus :size="13" />
       </button>
 
-      <Transition name="dropdown-pop">
+      <Transition name="ak-dropdown-pop">
         <div v-if="pickerOpen" class="resource-tags-pop">
           <input
             v-model="search"
-            class="input sm"
+            class="ak-input is-sm"
             type="text"
             :placeholder="t('tags.search')"
             :aria-label="t('tags.search')"
@@ -178,14 +178,14 @@ async function create() {
             <Plus :size="12" />
             {{ t("tags.create") }} “{{ search.trim() }}”
           </button>
-          <p v-if="!available.length && !canCreate" class="small muted resource-tags-empty">
+          <p v-if="!available.length && !canCreate" class="ak-small ak-muted resource-tags-empty">
             {{ t("tags.none") }}
           </p>
         </div>
       </Transition>
     </div>
 
-    <span v-if="clickToDelete && !disabled" class="resource-tags-hint small muted">
+    <span v-if="clickToDelete && !disabled" class="resource-tags-hint ak-small ak-muted">
       <MinusCircle :size="12" />
     </span>
   </div>
@@ -220,7 +220,7 @@ async function create() {
   box-shadow: var(--shadow-pop, 0 12px 32px rgb(15 23 42 / 18%));
 }
 
-.resource-tags-pop .input {
+.resource-tags-pop .ak-input {
   width: 100%;
   margin-bottom: 6px;
 }

@@ -3,46 +3,46 @@
     <!-- Stacks -->
     <SectionCard :title="t('resources.repo.resources.stacks')" :loading="stacksLoading">
       <template #actions>
-        <span class="pill sm">{{ stacks.length }}</span>
+        <span class="ak-badge is-sm">{{ stacks.length }}</span>
       </template>
       <ul v-if="stacks.length" class="repo-resource-list">
         <li v-for="stack in stacks" :key="stack.id">
           <ResourceLink type="Stack" :id="stack.id" />
-          <span class="small muted">{{ stack.name }}</span>
+          <span class="ak-small ak-muted">{{ stack.name }}</span>
         </li>
       </ul>
-      <p v-else class="small muted">{{ t("resources.common.empty") }}</p>
+      <p v-else class="ak-small ak-muted">{{ t("resources.common.empty") }}</p>
     </SectionCard>
 
     <!-- Builds -->
     <SectionCard :title="t('resources.repo.resources.builds')" :loading="buildsLoading">
       <template #actions>
-        <span class="pill sm">{{ builds.length }}</span>
+        <span class="ak-badge is-sm">{{ builds.length }}</span>
       </template>
       <ul v-if="builds.length" class="repo-resource-list">
         <li v-for="build in builds" :key="build.id">
           <ResourceLink type="Build" :id="build.id" />
-          <span class="small muted">{{ build.name }}</span>
+          <span class="ak-small ak-muted">{{ build.name }}</span>
         </li>
       </ul>
-      <p v-else class="small muted">{{ t("resources.common.empty") }}</p>
+      <p v-else class="ak-small ak-muted">{{ t("resources.common.empty") }}</p>
     </SectionCard>
 
     <!-- Resource Syncs -->
     <SectionCard :title="t('resources.repo.resources.syncs')" :loading="syncsLoading">
       <template #actions>
-        <span class="pill sm">{{ syncs.length }}</span>
+        <span class="ak-badge is-sm">{{ syncs.length }}</span>
       </template>
       <ul v-if="syncs.length" class="repo-resource-list">
         <li v-for="sync in syncs" :key="sync.id">
           <ResourceLink type="ResourceSync" :id="sync.id" />
-          <span class="small muted">{{ sync.name }}</span>
+          <span class="ak-small ak-muted">{{ sync.name }}</span>
         </li>
       </ul>
-      <p v-else class="small muted">{{ t("resources.common.empty") }}</p>
+      <p v-else class="ak-small ak-muted">{{ t("resources.common.empty") }}</p>
     </SectionCard>
 
-    <p v-if="allEmpty" class="small muted">
+    <p v-if="allEmpty" class="ak-small ak-muted">
       {{ t("resources.repo.resources.empty") }}
     </p>
   </div>

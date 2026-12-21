@@ -231,7 +231,7 @@ const sections = computed<TableSection[]>(() => {
             :label="stateBucket(String((row as Row).state)).label"
             :tone="stateBucket(String((row as Row).state)).tone"
           />
-          <span v-else class="muted">—</span>
+          <span v-else class="ak-muted">—</span>
         </template>
 
         <template #cell-tags="{ row }">

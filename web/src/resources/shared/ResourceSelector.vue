@@ -147,11 +147,11 @@ watch(open, (next) => {
 
 <template>
   <div class="resource-selector">
-    <label v-if="label" class="label">{{ label }}</label>
+    <label v-if="label" class="ak-label">{{ label }}</label>
     <div class="resource-selector-field">
       <button
         type="button"
-        class="btn btn-link resource-selector-btn"
+        class="ak-btn btn-link resource-selector-btn"
         :disabled="disabled"
         :aria-expanded="open"
         :title="selected ? t('common.clear') : undefined"
@@ -169,7 +169,7 @@ watch(open, (next) => {
         <div class="resource-selector-search">
           <input
             v-model="search"
-            class="input"
+            class="ak-input"
             type="text"
             :placeholder="t('common.searchPlaceholder')"
             autocomplete="off"
@@ -179,7 +179,7 @@ watch(open, (next) => {
         </div>
 
         <ul class="resource-selector-list">
-          <li v-if="isPending && !resources.length" class="muted small">
+          <li v-if="isPending && !resources.length" class="ak-muted ak-small">
             {{ t("common.loading") }}
           </li>
           <li
@@ -192,7 +192,7 @@ watch(open, (next) => {
             <ResourceIcon :type="type" :id="resource.id" :size="15" />
             <span>{{ resource.name }}</span>
           </li>
-          <li v-if="!isPending && !resources.length" class="muted small">
+          <li v-if="!isPending && !resources.length" class="ak-muted ak-small">
             {{ t("common.empty") }}
           </li>
         </ul>
@@ -245,7 +245,7 @@ watch(open, (next) => {
   box-shadow: var(--shadow-pop, 0 12px 32px rgb(15 23 42 / 18%));
 }
 
-.resource-selector-search .input {
+.resource-selector-search .ak-input {
   width: 100%;
   margin-bottom: 6px;
 }

@@ -131,7 +131,7 @@ function onReset() {
       </ConfigItem>
     </ConfigSection>
   </ConfigLayout>
-  <div v-else class="swarm-config__loading muted">{{ t("common.loading") }}</div>
+  <div v-else class="swarm-config__loading ak-muted">{{ t("common.loading") }}</div>
 </template>
 
 <style scoped>
@@ -139,7 +139,7 @@ function onReset() {
   padding: 24px;
   font-size: 0.9rem;
 }
-.muted {
+.ak-muted {
   color: var(--muted);
 }
 </style>

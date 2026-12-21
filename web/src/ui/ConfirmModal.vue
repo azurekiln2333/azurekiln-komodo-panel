@@ -13,8 +13,10 @@
  * the name *is* the confirmation.
  */
 import { computed, ref, watch } from "vue";
-import { isRef } from "vue";import { useI18n } from "@/i18n";
+import { isRef } from "vue";
+import { useI18n } from "@/i18n";
 import { useRead } from "@/lib/hooks";
+import { Loader2 } from "@/ui/ak-icons";
 import Modal from "./Modal.vue";
 
 const props = withDefaults(
@@ -123,13 +125,13 @@ function confirm() {
       <p>{{ message }}</p>
     </slot>
 
-    <label v-if="confirmName" class="field">
-      <span class="hint">
+    <label v-if="confirmName" class="ak-field">
+      <span class="ak-hint">
         {{ t("common.confirmNameHint", { name: confirmName }) }}
       </span>
       <input
         v-model="typed"
-        class="input mono"
+        class="ak-input ak-mono"
         type="text"
         autocomplete="off"
         spellcheck="false"
@@ -141,43 +143,24 @@ function confirm() {
     </label>
 
     <template #footer>
-      <button class="btn" type="button" :disabled="loading" @click="close">
+      <button
+        class="ak-btn is-secondary"
+        type="button"
+        :disabled="loading"
+        @click="close"
+      >
         {{ t("common.cancel") }}
       </button>
       <button
-        class="btn primary"
-        :class="{ 'danger-solid': danger }"
+        class="ak-btn"
+        :class="danger ? 'is-danger' : 'is-primary'"
         type="button"
         :disabled="!canConfirm"
         @click="confirm"
       >
-        <svg
-          v-if="loading"
-          class="icon spin"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-        >
-          <path d="M21 12a9 9 0 1 1-6.2-8.56" />
-        </svg>
+        <Loader2 v-if="loading" class="ak-spin" :size="16" aria-hidden="true" />
         {{ resolvedConfirmLabel }}
       </button>
     </template>
   </Modal>
 </template>
-
-<style scoped>
-/* Destructive confirm keeps the primary weight but the danger hue. */
-.danger-solid {
-  background: var(--danger);
-  border-color: var(--danger);
-  color: #fff;
-}
-
-.danger-solid:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--danger) 85%, #000);
-  border-color: color-mix(in srgb, var(--danger) 85%, #000);
-}
-</style>

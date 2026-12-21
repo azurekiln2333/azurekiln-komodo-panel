@@ -165,7 +165,7 @@ function close() {
         <input
           :id="fieldId"
           v-model="name"
-          class="input"
+          class="ak-input"
           type="text"
           placeholder="server-name"
           autocomplete="off"
@@ -186,7 +186,7 @@ function close() {
           <input
             :id="fieldId"
             v-model="address"
-            class="input mono"
+            class="ak-input is-ak-mono"
             type="text"
             placeholder="12.34.56.78:8120"
             autocomplete="off"
@@ -214,7 +214,7 @@ function close() {
           <input
             :id="fieldId"
             v-model="externalAddress"
-            class="input mono"
+            class="ak-input is-ak-mono"
             type="text"
             placeholder="my.server.int"
             autocomplete="off"
@@ -226,7 +226,7 @@ function close() {
           <input
             :id="fieldId"
             v-model="region"
-            class="input"
+            class="ak-input"
             type="text"
             :placeholder="t('resources.server.region')"
             autocomplete="off"
@@ -248,7 +248,7 @@ function close() {
         />
       </FormField>
 
-      <p v-if="copySource" class="muted small copy-note">
+      <p v-if="copySource" class="ak-muted ak-small copy-note">
         <Copy :size="13" aria-hidden="true" />
         {{ t("resources.sectionTemplate") }}
       </p>
@@ -260,7 +260,7 @@ function close() {
         <template #icon-left>
           <svg
             v-if="pending"
-            class="icon spin"
+            class="ak-icon ak-spin"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -283,7 +283,7 @@ function close() {
   gap: 14px;
 }
 
-.mono {
+.ak-mono {
   font-family: var(--mono);
 }
 

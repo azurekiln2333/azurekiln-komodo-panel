@@ -195,11 +195,11 @@ function hasValues(value: unknown, wanted: unknown): boolean {
       "
       @update:open="open = $event"
     >
-      <label class="field">
-        <span class="hint">{{ t("common.name") }}</span>
+      <label class="ak-field">
+        <span class="ak-hint">{{ t("common.name") }}</span>
         <input
           v-model="name"
-          class="input"
+          class="ak-input"
           type="text"
           :placeholder="placeholder"
           autocomplete="off"

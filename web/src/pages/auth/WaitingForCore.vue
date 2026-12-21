@@ -42,8 +42,8 @@ function retry() {
 </script>
 
 <template>
-  <div class="waiting-screen" role="alert" aria-live="assertive">
-    <div class="waiting-card">
+  <div class="ak-gate" role="alert" aria-live="assertive">
+    <div class="ak-gate-card waiting-card">
       <div class="waiting-top">
         <span class="waiting-emblem" aria-hidden="true">
           <ServerCrash :size="28" />
@@ -58,14 +58,14 @@ function retry() {
         </IconButton>
       </div>
 
-      <span class="eyebrow">{{ t("auth.eyebrow") }}</span>
+      <span class="ak-small ak-muted">{{ t("auth.eyebrow") }}</span>
       <h1 class="waiting-title">{{ t("auth.waitingForCoreTitle") }}</h1>
-      <p class="waiting-hint">{{ t("auth.waitingForCoreHint") }}</p>
+      <p class="waiting-hint ak-muted">{{ t("auth.waitingForCoreHint") }}</p>
 
-      <p v-if="failures > 0" class="waiting-attempt">
+      <p v-if="failures > 0" class="waiting-attempt ak-faint ak-small">
         {{ t("auth.waitingForCoreAttempt", { count: failures }) }}
       </p>
-      <p v-if="error" class="alert danger" role="alert">{{ error }}</p>
+      <p v-if="error" class="ak-alert is-danger waiting-error" role="alert">{{ error }}</p>
 
       <Button
         variant="primary"
@@ -81,26 +81,10 @@ function retry() {
 </template>
 
 <style scoped>
-.waiting-screen {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: var(--bg);
-  padding: 24px;
-}
-
 .waiting-card {
-  width: min(420px, 100%);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg, 16px);
-  padding: 32px 28px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   align-items: center;
   text-align: center;
+  gap: 12px;
 }
 
 .waiting-top {
@@ -113,11 +97,11 @@ function retry() {
 .waiting-emblem {
   width: 56px;
   height: 56px;
-  border-radius: 16px;
+  border-radius: var(--ak-radius-lg);
   display: grid;
   place-items: center;
-  background: var(--warn-weak);
-  color: var(--warn);
+  background: var(--ak-warning-soft);
+  color: var(--ak-warning);
 }
 
 .waiting-title {
@@ -127,18 +111,15 @@ function retry() {
 
 .waiting-hint {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--ak-fs-sm);
   line-height: 1.6;
 }
 
 .waiting-attempt {
   margin: 0;
-  color: var(--faint);
-  font-size: 0.8rem;
 }
 
-.alert.danger {
+.waiting-error {
   width: 100%;
   text-align: left;
   margin: 0;

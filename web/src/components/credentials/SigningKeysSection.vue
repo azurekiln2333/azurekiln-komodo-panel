@@ -399,7 +399,7 @@ const canUseBrowserPair = computed(() => {
               variant="ghost"
             />
           </span>
-          <span class="small muted">{{ publicKeyExcerpt(String(row.public_key ?? '')) }}</span>
+          <span class="ak-small ak-muted">{{ publicKeyExcerpt(String(row.public_key ?? '')) }}</span>
         </template>
         <template #cell-name="{ row }">{{ row.name || "—" }}</template>
         <template #cell-enabled="{ row }">
@@ -474,7 +474,7 @@ const canUseBrowserPair = computed(() => {
           <input
             :id="id"
             v-model="name"
-            class="input"
+            class="ak-input"
             type="text"
             :placeholder="t('credentials.namePlaceholder')"
             :aria-invalid="!!nameError"
@@ -484,7 +484,7 @@ const canUseBrowserPair = computed(() => {
         <FormField v-slot="{ id }" :label="t('credentials.expiry')">
           <select
             :id="id"
-            class="select"
+            class="ak-select"
             :value="expires === null ? 'null' : String(expires)"
             @change="expires = selectedDays(($event.target as HTMLSelectElement).value)"
           >
@@ -513,7 +513,7 @@ const canUseBrowserPair = computed(() => {
           <textarea
             :id="id"
             v-model="publicKey"
-            class="textarea mono"
+            class="ak-textarea is-mono"
             rows="3"
             :placeholder="t('credentials.publicKeyPlaceholder')"
             :aria-invalid="!!publicKeyError"
@@ -521,15 +521,15 @@ const canUseBrowserPair = computed(() => {
           ></textarea>
         </FormField>
 
-        <p class="field-hint mono">{{ t("credentials.publicKeyFileHint") }}</p>
+        <p class="field-hint ak-mono">{{ t("credentials.publicKeyFileHint") }}</p>
 
         <div v-if="newPair" class="enroll-row">
           <Switch v-model="enrolled" :label="t('credentials.postQuantumSwitch')" />
           <p class="field-hint">{{ t("credentials.postQuantumSwitchHint") }}</p>
-          <p v-if="!canUseBrowserPair" class="alert warn">
+          <p v-if="!canUseBrowserPair" class="ak-alert is-warning">
             {{ t("credentials.postQuantumBrowserError") }}
           </p>
-          <p v-if="pairError" class="alert danger" role="alert">{{ pairError }}</p>
+          <p v-if="pairError" class="ak-alert is-danger" role="alert">{{ pairError }}</p>
         </div>
 
         <div class="modal-actions">
@@ -549,7 +549,7 @@ const canUseBrowserPair = computed(() => {
       </form>
 
       <div v-else class="created-key">
-        <p class="muted">
+        <p class="ak-muted">
           {{ privateKey ? t('credentials.privateKeyOnlyOnce') : t('credentials.publicKeyStored') }}
         </p>
         <FormField v-if="privateKey" :label="t('credentials.privateKey')">
@@ -564,7 +564,7 @@ const canUseBrowserPair = computed(() => {
               size="sm"
             />
           </div>
-          <pre class="snippet mono">{{ clientSnippet }}</pre>
+          <pre class="snippet ak-mono">{{ clientSnippet }}</pre>
         </div>
         <div class="modal-actions">
           <Button primary @click="closeCreate">{{ t("common.done") }}</Button>
@@ -581,13 +581,13 @@ const canUseBrowserPair = computed(() => {
     >
       <form class="credential-form" @submit.prevent="saveEdit">
         <FormField v-slot="{ id }" :label="t('credentials.name')" :error="editNameError">
-          <input :id="id" v-model="editName" class="input" type="text" />
+          <input :id="id" v-model="editName" class="ak-input" type="text" />
         </FormField>
 
         <FormField v-slot="{ id }" :label="t('credentials.expiry')">
           <select
             :id="id"
-            class="select"
+            class="ak-select"
             :value="editExpires === null ? 'null' : String(editExpires)"
             @change="editExpires = selectedDays(($event.target as HTMLSelectElement).value)"
           >
@@ -723,8 +723,8 @@ const canUseBrowserPair = computed(() => {
   background: var(--panel);
 }
 
-.textarea.mono,
-.snippet.mono {
+.textarea.ak-mono,
+.snippet.ak-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 </style>

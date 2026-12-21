@@ -293,7 +293,7 @@ const tableProps = computed<Record<string, unknown>>(() => {
           <p v-if="descriptionComponent" class="rp-desc">
             <component :is="descriptionComponent" />
           </p>
-          <p v-else class="rp-desc muted small">
+          <p v-else class="rp-desc ak-muted ak-small">
             {{ t("resources.title") }} · {{ typeLabel }}
           </p>
         </div>
@@ -312,7 +312,7 @@ const tableProps = computed<Record<string, unknown>>(() => {
       <label class="rp-search">
         <Search :size="14" aria-hidden="true" />
         <input
-          class="input sm"
+          class="ak-input is-sm"
           type="search"
           :value="search"
           :placeholder="t('resources.searchPlaceholder', { type: typeLabel })"
@@ -356,13 +356,13 @@ const tableProps = computed<Record<string, unknown>>(() => {
       <component :is="tableComponent" v-if="tableComponent" v-bind="tableProps" />
 
       <div v-else class="rp-empty">
-        <p class="muted">{{ t("resources.empty", { type: typeLabel }) }}</p>
-        <p class="muted small">{{ t("resources.emptyHint", { type: typeLabel }) }}</p>
+        <p class="ak-muted">{{ t("resources.empty", { type: typeLabel }) }}</p>
+        <p class="ak-muted ak-small">{{ t("resources.emptyHint", { type: typeLabel }) }}</p>
       </div>
     </div>
 
     <div class="rp-foot">
-      <span class="muted small">
+      <span class="ak-muted ak-small">
         {{ t("resources.count", { count: resources.length, type: typeLabel }) }}
       </span>
       <span class="rp-spacer" />
@@ -379,7 +379,7 @@ const tableProps = computed<Record<string, unknown>>(() => {
       :tags="tags"
     />
 
-    <span class="sr-only">{{ listPath }}</span>
+    <span class="ak-sr-only">{{ listPath }}</span>
   </PageFrame>
 </template>
 

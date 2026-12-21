@@ -156,14 +156,14 @@ useSetTitle(() =>
 <template>
   <PageFrame>
     <template #breadcrumbs>
-      <nav class="stack-service__crumbs small">
+      <nav class="stack-service__crumbs ak-small">
         <RouterLink to="/stacks">{{ t("nav.stacks") }}</RouterLink>
         <span aria-hidden="true">/</span>
         <RouterLink :to="`/stacks/${encodeURIComponent(stackId)}`">
           {{ stack.data.value?.name ?? stackId }}
         </RouterLink>
         <span aria-hidden="true">/</span>
-        <span class="muted">{{ serviceName }}</span>
+        <span class="ak-muted">{{ serviceName }}</span>
       </nav>
     </template>
 
@@ -193,27 +193,27 @@ useSetTitle(() =>
 
             <template #badges>
               <Pill :tone="tone">{{ stateText }}</Pill>
-              <span v-if="statusText" class="small muted">{{ statusText }}</span>
+              <span v-if="statusText" class="ak-small ak-muted">{{ statusText }}</span>
             </template>
 
             <template #subtitle>
               <span class="stack-service__meta">
                 <RouterLink
                   v-if="isSwarm && swarmId"
-                  class="small"
+                  class="ak-small"
                   :to="`/swarms/${encodeURIComponent(swarmId)}`"
                 >
                   {{ t("stacks.header.swarm") }}: {{ swarmId }}
                 </RouterLink>
                 <RouterLink
                   v-else-if="serverId"
-                  class="small"
+                  class="ak-small"
                   :to="`/servers/${encodeURIComponent(serverId)}`"
                 >
                   {{ t("stacks.header.server") }}: {{ serverId }}
                 </RouterLink>
-                <span v-if="imageText" class="mono small muted">{{ imageText }}</span>
-                <span v-if="ports.length" class="mono small muted">
+                <span v-if="imageText" class="ak-mono ak-small ak-muted">{{ imageText }}</span>
+                <span v-if="ports.length" class="ak-mono ak-small ak-muted">
                   {{ ports.join(", ") }}
                 </span>
               </span>
@@ -263,7 +263,7 @@ useSetTitle(() =>
 
     <RouterLink
       v-if="stack.data.value?.name"
-      class="stack-service__back small"
+      class="stack-service__back ak-small"
       :to="`/stacks/${encodeURIComponent(stackId)}`"
     >
       {{ t("stacks.service.backToStack", { name: stack.data.value?.name }) }}

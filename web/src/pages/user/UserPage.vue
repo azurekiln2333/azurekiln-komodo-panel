@@ -144,8 +144,8 @@ function askToggleAdmin() {
 
 <template>
   <div class="user-page">
-    <div v-if="notFound" class="alert danger">{{ t("users.notFound") }}</div>
-    <div v-else-if="!isAdminUser" class="alert danger">{{ t("users.adminOnly") }}</div>
+    <div v-if="notFound" class="ak-alert is-danger">{{ t("users.notFound") }}</div>
+    <div v-else-if="!isAdminUser" class="ak-alert is-danger">{{ t("users.adminOnly") }}</div>
 
     <template v-else-if="user">
       <UserHeader :user="user">
@@ -154,13 +154,13 @@ function askToggleAdmin() {
         </template>
       </UserHeader>
 
-      <div v-if="workload" class="alert info workload-notice">
+      <div v-if="workload" class="ak-alert is-info workload-notice">
         <div>
           <p>{{ t("users.workloadNotice") }}</p>
           <RouterLink v-if="me?.super_admin" :to="`/settings/trusted-issuers/${workload.issuer_id}`" class="hover-underline">
             <b>{{ t("users.manageTrustedIssuer") }}</b>
           </RouterLink>
-          <p v-else class="muted">{{ t("users.superAdminOnly") }}</p>
+          <p v-else class="ak-muted">{{ t("users.superAdminOnly") }}</p>
         </div>
       </div>
 
@@ -196,11 +196,11 @@ function askToggleAdmin() {
 
       <SectionCard v-if="isService" :title="t('users.serviceUserDescription')">
         <div class="user-description-row">
-          <p class="muted">{{ serviceDescription || t('users.noDescription') }}</p>
+          <p class="ak-muted">{{ serviceDescription || t('users.noDescription') }}</p>
           <Button variant="secondary" @click="descriptionOpen = true">{{ t("common.edit") }}</Button>
         </div>
         <div v-if="descriptionOpen" class="user-description-edit">
-          <textarea v-model="descriptionValue" class="input" rows="3" />
+          <textarea v-model="descriptionValue" class="ak-input" rows="3" />
           <div class="user-description-actions">
             <Button variant="secondary" @click="descriptionOpen = false">{{ t("common.cancel") }}</Button>
             <Button primary :loading="updateDescription.isPending.value" @click="saveDescription">{{ t("common.save") }}</Button>
@@ -229,7 +229,7 @@ function askToggleAdmin() {
           </template>
         </DataTable>
         <div v-if="!workload && availableGroups.length" class="user-add-group">
-          <select class="select" @change="onSelectGroupAdd">
+          <select class="ak-select" @change="onSelectGroupAdd">
             <option value="">{{ t("users.addToGroup") }}</option>
             <option v-for="g in availableGroups" :key="oidOf(g)" :value="oidOf(g)">{{ g.name }}</option>
           </select>

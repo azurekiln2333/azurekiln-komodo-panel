@@ -56,7 +56,7 @@ async function confirm() {
     <Button variant="danger" :disabled="busy" @click="open = true">
       <template #icon-left>
         <svg
-          class="icon"
+          class="ak-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

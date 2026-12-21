@@ -126,7 +126,7 @@ function humanize(text: string): string {
     <slot />
 
     <button
-      class="btn sm ghost"
+      class="ak-btn is-sm is-ghost"
       type="button"
       :disabled="!hasFilters"
       :aria-label="t('filters.reset')"

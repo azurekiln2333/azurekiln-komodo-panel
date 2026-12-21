@@ -133,13 +133,13 @@ function stackIdOf(service: Types.StackService): string {
       <span class="toolbar-spacer" />
       <button
         v-if="isFetching"
-        class="btn sm ghost"
+        class="ak-btn is-sm is-ghost"
         type="button"
         disabled
       >
         {{ t("common.refreshing") }}
       </button>
-      <button class="btn sm ghost" type="button" @click="refetch">
+      <button class="ak-btn is-sm is-ghost" type="button" @click="refetch">
         {{ t("common.refresh") }}
       </button>
       <ListPagination
@@ -150,7 +150,7 @@ function stackIdOf(service: Types.StackService): string {
       />
     </div>
 
-    <p v-if="errorText" class="alert danger" role="alert">{{ errorText }}</p>
+    <p v-if="errorText" class="ak-alert is-danger" role="alert">{{ errorText }}</p>
 
     <DataTable
       :columns="columns"
@@ -176,7 +176,7 @@ function stackIdOf(service: Types.StackService): string {
         >
           {{ (row as unknown as Types.StackService).stack_name ?? (row as unknown as Types.StackService).stack_id }}
         </RouterLink>
-        <span v-else class="muted">—</span>
+        <span v-else class="ak-muted">—</span>
       </template>
 
       <template #cell-state="{ row }">
@@ -187,7 +187,7 @@ function stackIdOf(service: Types.StackService): string {
       </template>
 
       <template #cell-mode="{ row }">
-        <span class="pill sm">
+        <span class="ak-badge sm">
           {{
             isSwarm(row as unknown as Types.StackService)
               ? tf("stackServices.modeSwarm", "Swarm")
@@ -197,14 +197,14 @@ function stackIdOf(service: Types.StackService): string {
       </template>
 
       <template #cell-image="{ row }">
-        <span class="mono small">
+        <span class="ak-mono ak-small">
           {{ (row as unknown as Types.StackService).image || "—" }}
         </span>
       </template>
 
       <template #cell-open="{ row }">
         <RouterLink
-          class="btn sm btn-link"
+          class="ak-btn is-sm btn-link"
           :to="stackServiceLink(stackIdOf(row as unknown as Types.StackService), (row as unknown as Types.StackService).service)"
         >
           {{ tf("stackServices.open", "Open service") }}

@@ -171,12 +171,12 @@ defineExpose({ getEditor: () => editor });
 </script>
 
 <template>
-  <div class="monaco-frame" :style="{ height: `${clampHeight()}px` }">
-    <div ref="container" class="monaco-host" />
+  <div class="ak-editor-frame" :style="{ height: `${clampHeight()}px` }">
+    <div ref="container" class="ak-editor-host" />
 
-    <div v-if="loading" class="monaco-loading" role="status">
+    <div v-if="loading" class="ak-editor-loading" role="status">
       <svg
-        class="icon icon-20 spin"
+        class="icon ak-icon ak-spin"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -189,11 +189,11 @@ defineExpose({ getEditor: () => editor });
       {{ t("common.loading") }}
     </div>
 
-    <div v-else-if="failed" class="monaco-loading">
+    <div v-else-if="failed" class="ak-editor-loading">
       <span>{{ t("common.editorFailed") }}</span>
     </div>
 
-    <div v-if="$slots.overlay" class="copy-slot">
+    <div v-if="$slots.overlay" class="ak-editor-copy">
       <slot name="overlay" />
     </div>
   </div>

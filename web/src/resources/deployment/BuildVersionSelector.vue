@@ -120,7 +120,7 @@ function selectVersion(version: Version) {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-8, 8px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--ak-shadow-pop);
 }
 .build-version__search {
   margin-bottom: 4px;

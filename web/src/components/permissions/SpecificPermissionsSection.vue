@@ -107,7 +107,7 @@ function setSpecific(permission: Types.Permission, specific: Types.SpecificPermi
   <SectionCard :title="t('permissions.specificTitle')">
     <div class="settings-toolbar">
       <SearchInput v-model="search" :placeholder="t('common.search')" />
-      <select v-model="resourceType" class="select">
+      <select v-model="resourceType" class="ak-select">
         <option value="">{{ t("permissions.allResourceTypes") }}</option>
         <option v-for="type in RESOURCE_TYPES" :key="type" :value="type">{{ type }}</option>
       </select>

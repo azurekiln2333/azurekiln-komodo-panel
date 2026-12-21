@@ -60,8 +60,8 @@ function open() {
     <div class="update-row-main">
       <div class="update-row-left">
         <span class="update-row-op">{{ fmtUpperCamelcase(props.update.operation) }}</span>
-        <span v-if="hasVersion" class="pill sm">{{ fmtVersion(props.update.version) }}</span>
-        <span v-if="props.update.no_op" class="muted small">{{ t("updates.noOp") }}</span>
+        <span v-if="hasVersion" class="ak-badge sm">{{ fmtVersion(props.update.version) }}</span>
+        <span v-if="props.update.no_op" class="ak-muted ak-small">{{ t("updates.noOp") }}</span>
       </div>
       <div class="update-row-right">
         <UpdateStatusBadge
@@ -70,7 +70,7 @@ function open() {
           :no-op="props.update.no_op"
           hide-dot
         />
-        <span class="muted small update-row-date">{{ fmtDate(new Date(props.update.start_ts)) }}</span>
+        <span class="ak-muted ak-small update-row-date">{{ fmtDate(new Date(props.update.start_ts)) }}</span>
       </div>
     </div>
 
@@ -84,12 +84,12 @@ function open() {
         <ResourceIcon :type="props.update.target.type" :size="14" />
         <span>{{ props.update.target.type }} · {{ props.update.target.id }}</span>
       </RouterLink>
-      <span v-else class="update-row-target muted">
+      <span v-else class="update-row-target ak-muted">
         <ResourceIcon type="System" :size="14" />
         <span>{{ t("updates.operatorSystem") }}</span>
       </span>
 
-      <span v-if="props.showOperator" class="muted small update-row-operator">
+      <span v-if="props.showOperator" class="ak-muted ak-small update-row-operator">
         {{ props.update.username || props.update.operator }}
       </span>
     </div>
@@ -158,7 +158,7 @@ function open() {
   white-space: nowrap;
 }
 .update-row-target:hover { text-decoration: underline; }
-.update-row-target.muted { color: var(--muted); }
+.update-row-target.ak-muted { color: var(--muted); }
 .update-row-operator { white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

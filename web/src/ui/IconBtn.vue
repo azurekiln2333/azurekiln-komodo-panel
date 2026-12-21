@@ -7,8 +7,8 @@
  * resolved name is `label ?? ariaLabel ?? title`, and an icon button that
  * ends up with none of the three is a caller bug, not a silent skip.
  *
- * `variant="ghost"` renders the frameless topbar/login treatment so callers
- * can reuse the same primitive instead of falling back to a plain `<button>`.
+ * Styling comes from `@azurekiln/webui`: `.ak-icon-btn` with `is-active`,
+ * `is-danger`, `is-sm` modifiers.
  */
 import { computed } from "vue";
 
@@ -47,11 +47,11 @@ const accessibleName = computed(
 const tooltip = computed(() => props.title ?? props.label);
 
 const classes = computed(() => [
-  "icon-btn",
-  props.variant === "ghost" ? "ghost" : "",
-  props.active ? "active" : "",
-  props.danger ? "danger" : "",
-  props.size === "sm" ? "icon-sm" : props.size === "lg" ? "icon-lg" : "",
+  "ak-icon-btn",
+  props.variant === "ghost" ? "is-ghost" : "",
+  props.active ? "is-active" : "",
+  props.danger ? "is-danger" : "",
+  props.size === "sm" ? "is-sm" : props.size === "lg" ? "is-lg" : "",
 ]);
 </script>
 
@@ -70,31 +70,20 @@ const classes = computed(() => [
 </template>
 
 <style scoped>
-.icon-sm {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-}
-
-.icon-lg {
-  width: 34px;
-  height: 34px;
-}
-
 /* Ghost keeps the hit area but drops the frame until hover/focus. */
-.ghost {
+.is-ghost {
   border-color: transparent;
   background: transparent;
-  color: var(--muted);
+  color: var(--ak-muted, var(--muted));
 }
 
-.ghost:hover:not(:disabled) {
-  background: var(--hover);
-  color: var(--text);
+.is-ghost:hover:not(:disabled) {
+  background: var(--ak-hover, var(--hover));
+  color: var(--ak-text, var(--text));
 }
 
-.ghost.active {
-  background: var(--accent-fixed);
-  color: var(--accent-text);
+.is-ghost.is-active {
+  background: var(--ak-accent-soft, var(--accent-fixed));
+  color: var(--ak-accent, var(--accent-text));
 }
 </style>

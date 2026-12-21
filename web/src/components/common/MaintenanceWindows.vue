@@ -64,7 +64,7 @@ function daysValue(window: MaintenanceWindow): string {
 
 <template>
   <div class="maintenance-windows">
-    <p class="hint">{{ t("maintenance.hint") }}</p>
+    <p class="ak-hint">{{ t("maintenance.hint") }}</p>
 
     <div
       v-for="(window, index) in windows"
@@ -75,7 +75,7 @@ function daysValue(window: MaintenanceWindow): string {
         <template #default="{ id }">
           <input
             :id="id"
-            class="input"
+            class="ak-input"
             type="text"
             :value="window.name"
             :disabled="disabled"
@@ -92,7 +92,7 @@ function daysValue(window: MaintenanceWindow): string {
         <template #default="{ id }">
           <input
             :id="id"
-            class="input mono"
+            class="ak-input ak-mono"
             type="text"
             :value="daysValue(window)"
             :disabled="disabled"
@@ -106,7 +106,7 @@ function daysValue(window: MaintenanceWindow): string {
         <template #default="{ id }">
           <input
             :id="id"
-            class="input mono"
+            class="ak-input ak-mono"
             type="number"
             min="0"
             max="23"
@@ -121,7 +121,7 @@ function daysValue(window: MaintenanceWindow): string {
         <template #default="{ id }">
           <input
             :id="id"
-            class="input mono"
+            class="ak-input ak-mono"
             type="number"
             min="0"
             max="59"
@@ -133,7 +133,7 @@ function daysValue(window: MaintenanceWindow): string {
       </FormField>
 
       <button
-        class="icon-btn danger maintenance-remove"
+        class="ak-icon-btn is-danger maintenance-remove"
         type="button"
         :aria-label="t('common.remove')"
         :title="t('common.remove')"
@@ -154,7 +154,7 @@ function daysValue(window: MaintenanceWindow): string {
       </button>
     </div>
 
-    <button class="btn sm add-row" type="button" :disabled="disabled" @click="add">
+    <button class="ak-btn is-sm add-row" type="button" :disabled="disabled" @click="add">
       {{ t("maintenance.add") }}
     </button>
   </div>
