@@ -166,11 +166,8 @@ function setJwt(jwt: string) {
   LOGIN_TOKENS.add_and_change(jwt);
 }
 
-/**
- * Redeem a `?token=` of the url (an OIDC / SSO callback, or a hand off
- * from another app) for a session token, and drop it from the url so a
- * reload doesn't replay it.
- */
+// App setup and the login page share the same one-time exchange.
+let redeemInFlight: Promise<boolean> | undefined;
 export async function redeemTokenIfPresent(): Promise<boolean> {
   const params = new URLSearchParams(window.location.search);
   const token = params.get("token");
@@ -178,30 +175,33 @@ export async function redeemTokenIfPresent(): Promise<boolean> {
     if (!jwtRedeemReady.value) jwtRedeemReady.value = true;
     return false;
   }
+  if (redeemInFlight) return redeemInFlight;
+  redeemInFlight = exchangeToken(token, params).finally(() => {
+    redeemInFlight = undefined;
+  });
+  return redeemInFlight;
+}
+
+async function exchangeToken(
+  token: string,
+  params: URLSearchParams,
+): Promise<boolean> {
   try {
     const response = await authClient().login("ExchangeForJwt", { token });
     setJwt(response.jwt);
-    params.delete("token");
-    const query = params.toString();
-    const url =
-      window.location.pathname + (query ? `?${query}` : "") + window.location.hash;
-    window.history.replaceState({}, "", url);
     authError.value = undefined;
     return true;
   } catch (error) {
     authError.value =
       (error as { result?: { error?: string } })?.result?.error ??
       "The token could not be redeemed.";
-    params.delete("token");
-    const query = params.toString();
-    window.history.replaceState(
-      {},
-      "",
-      window.location.pathname + (query ? `?${query}` : ""),
-    );
     return false;
   } finally {
     jwtRedeemReady.value = true;
+    params.delete("token");
+    const query = params.toString();
+    const url = window.location.pathname + (query ? `?${query}` : "") + window.location.hash;
+    window.history.replaceState(window.history.state, "", url);
   }
 }
 

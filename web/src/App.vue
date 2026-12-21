@@ -25,7 +25,7 @@
  */
 
 <script setup lang="ts">
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { RouterView, useRoute, useRouter } from "vue-router";
 
 import BootScreen from "@/pages/auth/BootScreen.vue";
@@ -35,7 +35,7 @@ import UserDisabledPage from "@/pages/auth/UserDisabledPage.vue";
 import WaitingForCore from "@/pages/auth/WaitingForCore.vue";
 import ToastStack from "@/ui/ToastStack.vue";
 
-import { useAuthState } from "@/lib/auth-state.ts";
+import { backtoPath, useAuthState } from "@/lib/auth-state.ts";
 import { useI18n } from "@/i18n";
 import {
   isRefusedToken,
@@ -60,7 +60,26 @@ const { startSocketManager } = useWebsocket();
 startSocketManager();
 
 // ---- auth state -------------------------------------------------------------
-const { jwtRedeemReady, passkeyPending, totpPending } = useAuthState();
+const { jwtRedeemReady, passkeyPending, totpPending, redeemTokenIfPresent } =
+  useAuthState();
+
+// Initial navigation can restore the original URL after a fast exchange.
+// Update the route as well as history before using it as a return path.
+const routerNavigable = ref(false);
+async function prepareRoute() {
+  try {
+    await Promise.all([router.isReady(), redeemTokenIfPresent()]);
+    if ("token" in route.query) {
+      const { token: _token, ...query } = route.query;
+      await router.replace({ path: route.path, query, hash: route.hash });
+    }
+  } catch (error) {
+    console.error("[boot] initial navigation failed", error);
+  } finally {
+    routerNavigable.value = true;
+  }
+}
+void prepareRoute();
 
 /** A second factor (passkey / TOTP) is pending: `LoginPage` handles it. */
 const secondFactorPending = computed(
@@ -81,12 +100,31 @@ const awaitingFirstAnswer = computed(() => {
   return !bootResolved.value;
 });
 
-const showBoot = computed(() => !jwtRedeemReady.value || awaitingFirstAnswer.value);
-
 const tokenRefused = computed(() => isRefusedToken(error.value));
 
 /** Signed out: no sendable token, or Core refused the one we had. */
 const signedOut = computed(() => !sendableJwt(jwt.value) || tokenRefused.value);
+
+// Redirects wait for authentication, never for their own loading screen.
+const authSettling = computed(
+  () =>
+    !jwtRedeemReady.value ||
+    awaitingFirstAnswer.value ||
+    secondFactorPending.value,
+);
+
+const awaitingLoginRedirect = computed(
+  () => !secondFactorPending.value && signedOut.value && !isLoginRoute.value,
+);
+
+const showBoot = computed(
+  () =>
+    !routerNavigable.value ||
+    !jwtRedeemReady.value ||
+    awaitingFirstAnswer.value ||
+    awaitingLoginRedirect.value ||
+    (isLoginRoute.value && !signedOut.value && !authSettling.value),
+);
 
 const showLogin = computed(() => {
   if (showBoot.value) return false;
@@ -133,14 +171,22 @@ const showDisabled = computed(
 );
 
 const showConsole = computed(
-  () => !showBoot.value && !showLogin.value && !showWaiting.value && !showDisabled.value,
+  () =>
+    !showBoot.value &&
+    !showLogin.value &&
+    !showWaiting.value &&
+    !showDisabled.value &&
+    // Never mount the console for a signed out session: the router may
+    // still be on a console route for a tick before it reaches `/login`.
+    !signedOut.value &&
+    Boolean(user.value),
 );
 
 /** Navigate to the login page after a sign out, remembering the target. */
 watch(
-  [showBoot, signedOut, isLoginRoute, secondFactorPending],
-  ([booting, out, onLoginRoute, pending]) => {
-    if (booting || pending) return;
+  [routerNavigable, authSettling, signedOut, isLoginRoute, () => route.fullPath],
+  ([navigable, settling, out, onLoginRoute]) => {
+    if (!navigable || settling) return;
     if (!out || onLoginRoute) return;
     const backto = route.fullPath;
     void router.replace(
@@ -152,12 +198,13 @@ watch(
 
 /** Signed in while on the login page: go to the requested page. */
 watch(
-  [showBoot, signedOut, isLoginRoute, secondFactorPending],
-  ([booting, out, onLoginRoute, pending]) => {
-    if (booting || pending || out || !onLoginRoute) return;
-    const backto = typeof route.query.backto === "string" ? route.query.backto : "/";
-    void router.replace(backto.startsWith("/") ? backto : "/");
+  [routerNavigable, authSettling, signedOut, isLoginRoute, () => route.fullPath],
+  ([navigable, settling, out, onLoginRoute]) => {
+    if (!navigable || settling || out || !onLoginRoute) return;
+    const backto = backtoPath();
+    void router.replace(router.resolve(backto).name === "login" ? "/" : backto);
   },
+  { immediate: true },
 );
 
 /** Called by `LoginPage` after a successful login. */
