@@ -67,9 +67,11 @@ const json = computed(() => {
 }
 .inspect-request__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 4px 12px;
+  min-width: 0;
 }
 .inspect-request__head h3 {
   margin: 0;
@@ -80,14 +82,12 @@ const json = computed(() => {
 .inspect-request__api {
   font-size: 0.78rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .inspect-request__loading {
   margin: 0;
   padding: 20px;
   color: var(--muted);
   font-size: 0.9rem;
-}
-.ak-mono {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
 }
 </style>

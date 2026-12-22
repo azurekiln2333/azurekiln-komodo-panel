@@ -188,7 +188,7 @@ const isDisabled = computed(() => props.disabled || !canExecute.value || !props.
 }
 .update-node__label {
   padding: 2px 8px;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--text-2);
   background: var(--panel-2);

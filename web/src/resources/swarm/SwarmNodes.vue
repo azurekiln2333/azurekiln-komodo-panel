@@ -238,7 +238,7 @@ const columns = computed<SwarmTableColumn<SwarmNodeListItem>[]>(() => [
 }
 .swarm-node-label {
   padding: 1px 6px;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-family: var(--mono);
   font-size: 0.75rem;
   color: var(--text-2);
   background: var(--panel-2);
@@ -246,7 +246,7 @@ const columns = computed<SwarmTableColumn<SwarmNodeListItem>[]>(() => [
   border-radius: var(--radius-4, 4px);
 }
 .ak-mono {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-family: var(--mono);
   font-size: 0.86em;
 }
 .ak-muted {

@@ -88,17 +88,21 @@ const rows = computed(() => [
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .join-commands__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .join-commands__header p {
   margin: 0;
+  flex: 1 1 220px;
+  min-width: 0;
   font-size: 0.9rem;
 }
 
@@ -116,19 +120,21 @@ const rows = computed(() => [
 
 .join-commands__command {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
   min-width: 0;
 }
 
 .join-commands__code {
-  flex: 1 1 auto;
+  flex: 1 1 220px;
   min-width: 0;
+  max-width: 100%;
   padding: 8px 12px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-family: var(--mono);
   font-size: 0.82rem;
   background: var(--panel-2);
   border: 1px solid var(--border);

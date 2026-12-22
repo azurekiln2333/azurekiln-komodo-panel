@@ -53,7 +53,9 @@ const canInspect = computed(() => permissions.value.specificInspect);
 <style scoped>
 .join-modal__footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: 8px;
   margin-top: 16px;
 }
 </style>
