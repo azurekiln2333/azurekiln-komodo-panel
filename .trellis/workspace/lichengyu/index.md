@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 1
-- **Last Active**: 2026-12-19
+- **Total Sessions**: 2
+- **Last Active**: 2026-12-23
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~51 | Active |
+| `journal-1.md` | ~84 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 2 | 2026-12-23 | Repair panel layout, spacing and editors | `c03a087`, `67b3790`, `5ebf173`, `ae06bff` | `main` |
 | 1 | 2026-12-19 | Deliver standalone AzureKiln Komodo Panel v1 (100% API, tri-lingual, slim Alpine 3.23) | `44b8bf2`, `cf143ba`, `c3ab57d`, `54035c0`, `e33b8a7`, `df0b551` | `main` |
 <!-- @@@/auto:session-history -->
 

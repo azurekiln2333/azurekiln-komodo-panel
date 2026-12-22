@@ -49,3 +49,36 @@ Delivered full standalone Node 24 + Vue 3 + TypeScript Komodo management panel o
 ### Next Steps
 
 - Optionally create/push a GitHub remote repository if user requests remote hosting
+
+
+## Session 2: Repair panel layout, spacing and editors
+<!-- trellis-session: v=2 fp=a4df34ba796cb68a -->
+
+**Date**: 2026-12-23
+**Task**: Repair panel layout, spacing and editors
+**Branch**: `main`
+
+### Summary
+
+Repaired layout, resource names, repeated controls, code editors and the save bar across all pages; merged in PR #6.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `c03a087` | Merge pull request #6 from azurekiln2333/fix/ui-layout-spacing-names |
+| `67b3790` | fix(ui): repair resource headers, icons, spacing and repeated controls |
+| `5ebf173` | fix(editor): load every code editor with its own model and workers |
+| `ae06bff` | fix(ui): keep the sticky save bar inside the viewport |
+
+### Testing
+
+- [OK] Typecheck, audits, build, 47 server and 192 frontend tests, browser checks at 1400 and 320
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Pull the new image on the production host
