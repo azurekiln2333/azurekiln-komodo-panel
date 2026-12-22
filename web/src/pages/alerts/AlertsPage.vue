@@ -43,7 +43,7 @@ const query = computed<Types.ListAlerts["query"]>(() => ({
   resolved: onlyOpen.value ? false : undefined,
 }));
 
-const alerts = useRead("ListAlerts", { query: query.value, page: page.value }, { placeholderData: "keepPrevious" }).data;
+const alerts = useRead("ListAlerts", () => ({ query: query.value, page: page.value }), { placeholderData: "keepPrevious" }).data;
 
 const typeValues = computed(() => alertTypesOf(type.value));
 const rows = computed(() => alerts.value?.alerts ?? []);
