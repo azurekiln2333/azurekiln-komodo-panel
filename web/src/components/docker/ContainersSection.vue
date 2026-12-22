@@ -77,7 +77,7 @@ const sort = ref<DataTableSort | null>(null);
 
 const columns = computed<DataTableColumn[]>(() => [
   { key: "name", label: t("common.name"), sortable: true },
-  { key: "state", label: t("docker.state"), sortable: true, width: "140px" },
+  { key: "state", label: t("docker.state"), sortable: true, width: "200px" },
   { key: "image", label: t("docker.image"), sortable: true },
   { key: "ports", label: t("docker.ports"), width: "220px" },
 ]);
@@ -98,7 +98,7 @@ function containerAt(row: Record<string, unknown>) {
         @click="shown = !shown"
       >
         <svg
-          class="icon"
+          class="ak-icon"
           :style="{ transform: shown ? 'rotate(90deg)' : 'none' }"
           viewBox="0 0 24 24"
           fill="none"
@@ -137,6 +137,7 @@ function containerAt(row: Record<string, unknown>) {
 
     <DataTable
       v-if="shown"
+      class="containers-table"
       v-model:sort="sort"
       :columns="columns"
       :rows="rows"
@@ -246,5 +247,12 @@ function containerAt(row: Record<string, unknown>) {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+.containers-table :deep(.ak-table) {
+  min-width: 720px;
+}
+
+.containers-table :deep(.ak-table td) {
+  white-space: nowrap;
 }
 </style>

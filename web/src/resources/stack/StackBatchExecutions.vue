@@ -49,10 +49,14 @@ interface BatchAction {
   danger?: boolean;
 }
 
-const props = defineProps<{
-  /** The names of the selected Stacks (Core batch calls take names). */
-  selected: string[];
-}>();
+const props = withDefaults(
+  defineProps<{
+    /** The names of the selected Stacks (Core batch calls take names). */
+    selected?: string[];
+  }>(),
+  /** The list page mounts this bar before any row is ticked. */
+  { selected: () => [] },
+);
 
 const { t } = useI18n();
 const invalidate = useInvalidate();

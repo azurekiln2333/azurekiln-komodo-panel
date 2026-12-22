@@ -106,7 +106,7 @@ function add() {
           @click="remove(index)"
         >
           <svg
-            class="icon"
+            class="ak-icon ak-icon-sm"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -126,7 +126,7 @@ function add() {
         @click="add"
       >
         <svg
-          class="icon"
+          class="ak-icon ak-icon-sm"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

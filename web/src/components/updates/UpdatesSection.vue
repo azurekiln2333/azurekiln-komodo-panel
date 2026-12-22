@@ -20,9 +20,11 @@ const props = withDefaults(
     max?: number;
     /** Include the attached Build's runs (Deployment pages). */
     buildId?: string;
+    /** Show who ran each operation (inner tabs keep the operator line). */
+    showOperator?: boolean;
     open?: boolean;
   }>(),
-  { max: 10, open: false },
+  { max: 10, open: false, showOperator: false },
 );
 
 const emit = defineEmits<{
@@ -75,6 +77,7 @@ const showAllLink = computed(() =>
       :max="props.max"
       :show-all-link="showAllLink"
       :show-target="false"
+      :show-operator="props.showOperator"
       @open="emit('open', $event)"
     />
   </SectionCard>

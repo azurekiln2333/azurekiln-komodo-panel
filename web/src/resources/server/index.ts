@@ -107,6 +107,10 @@ export const ServerComponents = {
   State: ServerStateBadge,
   ResourcePageHeader: ServerHeader,
   Config: ServerTabs,
+
+  /** Own Config/Alerts/Updates tabs; ResourcePage skips its outer body tabs. */
+  ownsBodyTabs: true,
+
   Info: {
     ServerVersion,
     PublicIp: ServerInfoPublicIp,

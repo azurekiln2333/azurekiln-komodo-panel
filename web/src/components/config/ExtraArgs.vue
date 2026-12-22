@@ -134,7 +134,7 @@ function addSuggestion(suggestion: string) {
           @click="removeAt(index)"
         >
           <svg
-            class="icon"
+            class="ak-icon ak-icon-sm"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -151,7 +151,7 @@ function addSuggestion(suggestion: string) {
     <div v-if="!disabled" class="extra-args__actions">
       <button class="ak-btn is-sm add-arg-btn" type="button" @click="add">
         <svg
-          class="icon"
+          class="ak-icon ak-icon-sm"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -210,6 +210,12 @@ function addSuggestion(suggestion: string) {
   align-items: center;
   gap: 6px;
   min-width: 0;
+}
+
+/* The picker and the add button may run past a narrow config column. */
+.add-arg-btn {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .extra-args__row .ak-input {

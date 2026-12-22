@@ -97,7 +97,7 @@ async function copyKey(key: string) {
       @click="toggle"
     >
       <svg
-        class="icon"
+        class="ak-icon ak-icon-sm"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -157,6 +157,11 @@ async function copyKey(key: string) {
   position: relative;
   display: inline-block;
   min-width: 0;
+  max-width: 100%;
+}
+
+.secret-btn {
+  max-width: 100%;
 }
 
 .secret-pop {

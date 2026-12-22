@@ -424,7 +424,22 @@ function entriesOf(value: unknown): Array<[string, Component]> {
 }
 
 const infoEntries = computed(() => entriesOf(components.value?.Info));
-const executionEntries = computed(() => entriesOf(components.value?.Executions));
+const executionsFirst = computed(() => !!components.value?.executionsFirst);
+const ownsBodyTabs = computed(() => !!components.value?.ownsBodyTabs);
+
+/**
+ * The execution entries, each component rendered once: a bundle that maps
+ * several keys to the same component would otherwise repeat the whole button
+ * group once per key (the Deployment bundle used to list six).
+ */
+const executionEntries = computed<Array<[string, Component]>>(() => {
+  const seen = new Set<unknown>();
+  return entriesOf(components.value?.Executions).filter(([, entry]) => {
+    if (seen.has(entry)) return false;
+    seen.add(entry);
+    return true;
+  });
+});
 
 const pageHeader = computed(() => components.value?.ResourcePageHeader);
 const stateComponent = computed(() => components.value?.State);
@@ -550,6 +565,21 @@ const crumbs = computed(() => [
       </div>
     </div>
 
+    <!-- Some types (Stack) put the execution buttons above everything else. -->
+    <SectionCard
+      v-if="executionsFirst && canExecute && executionEntries.length"
+      :title="t('common.actions')"
+    >
+      <div class="rp-executions">
+        <component
+          :is="entry"
+          v-for="[key, entry] in executionEntries"
+          :key="key"
+          :id="id"
+        />
+      </div>
+    </SectionCard>
+
     <!-- Meta: name / description / tags, through Rename<Type> and
          UpdateResourceMeta. -->
     <SectionCard :title="t('resources.tabInfo')">
@@ -606,7 +636,9 @@ const crumbs = computed(() => [
 
         <div class="rp-meta-row rp-meta-row--stacked">
           <span class="rp-meta-label">{{ t("resources.sectionTags") }}</span>
-          <TagList :tag-ids="tags" removable class="rp-meta-tags" />
+          <!-- With write access the selector is the only tag control: it
+               shows the picked tags and adds / removes them. The read-only
+               chip list is for everyone else. -->
           <TagsSelector
             v-if="canWrite"
             :model-value="tags"
@@ -614,6 +646,14 @@ const crumbs = computed(() => [
             @update:model-value="setTags"
             @create="onCreateTag"
           />
+          <TagList
+            v-else-if="tags.length"
+            :tag-ids="tags"
+            class="rp-meta-tags"
+          />
+          <span v-else class="ak-muted rp-meta-tags">
+            {{ t("common.empty") }}
+          </span>
         </div>
       </div>
     </SectionCard>
@@ -635,7 +675,7 @@ const crumbs = computed(() => [
 
     <!-- The bundle's execution buttons. -->
     <SectionCard
-      v-if="canExecute && executionEntries.length"
+      v-if="!executionsFirst && canExecute && executionEntries.length"
       :title="t('common.actions')"
     >
       <div class="rp-executions">
@@ -648,8 +688,14 @@ const crumbs = computed(() => [
       </div>
     </SectionCard>
 
-    <!-- Body: the type's Config / Tabs, plus Alerts and Updates. -->
-    <Tabs v-model:value="view" :tabs="bodyTabs" :aria-label="typeLabel">
+    <!-- Body: the type's Config / Tabs, plus Alerts and Updates. A bundle
+         whose Config is already its own tab set (`ownsBodyTabs`) skips the
+         outer bar: its own tabs are the body. -->
+    <template v-if="ownsBodyTabs && configComponent">
+      <component :is="configComponent" :id="id" />
+    </template>
+
+    <Tabs v-else v-model:value="view" :tabs="bodyTabs" :aria-label="typeLabel">
       <template #panel-Config>
         <component :is="configComponent" v-if="configComponent" :id="id" />
 
@@ -735,8 +781,20 @@ const crumbs = computed(() => [
   min-width: 0;
 }
 
+/* Label column + content column: every block gets its own line. */
 .rp-meta-row--stacked {
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 12px;
+}
+
+.rp-meta-row--stacked > :not(.rp-meta-label) {
+  grid-column: 2;
+}
+
+.rp-meta-row--stacked > .ak-btn {
+  justify-self: start;
 }
 
 .rp-meta-label {
@@ -780,21 +838,33 @@ const crumbs = computed(() => [
 }
 
 .rp-meta-tags {
-  flex: 0 1 auto;
+  justify-self: start;
 }
 
 .rp-info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 12px;
   min-width: 0;
+}
+
+.rp-info-grid > * {
+  min-width: 0;
+}
+
+/* Small badges (state, update available) size to their content; components
+ * that need the full row (e.g. `.stack-header`) span it explicitly. */
+.rp-info-grid > .ak-badge {
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
 }
 
 .rp-executions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -803,5 +873,15 @@ const crumbs = computed(() => [
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 20px 0;
+}
+
+@media (max-width: 640px) {
+  .rp-meta-row--stacked {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rp-meta-row--stacked > :not(.rp-meta-label) {
+    grid-column: 1;
+  }
 }
 </style>

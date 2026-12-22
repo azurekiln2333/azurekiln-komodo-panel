@@ -116,6 +116,9 @@ export const RepoComponents = {
   Table: RepoTable,
   State: RepoState,
   Config: RepoTabs,
+
+  /** Own Config/Alerts/Updates tabs; ResourcePage skips its outer body tabs. */
+  ownsBodyTabs: true,
   Executions: RepoExecutions,
   RefreshCache: RefreshRepoCache,
   Info: RepoInfo,

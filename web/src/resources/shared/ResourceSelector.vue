@@ -151,7 +151,7 @@ watch(open, (next) => {
     <div class="resource-selector-field">
       <button
         type="button"
-        class="ak-btn btn-link resource-selector-btn"
+        class="ak-link resource-selector-btn"
         :disabled="disabled"
         :aria-expanded="open"
         :title="selected ? t('common.clear') : undefined"
@@ -219,8 +219,15 @@ watch(open, (next) => {
   align-items: center;
   gap: 8px;
   width: 100%;
+  min-height: var(--ak-control-h-btn, 34px);
+  padding: 0 10px;
+  border: 1px solid var(--ak-border-strong);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface);
+  color: var(--ak-ink);
   justify-content: flex-start;
   min-width: 0;
+  text-align: left;
 }
 
 .resource-selector-name {
@@ -229,6 +236,18 @@ watch(open, (next) => {
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: left;
+}
+
+.resource-selector-clear {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--ak-muted);
+  cursor: pointer;
+}
+
+.resource-selector-clear:hover {
+  color: var(--ak-danger);
 }
 
 .resource-selector-pop {

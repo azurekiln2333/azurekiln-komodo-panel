@@ -293,3 +293,12 @@ function go(item: OmniResult) {
     </Transition>
   </Teleport>
 </template>
+
+<style scoped>
+/* One result group inside the omni list. */
+.ak-omni-group-wrap {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+</style>

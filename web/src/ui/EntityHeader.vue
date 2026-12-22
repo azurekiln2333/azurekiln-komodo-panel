@@ -83,7 +83,7 @@ const headingTag = computed(() => `h${props.level}`);
       @click="emit('back')"
     >
       <svg
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -128,7 +128,7 @@ const headingTag = computed(() => `h${props.level}`);
           @click="startRename"
         >
           <svg
-            class="icon"
+            class="ak-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -157,6 +157,7 @@ const headingTag = computed(() => `h${props.level}`);
 <style scoped>
 .entity-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
@@ -174,8 +175,9 @@ const headingTag = computed(() => `h${props.level}`);
   color: var(--ak-primary-text);
 }
 
+/* A real basis: a long action row wraps below instead of squeezing the title. */
 .entity-header-main {
-  flex: 1 1 auto;
+  flex: 1 1 240px;
   min-width: 0;
 }
 
@@ -189,7 +191,19 @@ const headingTag = computed(() => `h${props.level}`);
   font-size: 18px;
   font-weight: 650;
   line-height: 1.35;
-  overflow-wrap: anywhere;
+  /* `break-word`, not `anywhere`: `anywhere` also shrinks the min-content
+     width, which let the badges squeeze the heading down to one letter per
+     line. `break-word` still splits a long unbroken id, but the heading keeps
+     its longest-word width. */
+  overflow-wrap: break-word;
+}
+
+/* The rendered `h1` / `h2` inherits the card title's size and weight
+ * instead of the browser default (2em bold). */
+.entity-header-title :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
 }
 
 .entity-header-sub {
@@ -201,7 +215,8 @@ const headingTag = computed(() => `h${props.level}`);
 }
 
 .entity-header-actions {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  max-width: 100%;
   min-width: 0;
 }
 

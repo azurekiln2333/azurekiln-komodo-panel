@@ -54,3 +54,11 @@ const name = computed(
 <template>
   <span class="resource-name">{{ name }}</span>
 </template>
+
+<style scoped>
+/* Long resource names wrap rather than pushing their row wider. */
+.resource-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+</style>

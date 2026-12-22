@@ -8,6 +8,7 @@
  * the resolved page keeps every alert of the Server visible.
  */
 import { computed } from "vue";
+import { RouterLink } from "vue-router";
 import type { Types } from "@/api/komodo-client";
 import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
@@ -32,6 +33,15 @@ const resolved = computed(() => rows.value.filter((alert) => alert.resolved));
 
 <template>
   <SectionCard :title="t('alerts.title')" :loading="alerts.isPending.value">
+    <template #actions>
+      <RouterLink
+        class="ak-btn is-sm is-ghost"
+        :to="`/alerts?type=Server&id=${props.id}`"
+      >
+        {{ t("common.viewAll") }}
+      </RouterLink>
+    </template>
+
     <EmptyState
       v-if="alerts.data.value && !rows.length"
       :title="t('alerts.noAlerts')"

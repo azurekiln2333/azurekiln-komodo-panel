@@ -11,11 +11,17 @@ import { useBuilder } from "./index";
 
 const props = defineProps<{ id: string }>();
 const { t } = useI18n();
-const builder = useBuilder(props.id);
+/**
+ * `useBuilder` is a synchronous snapshot lookup (`useListItem`), so calling it
+ * once in setup freezes whatever the list cache held at mount: on a cold load
+ * that is `undefined`, and the header then falls back to the raw id forever.
+ * Wrapped in `computed`, the header re-reads the cache when the list lands.
+ */
+const builder = computed(() => useBuilder(props.id));
 
 const serverIds = computed(() =>
-  builder?.info?.builder_type === "Server"
-    ? (builder.info.instance_type ?? "")
+  builder.value?.info?.builder_type === "Server"
+    ? (builder.value.info.instance_type ?? "")
         .split(",")
         .slice(0, 3)
         .map((id: string) => id.trim())

@@ -2,23 +2,25 @@
 /**
  * The Deployment resource page header: name (inline rename), state badge,
  * deploy target (Server / Swarm), image / linked Build + version,
- * update-available badge and the actions cluster.
+ * update-available badge.
+ *
+ * The delete button lives only in `ResourcePage`'s top-right actions card
+ * (with typed-name confirmation via `DeleteDeployment`); do not duplicate
+ * it here.
  *
  * Mirrors the `ResourcePageHeader` + `Info` entries of
  * `komodo-main/ui/src/resources/deployment/index.tsx`.
  */
 import { computed, ref } from "vue";
-import { useRouter } from "vue-router";
 import {
   Image as ImageIcon,
   Server as ServerIcon,
   Sparkles,
-  Trash2,
 } from "@/ui/ak-icons";
 import { useI18n } from "@/i18n";
 import { useInvalidate, usePermissions, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
-import { Button, ConfirmModal, EntityHeader, Pill } from "@/ui";
+import { EntityHeader, Pill } from "@/ui";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import { useFullDeployment } from "@/resources/deployment/use-deployment";
 import { useDeployment } from "@/resources/deployment/use-deployment";
@@ -30,7 +32,6 @@ import { fmtDeploymentImage } from "@/resources/deployment/docker-image";
 const props = defineProps<{ id: string }>();
 
 const { t } = useI18n();
-const router = useRouter();
 const invalidate = useInvalidate();
 
 const deployment = useDeployment(props.id);
@@ -87,18 +88,6 @@ async function onRename(name: string) {
   }
 }
 
-/* ------------------------------ Delete ------------------------------ */
-
-const deleteOpen = ref(false);
-const { mutateAsync: deleteDeployment, isPending: deleting } = useWrite("DeleteDeployment", {
-  onSuccess: () => {
-    toast(t("common.deleted"), "success");
-    invalidate(["ListDeployments"]);
-    void router.push("/deployments");
-  },
-});
-
-const canDelete = computed(() => permissions.value.canWrite);
 </script>
 
 <template>
@@ -132,19 +121,17 @@ const canDelete = computed(() => permissions.value.canWrite);
       </template>
 
       <template #subtitle>
-        <span v-if="imageLabel" class="deploy-header__image">
-          <ImageIcon :size="13" />
-          {{ imageLabel }}
+        <span class="deploy-header__subtitle">
+          <span v-if="imageLabel" class="deploy-header__image">
+            <ImageIcon :size="13" />
+            {{ imageLabel }}
+          </span>
+          <span v-if="info?.status" class="deploy-header__status">{{ info.status }}</span>
         </span>
-        <span v-if="info?.status" class="deploy-header__status">{{ info.status }}</span>
       </template>
 
       <template #actions>
         <DeploymentUpdateAvailable :id="id" />
-        <Button v-if="canDelete" variant="danger" size="sm" :disabled="deleting" @click="deleteOpen = true">
-          <Trash2 :size="14" />
-          {{ t("common.delete") }}
-        </Button>
       </template>
     </EntityHeader>
 
@@ -153,7 +140,7 @@ const canDelete = computed(() => permissions.value.canWrite);
         <span class="deploy-header__label">{{ t("deployment.config.target") }}</span>
         <ResourceLink v-if="info?.swarm_id" type="Swarm" :id="info.swarm_id" />
         <ResourceLink v-else-if="info?.server_id" type="Server" :id="info.server_id" />
-        <span v-else class="muted">{{ t("common.unknown") }}</span>
+        <span v-else class="ak-muted">{{ t("common.unknown") }}</span>
       </div>
 
       <div class="deploy-header__meta-row">
@@ -170,18 +157,6 @@ const canDelete = computed(() => permissions.value.canWrite);
         <span class="deploy-header__value">{{ info.custom_name }}</span>
       </div>
     </div>
-
-    <ConfirmModal
-      v-model:open="deleteOpen"
-      :title="t('common.delete')"
-      :confirm-label="t('common.delete')"
-      :confirm-name="deployment?.name ?? id"
-      danger
-      :loading="deleting"
-      @confirm="deleteDeployment({ id })"
-    >
-      <p>{{ t("resources.common.confirmByName", { name: deployment?.name ?? id }) }}</p>
-    </ConfirmModal>
   </div>
 </template>
 
@@ -196,6 +171,14 @@ const canDelete = computed(() => permissions.value.canWrite);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.deploy-header__subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
 }
 
 .deploy-header__image,

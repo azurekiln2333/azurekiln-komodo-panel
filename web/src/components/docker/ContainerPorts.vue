@@ -101,7 +101,7 @@ const hovered = ref<PortGroup | null>(null);
         @mouseleave="hovered = null"
       >
         <svg
-          class="icon"
+          class="ak-icon ak-icon-sm"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -123,7 +123,7 @@ const hovered = ref<PortGroup | null>(null);
         @mouseleave="hovered = null"
       >
         <svg
-          class="icon"
+          class="ak-icon ak-icon-sm"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -175,14 +175,19 @@ const hovered = ref<PortGroup | null>(null);
   position: relative;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .port-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  max-width: 100%;
   padding: 1px 8px;
+  overflow-wrap: anywhere;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--text-2);

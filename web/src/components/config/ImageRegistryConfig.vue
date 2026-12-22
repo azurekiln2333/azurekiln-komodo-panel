@@ -148,7 +148,7 @@ function update(patch: Partial<ImageRegistryConfigValue>) {
         @click="emit('remove')"
       >
         <svg
-          class="icon"
+          class="ak-icon ak-icon-sm"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

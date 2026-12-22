@@ -115,14 +115,16 @@ export const StackComponents = {
   Info: {
     State: StackState,
     UpdateAvailable: StackUpdateBadge,
-    Header: StackHeader,
   },
 
-  Header: StackHeader,
+  ResourcePageHeader: StackHeader,
 
   New: StackNew,
 
   BatchExecutions: StackBatchExecutions,
+
+  /** The actions card sits right below the page header. */
+  executionsFirst: true,
 
   Executions: {
     DeployStack,
@@ -137,6 +139,9 @@ export const StackComponents = {
   },
 
   Config: StackTabs,
+
+  /** Own Config/Alerts/Updates tabs; ResourcePage skips its outer body tabs. */
+  ownsBodyTabs: true,
 } as unknown as Record<string, unknown>;
 
 export {

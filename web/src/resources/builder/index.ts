@@ -56,8 +56,8 @@ export const BuilderComponents: RequiredResourceComponents<
   Table: BuilderTable,
   Icon: BuilderIcon,
   Config: BuilderConfig,
+  ResourcePageHeader: BuilderHeader,
   Info: {
-    Header: BuilderHeader,
     InstanceType: BuilderInstanceType,
   },
   Executions: {},

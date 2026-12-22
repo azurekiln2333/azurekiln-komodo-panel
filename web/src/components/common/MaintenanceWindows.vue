@@ -141,7 +141,7 @@ function daysValue(window: MaintenanceWindow): string {
         @click="remove(index)"
       >
         <svg
-          class="icon"
+          class="ak-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

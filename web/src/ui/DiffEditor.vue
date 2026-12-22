@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
 
     <div v-if="loading" class="ak-editor-loading" role="status">
       <svg
-        class="icon ak-icon ak-spin"
+        class="ak-icon ak-spin"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

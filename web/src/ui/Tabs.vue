@@ -103,6 +103,17 @@ function select(tab: TabItem) {
 </template>
 
 <style scoped>
+.ak-tabs-root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.ak-tabs-panel {
+  min-width: 0;
+}
+
 .ak-tabs-panel-inner {
   min-width: 0;
 }

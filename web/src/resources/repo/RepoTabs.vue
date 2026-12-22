@@ -18,30 +18,15 @@
     </template>
 
     <template #panel-alerts>
-      <div class="repo-tab-panel">
-        <p class="ak-small ak-muted">{{ t("resources.repo.tabs.alertsDescription") }}</p>
-        <ul v-if="alerts.length" class="repo-tab-list">
-          <li v-for="alert in alerts" :key="alertId(alert)">
-            <RouterLink class="repo-tab-link" :to="`/alerts/${alertId(alert)}`">
-              {{ alert.resolved ? t("alerts.resolved") : t("alerts.open") }} · {{ alertId(alert) }}
-            </RouterLink>
-          </li>
-        </ul>
-        <p v-else class="ak-small ak-muted">{{ t("alerts.noAlerts") }}</p>
-      </div>
+      <AlertList
+        :query="alertsQuery"
+        :show-all-link="alertsLink"
+        large
+      />
     </template>
 
     <template #panel-updates>
-      <div class="repo-tab-panel">
-        <ul v-if="updates.length" class="repo-tab-list">
-          <li v-for="update in updates" :key="update.id">
-            <RouterLink class="repo-tab-link" :to="`/updates/${update.id}`">
-              {{ update.operation }} · {{ update.username || update.operator }}
-            </RouterLink>
-          </li>
-        </ul>
-        <p v-else class="ak-small ak-muted">{{ t("updates.noUpdates") }}</p>
-      </div>
+      <UpdatesSection type="Repo" :id="id" />
     </template>
   </Tabs>
 </template>
@@ -59,12 +44,12 @@
  * Panel content crossfades through `Tabs`' `tab-fade` transition.
  */
 import { computed, ref, watch } from "vue";
-import { RouterLink } from "vue-router";
 import type { Types } from "@/api/komodo-client";
 import { useRead } from "@/lib/hooks";
 import { Tabs, type TabItem } from "@/ui";
 import { tabsViewKey } from "@/lib/tabs";
-import { getUpdateQuery } from "../build/resource-kit";
+import AlertList from "@/components/alerts/AlertList.vue";
+import UpdatesSection from "@/components/updates/UpdatesSection.vue";
 import RepoConfig from "./RepoConfig.vue";
 import RepoResources from "./RepoResources.vue";
 import { useRepoText } from "./repo-text";
@@ -155,56 +140,20 @@ watch(view, (resolved) => {
   }
 });
 
-/** An Alert is keyed by its Mongo `_id`, not by an `id` field. */
-function alertId(alert: Types.Alert): string {
-  return alert._id?.$oid ?? "";
-}
-
-/* Alerts / Updates: the recent entries targeting this Repo. */
-const alertsQuery = useRead(
-  "ListAlerts",
-  { query: { "target.type": "Repo", "target.id": props.id } as never, limit: 10 } as never,
-  { enabled: computed(() => view.value === "alerts") },
-);
-const alerts = computed(
+/** The same alert query + "view all" link the generic resource page uses. */
+const alertsQuery = computed<Types.ListAlerts["query"]>(
   () =>
-    (alertsQuery.data.value as Types.ListAlertsResponse | undefined)?.alerts ?? [],
+    ({
+      "target.type": "Repo",
+      "target.id": props.id,
+    }) as Types.ListAlerts["query"],
 );
 
-const updatesQuery = useRead(
-  "ListUpdates",
-  {
-    query: getUpdateQuery({ type: "Repo", id: props.id }),
-    limit: 10,
-  } as never,
-  { enabled: computed(() => view.value === "updates") },
-);
-const updates = computed(
-  () =>
-    (updatesQuery.data.value as Types.ListUpdatesResponse | undefined)?.updates ?? [],
-);
+const alertsLink = computed(() => `/alerts?type=Repo&id=${props.id}`);
 </script>
 
 <style scoped>
-.repo-tab-panel {
-  display: grid;
-  gap: 8px;
-}
-
-.repo-tab-list {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.repo-tab-link {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.repo-tab-link:hover {
-  text-decoration: underline;
+:deep(.alert-list) {
+  min-width: 0;
 }
 </style>

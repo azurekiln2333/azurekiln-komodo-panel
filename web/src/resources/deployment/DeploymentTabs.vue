@@ -37,8 +37,8 @@ import DeploymentLog from "@/resources/deployment/DeploymentLog.vue";
 import DeploymentInspectSection from "@/resources/deployment/DeploymentInspectSection.vue";
 import DeploymentStatsSection from "@/resources/deployment/DeploymentStatsSection.vue";
 import DeploymentTasks from "@/resources/deployment/DeploymentTasks.vue";
-import DeploymentAlertsTab from "@/resources/deployment/DeploymentAlertsTab.vue";
-import DeploymentUpdatesTab from "@/resources/deployment/DeploymentUpdatesTab.vue";
+import AlertList from "@/components/alerts/AlertList.vue";
+import UpdatesSection from "@/components/updates/UpdatesSection.vue";
 import {
   deploymentIsDownOrUnknown,
   deploymentIsUp,
@@ -167,10 +167,14 @@ const tone = computed(() => deploymentStateIntention(state.value, info.value?.up
         <DeploymentTasks :deployment-id="id" />
       </template>
       <template #panel-Alerts>
-        <DeploymentAlertsTab :deployment-id="id" />
+        <AlertList
+          :query="{ 'target.type': 'Deployment', 'target.id': id }"
+          :show-all-link="`/alerts?type=Deployment&id=${id}`"
+          large
+        />
       </template>
       <template #panel-Updates>
-        <DeploymentUpdatesTab :deployment-id="id" />
+        <UpdatesSection type="Deployment" :id="id" show-operator />
       </template>
     </Tabs>
   </div>

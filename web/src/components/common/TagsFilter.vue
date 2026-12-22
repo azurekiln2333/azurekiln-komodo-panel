@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
         @click="togglePicker"
       >
         <svg
-          class="icon"
+          class="ak-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -229,7 +229,7 @@ onBeforeUnmount(() => {
       @click="clear"
     >
       <svg
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -279,5 +279,37 @@ onBeforeUnmount(() => {
 .tags-picker-empty {
   padding: 12px 8px;
   text-align: center;
+}
+
+/* Chip grid of the picker popover. */
+.tags-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 220px;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.tags-picker-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full, 999px);
+  background: var(--panel-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.tags-picker-option:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 </style>

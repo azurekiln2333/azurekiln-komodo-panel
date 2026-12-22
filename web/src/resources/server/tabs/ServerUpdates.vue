@@ -46,6 +46,15 @@ function statusLabel(status: Types.UpdateStatus): string {
 
 <template>
   <SectionCard :title="t('updates.title')" :loading="updates.isPending.value">
+    <template #actions>
+      <RouterLink
+        class="ak-btn is-sm is-ghost"
+        :to="`/updates?type=Server&id=${props.id}`"
+      >
+        {{ t("common.viewAll") }}
+      </RouterLink>
+    </template>
+
     <EmptyState
       v-if="updates.data.value && !rows.length"
       :title="t('updates.noUpdates')"

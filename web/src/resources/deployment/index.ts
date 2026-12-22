@@ -5,7 +5,7 @@
  * generic resource engine expects, so `/deployments` and `/deployments/:id`
  * render without Deployment-specific page code.
  */
-import { computed, h, type Component, type ComputedRef } from "vue";
+import { computed, defineComponent, h, type Component, type ComputedRef } from "vue";
 import { Rocket } from "@/ui/ak-icons";
 import { Types } from "@/api/komodo-client";
 import type { DeploymentListItem } from "@/api/komodo-client/types";
@@ -33,6 +33,13 @@ import DeploymentStatsSection from "@/resources/deployment/DeploymentStatsSectio
 import DeploymentTasks from "@/resources/deployment/DeploymentTasks.vue";
 
 const { t } = useI18n();
+
+/**
+ * `defineComponent` returns a `Component`, whose union type does not declare
+ * `displayName`; the guard tests key off the `X.displayName` marker, so the
+ * assignment stays and only its target type is widened.
+ */
+type NamedComponent = Component & { displayName?: string };
 
 /** The Deployment `Icon`: a Rocket glyph tinted by the deployment's state. */
 const DeploymentIcon: Component = (props: {
@@ -87,69 +94,88 @@ function useDeploymentSummary(): ComputedRef<
 }
 
 /** The "action state" chip the header shows while an execution runs. */
-const DeploymentActionStateBadge: Component = (props: { id: string }) => {
-  const actionState = useDeploymentActionState(props.id);
-  const labels = computed<string[]>(() => {
-    const state = actionState.data.value;
-    if (!state) return [];
-    const active: string[] = [];
-    if (state.deploying) active.push(t("deployment.executions.deploy"));
-    if (state.pulling) active.push(t("deployment.executions.pullImage"));
-    if (state.updating) active.push(t("deployment.executions.redeploy"));
-    if (state.starting) active.push(t("deployment.executions.start"));
-    if (state.restarting) active.push(t("deployment.executions.restart"));
-    if (state.pausing) active.push(t("deployment.executions.pause"));
-    if (state.unpausing) active.push(t("deployment.executions.unpause"));
-    if (state.stopping) active.push(t("deployment.executions.stop"));
-    if (state.destroying) active.push(t("deployment.executions.destroy"));
-    if (state.renaming) active.push(t("common.saved"));
-    return active;
-  });
-  if (!labels.value.length) return null;
-  return h(
-    "span",
-    { class: "pill warn sm", title: labels.value.join(", ") },
-    labels.value.join(", "),
-  );
-};
+const DeploymentActionStateBadge: NamedComponent = defineComponent({
+  name: "DeploymentActionStateBadge",
+  props: { id: { type: String, required: true } },
+  setup(props) {
+    const actionState = useDeploymentActionState(props.id);
+    const labels = computed<string[]>(() => {
+      const state = actionState.data.value;
+      if (!state) return [];
+      const active: string[] = [];
+      if (state.deploying) active.push(t("deployment.executions.deploy"));
+      if (state.pulling) active.push(t("deployment.executions.pullImage"));
+      if (state.updating) active.push(t("deployment.executions.redeploy"));
+      if (state.starting) active.push(t("deployment.executions.start"));
+      if (state.restarting) active.push(t("deployment.executions.restart"));
+      if (state.pausing) active.push(t("deployment.executions.pause"));
+      if (state.unpausing) active.push(t("deployment.executions.unpause"));
+      if (state.stopping) active.push(t("deployment.executions.stop"));
+      if (state.destroying) active.push(t("deployment.executions.destroy"));
+      if (state.renaming) active.push(t("common.saved"));
+      return active;
+    });
+    return () => {
+      if (!labels.value.length) return null;
+      return h(
+        "span",
+        { class: "pill warn sm", title: labels.value.join(", ") },
+        labels.value.join(", "),
+      );
+    };
+  },
+});
 DeploymentActionStateBadge.displayName = "DeploymentActionStateBadge";
 
 /**
  * `Info.DeployTarget`: the Swarm (preferred) or Server the deployment runs
  * on, matching `komodo-main/ui/src/resources/deployment/index.tsx`.
  */
-const DeploymentDeployTarget: Component = (props: { id: string }) => {
-  const deployment = useDeployment(props.id);
-  const info = deployment.value?.info;
-  if (info?.swarm_id) {
-    return h(ResourceLink, { type: "Swarm", id: info.swarm_id });
-  }
-  if (info?.server_id) {
-    return h(ResourceLink, { type: "Server", id: info.server_id });
-  }
-  return h("span", { class: "muted" }, t("common.unknown"));
-};
+const DeploymentDeployTarget: NamedComponent = defineComponent({
+  name: "DeploymentDeployTarget",
+  props: { id: { type: String, required: true } },
+  setup(props) {
+    const deployment = useDeployment(props.id);
+    return () => {
+      const info = deployment.value?.info;
+      if (info?.swarm_id) {
+        return h(ResourceLink, { type: "Swarm", id: info.swarm_id });
+      }
+      if (info?.server_id) {
+        return h(ResourceLink, { type: "Server", id: info.server_id });
+      }
+      return h("span", { class: "muted" }, t("common.unknown"));
+    };
+  },
+});
 DeploymentDeployTarget.displayName = "DeploymentDeployTarget";
 
 /**
  * `Info.Image`: the linked Build when the deployment builds its image,
  * otherwise the configured image name.
  */
-const DeploymentImage: Component = (props: { id: string }) => {
-  const deployment = useDeployment(props.id);
-  const full = useFullDeployment(props.id);
-  const info = deployment.value?.info;
-  if (info?.build_id) {
-    return h(ResourceLink, { type: "Build", id: info.build_id });
-  }
-  const config = full.value?.config;
-  const configured = config?.image?.type === "Image" ? config.image.params.image : undefined;
-  return h(
-    "span",
-    { class: "deploy-image" },
-    fmtDeploymentImage(info?.image, configured, false) || t("common.na"),
-  );
-};
+const DeploymentImage: NamedComponent = defineComponent({
+  name: "DeploymentImage",
+  props: { id: { type: String, required: true } },
+  setup(props) {
+    const deployment = useDeployment(props.id);
+    const full = useFullDeployment(props.id);
+    return () => {
+      const info = deployment.value?.info;
+      if (info?.build_id) {
+        return h(ResourceLink, { type: "Build", id: info.build_id });
+      }
+      const config = full.value?.config;
+      const configured =
+        config?.image?.type === "Image" ? config.image.params.image : undefined;
+      return h(
+        "span",
+        { class: "deploy-image" },
+        fmtDeploymentImage(info?.image, configured, false) || t("common.na"),
+      );
+    };
+  },
+});
 DeploymentImage.displayName = "DeploymentImage";
 
 export const DeploymentComponents = {
@@ -186,16 +212,13 @@ export const DeploymentComponents = {
     Tasks: DeploymentTasks,
   },
 
-  Executions: {
-    DeployDeployment: DeploymentExecutions,
-    PullDeployment: DeploymentExecutions,
-    RestartDeployment: DeploymentExecutions,
-    PauseUnpauseDeployment: DeploymentExecutions,
-    StartStopDeployment: DeploymentExecutions,
-    DestroyDeployment: DeploymentExecutions,
-  },
+  /** One component renders the whole button group. */
+  Executions: DeploymentExecutions,
 
   Config: DeploymentTabs,
+
+  /** Own Config/Alerts/Updates tabs; ResourcePage skips its outer body tabs. */
+  ownsBodyTabs: true,
 } satisfies RequiredResourceComponents;
 
 export {

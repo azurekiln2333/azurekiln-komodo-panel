@@ -187,7 +187,7 @@ function stackIdOf(service: Types.StackService): string {
       </template>
 
       <template #cell-mode="{ row }">
-        <span class="ak-badge sm">
+        <span class="ak-badge is-sm">
           {{
             isSwarm(row as unknown as Types.StackService)
               ? tf("stackServices.modeSwarm", "Swarm")
@@ -197,14 +197,15 @@ function stackIdOf(service: Types.StackService): string {
       </template>
 
       <template #cell-image="{ row }">
-        <span class="ak-mono ak-small">
+        <span class="ak-mono ak-small docker-image">
           {{ (row as unknown as Types.StackService).image || "—" }}
         </span>
       </template>
 
       <template #cell-open="{ row }">
+        <!-- Link-styled: the shared `.ak-btn` frame is not wanted here. -->
         <RouterLink
-          class="ak-btn is-sm btn-link"
+          class="ak-link"
           :to="stackServiceLink(stackIdOf(row as unknown as Types.StackService), (row as unknown as Types.StackService).service)"
         >
           {{ tf("stackServices.open", "Open service") }}
@@ -237,6 +238,13 @@ function stackIdOf(service: Types.StackService): string {
   color: var(--accent);
   text-decoration: none;
   font-weight: 500;
+}
+
+/* Long `registry/org/image:tag` strings must wrap, not widen the table. */
+.docker-image {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .stack-service-link:hover,

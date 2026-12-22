@@ -77,6 +77,8 @@ export interface RequiredResourceComponents<
   Info: ServerInfoComponents;
   /** The batch / maintenance actions. */
   Executions: ServerExecutionComponents;
+  /** The bundle's `Config` is its own full tab set; the page renders it directly. */
+  ownsBodyTabs?: boolean;
   /** Phantom pins, so an unused type parameter is still visible to readers. */
   __config?: Config;
   __info?: Info;

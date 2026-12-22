@@ -47,7 +47,7 @@ const label = computed(() => {
 
     <svg
       v-if="loading && !name"
-      class="icon ak-icon ak-spin"
+      class="ak-icon ak-spin"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -69,7 +69,7 @@ const label = computed(() => {
       @click.stop="emit('remove')"
     >
       <svg
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -110,7 +110,7 @@ const label = computed(() => {
   background: color-mix(in srgb, currentColor 18%, transparent);
 }
 
-.ak-tag-remove .icon {
+.ak-tag-remove .ak-icon {
   width: 10px;
   height: 10px;
 }

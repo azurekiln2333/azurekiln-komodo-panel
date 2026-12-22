@@ -295,6 +295,21 @@ function cellText(row: Record<string, unknown>, key: string): string {
 </template>
 
 <style scoped>
+.ak-table-check {
+  width: 42px;
+}
+
+/* Sortable headers and wrapped cells keep their shape when the column is
+ * squeezed by a wide table. */
+.ak-table th.is-sortable {
+  white-space: nowrap;
+}
+
+.ak-table td.is-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .hide-on-small {
   display: none;
 }

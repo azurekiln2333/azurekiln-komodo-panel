@@ -86,7 +86,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
       >
         <svg
           v-if="saving"
-          class="icon ak-icon ak-spin"
+          class="ak-icon ak-spin"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -98,7 +98,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
         </svg>
         <svg
           v-else
-          class="icon ak-icon"
+          class="ak-icon"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
