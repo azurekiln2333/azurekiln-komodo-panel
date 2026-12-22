@@ -42,7 +42,7 @@ const filesHidden = computed(() => syncFilesHidden(level.value, specific.value))
 const { view } = useResourceSyncTabsView(() => sync.value, () => filesHidden.value);
 
 const confirmOpen = ref(false);
-const pending = computed(() => isPending.value || !!syncing);
+const pending = computed(() => isPending.value || !!syncing.value);
 
 const executeView = computed(() =>
   sync.value ? syncExecuteView(sync.value, filesHidden.value) : "none",
