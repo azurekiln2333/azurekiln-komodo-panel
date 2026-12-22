@@ -105,7 +105,7 @@ import {
 const props = defineProps<{ id: string }>();
 const t = useResourceT();
 
-const perms = usePermissions({ type: "Build", id: props.id }) as unknown as { canWrite?: boolean };
+const perms = usePermissions({ type: "Build", id: props.id });
 
 const buildResp = useRead(
   "GetBuild",
@@ -121,7 +121,7 @@ const build = computed(
 
 const canEdit = computed(
   () =>
-    !!perms?.canWrite &&
+    !!perms.value.canWrite &&
     (!!build.value?.config?.files_on_host ||
       !!build.value?.config?.repo ||
       !!build.value?.config?.linked_repo),
