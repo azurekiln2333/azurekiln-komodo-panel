@@ -6,6 +6,7 @@ import { useRead, useSetTitle } from "@/lib/hooks";
 import { DataTable, ListPagination, PageFrame, Switch } from "@/ui";
 import { useRoute, useRouter } from "vue-router";
 import AlertLevelBadge from "@/components/alerts/AlertLevelBadge.vue";
+import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import { alertTypesOf, fmtDateWithMinutes, fmtUpperCamelcase, resourceTypeParam } from "@/components/permissions/utils";
 
 const { t } = useI18n();
@@ -78,7 +79,7 @@ const columns = computed(() => [
 ]);
 
 function resourceTargetLabel(row: Types.Alert) {
-  return row.target.type === "System" ? t("alerts.system") : `${row.target.type} · ${row.target.id}`;
+  return row.target.type === "System" ? t("alerts.system") : row.target.id;
 }
 
 const tableRows = computed(
@@ -134,7 +135,17 @@ function alertOf(row: Record<string, unknown>): Types.Alert {
         :row-key="(row: Record<string, unknown>) => alertOf(row)._id?.$oid ?? ''"
         @row-click="(row: Record<string, unknown>) => openAlert(alertOf(row)._id?.$oid ?? '')"
       >
-        <template #cell-resource="{ row }">{{ resourceTargetLabel(alertOf(row)) }}</template>
+        <template #cell-resource="{ row }">
+          <ResourceLink
+            v-if="alertOf(row).target.type !== 'System'"
+            :type="alertOf(row).target.type"
+            :id="alertOf(row).target.id"
+            :icon-size="14"
+            class="alerts-target"
+            @click.stop
+          />
+          <span v-else class="ak-muted">{{ resourceTargetLabel(alertOf(row)) }}</span>
+        </template>
         <template #cell-status="{ row }">
           <span class="ak-badge" :class="row.resolved ? 'is-success' : 'is-danger'">
             {{ row.resolved ? t("alerts.resolved") : t("alerts.open") }}
@@ -149,8 +160,9 @@ function alertOf(row: Record<string, unknown>): Types.Alert {
 </template>
 
 <style scoped>
-.alerts-page { display: grid; gap: 12px; }
-.alerts-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.alerts-page { display: grid; gap: 12px; min-width: 0; }
+.alerts-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .alerts-pagination { margin-left: auto; }
+.alerts-target { min-width: 0; max-width: 100%; }
 .inline-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
 </style>

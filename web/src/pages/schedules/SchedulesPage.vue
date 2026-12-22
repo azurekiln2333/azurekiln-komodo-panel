@@ -190,7 +190,7 @@ function onSort(next: DataTableSort | null) {
 </script>
 
 <template>
-  <PageFrame :title="t('Schedules')" :description="t('See an overview of your scheduled Actions and Procedures.')">
+  <PageFrame :title="t('Schedules')" :subtitle="t('See an overview of your scheduled Actions and Procedures.')">
     <template #icon>
       <CalendarClock :size="20" aria-hidden="true" />
     </template>
@@ -283,6 +283,16 @@ function onSort(next: DataTableSort | null) {
 
 .schedules__toolbar > :deep(.ak-pager-nav) {
   margin-left: auto;
+}
+
+/*
+ * A schedule expression is short but unbreakable in practice (`0 3 * * *`,
+ * `daily at 04:00`). Wrapping it inside a squeezed column produced one or two
+ * characters per line at 320px, so the table keeps the column wide enough and
+ * scrolls in its own card instead.
+ */
+.schedules :deep(table.ak-table) {
+  min-width: 620px;
 }
 
 .schedules__expression {

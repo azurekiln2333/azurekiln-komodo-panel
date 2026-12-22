@@ -377,12 +377,14 @@ onBeforeUnmount(() => {
 .quick-exec {
   display: grid;
   gap: 12px;
+  min-width: 0;
 }
 
 .quick-exec-target {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 10px;
+  min-width: 0;
 }
 
 .quick-exec-hint {
@@ -401,6 +403,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .toolbar-spacer {

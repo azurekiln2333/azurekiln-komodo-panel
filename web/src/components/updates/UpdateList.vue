@@ -103,7 +103,8 @@ const hasNextPage = computed(
   display: grid;
   gap: 0;
   min-width: 0;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: visible;
 }
 .update-list-loading,
 .update-list-empty {

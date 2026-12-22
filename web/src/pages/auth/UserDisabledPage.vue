@@ -60,6 +60,7 @@ function logout() {
 .disabled-title {
   margin: 0;
   font-size: 1.4rem;
+  overflow-wrap: anywhere;
 }
 
 .disabled-hint {

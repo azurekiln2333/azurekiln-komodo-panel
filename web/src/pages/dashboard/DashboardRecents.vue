@@ -264,7 +264,7 @@ const rows = computed<TypeRow[]>(() =>
 
 .dashboard-recents__row {
   display: grid;
-  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
   align-items: start;
   gap: 14px;
   min-width: 0;
@@ -280,8 +280,10 @@ const rows = computed<TypeRow[]>(() =>
 
 .dashboard-recents__list-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
@@ -307,7 +309,9 @@ const rows = computed<TypeRow[]>(() =>
 
 .dashboard-recents__item {
   min-width: 0;
+  max-width: 100%;
   padding: 8px 12px;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--panel);

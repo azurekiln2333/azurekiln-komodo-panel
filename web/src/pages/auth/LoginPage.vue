@@ -644,7 +644,6 @@ watch(view, () => {
 
             <Button
               v-if="localEnabled && providers.length"
-              class="login-passkey"
               variant="ghost"
               block
               :icon="ScanLine"
@@ -893,12 +892,23 @@ watch(view, () => {
   line-height: 1.7;
 }
 
+.login-sso {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.login-sso :deep(svg),
+.login-sso > :deep(span:first-child) {
+  flex: none;
+}
+
 .story-content h1 {
   margin: 0;
   font-size: clamp(26px, 3vw, 38px);
   font-weight: 600;
   line-height: 1.65;
   letter-spacing: -1px;
+  overflow-wrap: anywhere;
 }
 
 .network-art {
@@ -906,6 +916,7 @@ watch(view, () => {
   width: 100%;
   height: 230px;
   margin-top: 32px;
+  overflow: hidden;
 }
 
 .network-art > svg {
@@ -977,6 +988,19 @@ watch(view, () => {
 
 .node-3 {
   top: 168px;
+}
+
+@media (max-width: 400px) {
+  .network-center {
+    width: 76px;
+    padding: 16px 6px;
+  }
+
+  .network-node {
+    width: 104px;
+    padding: 10px 6px;
+    font-size: 11px;
+  }
 }
 
 /* ── Form panel ── */

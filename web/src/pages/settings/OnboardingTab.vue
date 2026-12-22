@@ -187,7 +187,7 @@ function askDelete(key: Types.OnboardingKey) {
           />
         </template>
         <template #cell-expires="{ row }">
-          <span class="ak-badge" :class="expiryBadge(keyOf(row)) === 'expired' ? 'danger' : expiryBadge(keyOf(row)) === 'active' ? 'accent' : ''">
+          <span class="ak-badge" :class="expiryBadge(keyOf(row)) === 'expired' ? 'is-danger' : expiryBadge(keyOf(row)) === 'active' ? 'is-primary' : ''">
             {{ row.expires ? fmtDateWithMinutes(new Date(Number(row.expires))) : t("settings.onboard.never") }}
           </span>
         </template>
@@ -245,6 +245,6 @@ function askDelete(key: Types.OnboardingKey) {
 </template>
 
 <style scoped>
-.settings-tab { display: grid; gap: 12px; }
-.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.settings-tab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 </style>

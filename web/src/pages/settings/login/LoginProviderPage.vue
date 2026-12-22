@@ -334,7 +334,7 @@ function messageOf(e: unknown): string {
 
 <template>
   <PageFrame>
-    <div v-if="!superAdmin" class="guard-note">
+    <div v-if="!superAdmin">
       <EmptyState :title="t('permissions.noPermission')" >
           <template #icon><ShieldCheck :size="24" aria-hidden="true" /></template>
         </EmptyState>
@@ -716,7 +716,7 @@ const ListField = defineComponent({
       const rows = value.map((item, index) =>
         h("li", { class: "list-field-row", key: `${index}-${item}` }, [
           h("input", {
-            class: "input mono",
+            class: "ak-input is-mono",
             value: item,
             disabled: props.disabled,
             onInput: (event: Event) => {
@@ -729,7 +729,7 @@ const ListField = defineComponent({
             "button",
             {
               type: "button",
-              class: "btn ghost sm",
+              class: "ak-icon-btn is-sm",
               disabled: props.disabled,
               onClick: () => {
                 const next = [...value];
@@ -746,7 +746,7 @@ const ListField = defineComponent({
         h("ul", { class: "list-field-list" }, rows),
         h("div", { class: "list-field-add" }, [
           h("input", {
-            class: "input mono",
+            class: "ak-input is-mono",
             placeholder: props.placeholder,
             disabled: props.disabled,
             onKeydown: (event: KeyboardEvent) => {
@@ -763,11 +763,11 @@ const ListField = defineComponent({
             "button",
             {
               type: "button",
-              class: "btn secondary sm",
+              class: "ak-btn is-sm",
               disabled: props.disabled,
               onClick: () => {
                 const add = document.querySelector<HTMLInputElement>(
-                  ".list-field-add .input",
+                  ".list-field-add .ak-input",
                 );
                 const text = add?.value.trim();
                 if (!text) return;
@@ -793,6 +793,7 @@ export default { components: { ListField } };
 .provider-head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 16px;
 }
@@ -817,7 +818,7 @@ export default { components: { ListField } };
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -828,6 +829,16 @@ export default { components: { ListField } };
   gap: 16px;
   padding: 10px 0;
   border-top: 1px solid var(--border);
+  min-width: 0;
+}
+
+.switch-row > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.switch-row > :deep(.ak-switch) {
+  flex: none;
 }
 
 .switch-row:first-of-type {
@@ -853,6 +864,7 @@ export default { components: { ListField } };
 .form-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -885,19 +897,23 @@ export default { components: { ListField } };
 .list-field-row {
   display: flex;
   gap: 6px;
+  min-width: 0;
 }
 
 .list-field-row .ak-input {
   flex: 1;
+  min-width: 0;
 }
 
 .list-field-add {
   display: flex;
   gap: 6px;
+  min-width: 0;
 }
 
 .list-field-add .ak-input {
   flex: 1;
+  min-width: 0;
 }
 
 .field-hint {
@@ -905,9 +921,6 @@ export default { components: { ListField } };
   color: var(--faint);
   font-size: 0.78rem;
   line-height: 1.55;
-}
-
-.mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
 }
 </style>

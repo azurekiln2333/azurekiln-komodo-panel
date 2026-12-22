@@ -15,7 +15,7 @@ import { useRead, useSetTitle } from "@/lib/hooks";
 import { DataTable, ListPagination, PageFrame, SearchPicker, Switch } from "@/ui";
 import { useRoute, useRouter } from "vue-router";
 import UpdateStatusBadge from "@/components/updates/UpdateStatusBadge.vue";
-import ResourceIcon from "@/components/common/ResourceIcon.vue";
+import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import {
   NOT_NO_OP_QUERY,
   RESOURCE_TARGETS,
@@ -24,7 +24,6 @@ import {
   fmtVersion,
   operationsOf,
   resourceTypeParam,
-  usableResourcePath,
   versionIsNone,
 } from "@/components/permissions/utils";
 
@@ -125,15 +124,11 @@ const columns = computed(() => [
 function targetLabel(row: Types.UpdateListItem) {
   return row.target.type === "System"
     ? t("updates.operatorSystem")
-    : `${row.target.type} · ${row.target.id}`;
+    : row.target.id;
 }
 
 function targetLabelOf(row: Record<string, unknown>) {
   return targetLabel(updateOf(row));
-}
-
-function targetPath(row: Types.UpdateListItem) {
-  return `/${usableResourcePath(row.target.type)}/${row.target.id}`;
 }
 
 function hasFilters() {
@@ -214,15 +209,14 @@ function hasFilters() {
           <span class="updates-op">{{ fmtUpperCamelcase(updateOf(row).operation) }}</span>
         </template>
         <template #cell-target="{ row }">
-          <RouterLink
+          <ResourceLink
             v-if="updateOf(row).target.type !== 'System'"
+            :type="updateOf(row).target.type"
+            :id="updateOf(row).target.id"
+            :icon-size="14"
             class="updates-target"
-            :to="targetPath(updateOf(row))"
             @click.stop
-          >
-            <ResourceIcon :type="updateOf(row).target.type" :size="14" />
-            <span>{{ targetLabelOf(row) }}</span>
-          </RouterLink>
+          />
           <span v-else class="ak-muted">{{ targetLabelOf(row) }}</span>
         </template>
         <template #cell-version="{ row }">
@@ -252,14 +246,15 @@ function hasFilters() {
 </template>
 
 <style scoped>
-.updates-page { display: grid; gap: 12px; }
+.updates-page { display: grid; gap: 12px; min-width: 0; }
 .updates-filters {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  min-width: 0;
 }
-.updates-filters :deep(.picker) { width: 190px; }
+.updates-filters :deep(.picker) { width: min(190px, 100%); }
 .updates-pagination { margin-left: auto; }
 .updates-switch {
   display: inline-flex;
@@ -273,8 +268,15 @@ function hasFilters() {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
   color: var(--accent-text);
   text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.updates-target > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .updates-target:hover { text-decoration: underline; }
 </style>

@@ -498,14 +498,14 @@ const granularityModel = computed({
           <article
             v-for="chart in chartCards"
             :key="chart.type"
-            class="chart-card ak-chart-card"
+            class="chart-card"
           >
-            <header class="chart-card-head ak-chart-head">
+            <header class="chart-card-head">
               <h3>
                 <component :is="chart.icon" :size="15" aria-hidden="true" />
                 {{ chart.label }}
               </h3>
-              <span class="chart-unit ak-chart-unit">{{ chart.unit.trim() || "%" }}</span>
+              <span class="chart-unit">{{ chart.unit.trim() || "%" }}</span>
             </header>
 
             <LineChart
@@ -596,6 +596,7 @@ const granularityModel = computed({
   align-items: center;
   gap: 10px;
   min-width: 0;
+  max-width: 100%;
 }
 
 .stats-empty {
@@ -623,6 +624,11 @@ const granularityModel = computed({
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 12px;
   align-items: stretch;
+  min-width: 0;
+}
+
+.stats-summary > * {
+  min-width: 0;
 }
 
 .stats-summary__line {
@@ -643,6 +649,7 @@ const granularityModel = computed({
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
   gap: 12px;
+  min-width: 0;
 }
 
 .chart-card {
@@ -673,6 +680,7 @@ const granularityModel = computed({
   color: var(--text);
   font-size: 13px;
   font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .chart-unit {

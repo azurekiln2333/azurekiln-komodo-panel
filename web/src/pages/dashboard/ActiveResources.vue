@@ -141,7 +141,6 @@ const activeCount = computed(() => entries.value.length);
 <template>
   <SectionCard
     v-if="activeCount > 0"
-    class="dashboard-active"
     :title="t('dashboard.activeResources')"
   >
     <template #icon>

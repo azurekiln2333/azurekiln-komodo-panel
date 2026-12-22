@@ -10,7 +10,6 @@
 import { computed } from "vue";
 import { Types } from "@/api/komodo-client";
 import { useI18n } from "@/i18n";
-import { usableResourcePath } from "@/lib/targets";
 import {
   fmtDate,
   fmtUpperCamelcase,
@@ -18,6 +17,7 @@ import {
   versionIsNone,
 } from "@/components/permissions/utils";
 import ResourceIcon from "@/components/common/ResourceIcon.vue";
+import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import UpdateStatusBadge from "./UpdateStatusBadge.vue";
 
 const props = withDefaults(
@@ -44,11 +44,6 @@ const isSystem = computed(() => props.update.target.type === "System");
 const hasVersion = computed(
   () => !!props.update.version && !versionIsNone(props.update.version),
 );
-const targetPath = computed(() => {
-  const target = props.update.target;
-  if (target.type === "System") return "";
-  return `/${usableResourcePath(target.type)}/${target.id}`;
-});
 
 function open() {
   emit("open", props.update.id);
@@ -60,7 +55,7 @@ function open() {
     <div class="update-row-main">
       <div class="update-row-left">
         <span class="update-row-op">{{ fmtUpperCamelcase(props.update.operation) }}</span>
-        <span v-if="hasVersion" class="ak-badge sm">{{ fmtVersion(props.update.version) }}</span>
+        <span v-if="hasVersion" class="ak-badge">{{ fmtVersion(props.update.version) }}</span>
         <span v-if="props.update.no_op" class="ak-muted ak-small">{{ t("updates.noOp") }}</span>
       </div>
       <div class="update-row-right">
@@ -75,15 +70,14 @@ function open() {
     </div>
 
     <div v-if="props.showTarget || props.showOperator" class="update-row-secondary">
-      <RouterLink
+      <ResourceLink
         v-if="!isSystem"
+        :type="props.update.target.type"
+        :id="props.update.target.id"
+        :icon-size="14"
         class="update-row-target"
-        :to="targetPath"
         @click.stop
-      >
-        <ResourceIcon :type="props.update.target.type" :size="14" />
-        <span>{{ props.update.target.type }} · {{ props.update.target.id }}</span>
-      </RouterLink>
+      />
       <span v-else class="update-row-target ak-muted">
         <ResourceIcon type="System" :size="14" />
         <span>{{ t("updates.operatorSystem") }}</span>
@@ -114,6 +108,7 @@ function open() {
   justify-content: space-between;
   gap: 10px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 .update-row-left {
   display: flex;
@@ -127,12 +122,14 @@ function open() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
 }
 .update-row-right {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  flex: none;
+  flex-wrap: wrap;
 }
 .update-row-date { white-space: nowrap; }
 
@@ -142,20 +139,17 @@ function open() {
   justify-content: space-between;
   gap: 10px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 .update-row-target {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
+  max-width: 100%;
   color: var(--accent-text);
   font-size: 12.5px;
   text-decoration: none;
-}
-.update-row-target span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .update-row-target:hover { text-decoration: underline; }
 .update-row-target.ak-muted { color: var(--muted); }

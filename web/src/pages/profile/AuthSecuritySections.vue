@@ -802,6 +802,16 @@ void _toast;
   gap: 4px;
 }
 
+.totp-codes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ak-border);
+}
+
 .linked-list {
   list-style: none;
   margin: 0 0 12px;

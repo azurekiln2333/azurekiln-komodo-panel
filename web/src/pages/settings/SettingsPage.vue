@@ -69,7 +69,7 @@ function onTabChange(value: string) {
 </script>
 
 <template>
-  <PageFrame :title="t('settings.title')" :description="t('settings.description')">
+  <PageFrame :title="t('settings.title')" :subtitle="t('settings.description')">
     <div class="settings-page">
       <CoreInfoBanner />
 

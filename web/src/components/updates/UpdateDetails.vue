@@ -9,9 +9,9 @@
  * operator, target, start time, duration and the shareable link.
  */
 import { computed } from "vue";
+import { Types } from "@/api/komodo-client";
 import { useI18n } from "@/i18n";
 import { useRead } from "@/lib/hooks";
-import { usableResourcePath } from "@/lib/targets";
 import {
   fmtDateWithMinutes,
   fmtDuration,
@@ -23,6 +23,7 @@ import SectionCard from "@/ui/SectionCard.vue";
 import CopyButton from "@/ui/CopyButton.vue";
 import DiffEditor from "@/ui/DiffEditor.vue";
 import ResourceIcon from "@/components/common/ResourceIcon.vue";
+import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import UpdateLog from "./UpdateLog.vue";
 import UpdateStatusBadge from "./UpdateStatusBadge.vue";
 import { tUpdate } from "./i18n";
@@ -43,11 +44,6 @@ const isSystem = computed(() => update.value?.target.type === "System");
 const hasVersion = computed(
   () => !!update.value?.version && !versionIsNone(update.value.version),
 );
-const targetPath = computed(() => {
-  const target = update.value?.target;
-  if (!target || target.type === "System") return "";
-  return `/${usableResourcePath(target.type)}/${target.id}`;
-});
 const duration = computed(() => {
   const value = update.value;
   if (!value) return "";
@@ -58,6 +54,30 @@ const duration = computed(() => {
 const shareLink = computed(() => {
   if (typeof window === "undefined") return "";
   return `${window.location.origin}/updates/${props.updateId}`;
+});
+/**
+ * Who ran the update: Core's `username`, its `operator` id, or the
+ * `Procedure` / `Github` / `Auto Redeploy` marker it sets for
+ * automatic runs. A raw user id is rendered as a user link; an id
+ * with no known username still reads as a user, not as a bare hash.
+ *
+ * `username` is filled in by Core but is not part of the `GetUpdate`
+ * response type, so it is read through an explicit widening.
+ */
+const operatorUsername = computed(
+  () =>
+    (update.value as (Types.Update & { username?: string }) | undefined)
+      ?.username,
+);
+const operatorLabel = computed(
+  () => operatorUsername.value || update.value?.operator || "",
+);
+const operatorIsUser = computed(() => {
+  const value = update.value;
+  if (!value?.operator) return false;
+  if (operatorUsername.value) return true;
+  // Core sets these three markers instead of a user id.
+  return !["Procedure", "Github", "Auto Redeploy"].includes(value.operator);
 });
 const showDiff = computed(
   () => !!update.value?.prev_toml && !!update.value?.current_toml,
@@ -90,22 +110,28 @@ const logs = computed(() => update.value?.logs ?? []);
       </header>
 
       <div class="update-details-meta">
-        <RouterLink v-if="!isSystem" class="update-details-link" :to="targetPath">
-          <ResourceIcon :type="update.target.type" :size="15" />
-          <span>{{ update.target.type }} · {{ update.target.id }}</span>
-        </RouterLink>
+        <ResourceLink
+          v-if="!isSystem && update.target"
+          :type="update.target.type"
+          :id="update.target.id"
+          :icon-size="15"
+          class="update-details-target"
+        />
         <span v-else class="update-details-system ak-muted">
           <ResourceIcon type="System" :size="15" />
           <span>{{ t("updates.operatorSystem") }}</span>
         </span>
 
         <RouterLink
-          v-if="update.operator"
+          v-if="operatorLabel && operatorIsUser"
           class="update-details-link"
           :to="`/users/${update.operator}`"
         >
-          {{ update.operator }}
+          <span>{{ operatorLabel }}</span>
         </RouterLink>
+        <span v-else-if="operatorLabel" class="ak-muted ak-small">
+          {{ operatorLabel }}
+        </span>
 
         <span class="ak-muted ak-small">{{ fmtDateWithMinutes(new Date(update.start_ts)) }}</span>
         <span class="ak-muted ak-small">
@@ -185,30 +211,36 @@ const logs = computed(() => update.value?.logs ?? []);
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 .update-details-title { display: grid; gap: 4px; min-width: 0; }
-.update-details-title h2 { margin: 0; font-size: 20px; font-weight: 650; }
+.update-details-title h2 { margin: 0; font-size: 20px; font-weight: 650; overflow-wrap: anywhere; }
 .update-details-version { color: var(--muted); font-weight: 500; }
 .update-details-meta {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 .update-details-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
   color: var(--accent-text);
   font-size: 13px;
   text-decoration: none;
 }
+.update-details-link span { overflow-wrap: anywhere; }
 .update-details-link:hover { text-decoration: underline; }
+.update-details-target { min-width: 0; max-width: 100%; color: var(--accent-text); font-size: 13px; }
 .update-details-system { display: inline-flex; align-items: center; gap: 6px; }
-.update-details-logs { display: grid; gap: 12px; }
-.update-details-stage-meta { display: inline-flex; align-items: center; gap: 6px; }
-.update-details-log-body { display: grid; gap: 10px; }
-.update-details-block { display: grid; gap: 4px; }
+.update-details-logs { display: grid; gap: 12px; min-width: 0; }
+.update-details-stage-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.update-details-log-body { display: grid; gap: 10px; min-width: 0; }
+.update-details-block { display: grid; gap: 4px; min-width: 0; }
 .update-details-config {
   margin: 0;
   padding: 10px 12px;

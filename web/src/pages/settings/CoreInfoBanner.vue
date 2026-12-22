@@ -51,7 +51,7 @@ function runConfirmed() {
         <span class="ak-mono core-info-title">{{ coreInfo?.title || "Komodo" }}</span>
         <span class="ak-badge is-primary">{{ t("settings.coreInfo") }}</span>
       </div>
-      <div class="core-info-actions">
+      <div>
         <Button variant="ghost" size="sm" @click="infoOpen = true">
           {{ t("settings.viewCoreInfo") }}
         </Button>
@@ -101,10 +101,10 @@ function runConfirmed() {
 </template>
 
 <style scoped>
-.core-info-banner { display: grid; gap: 12px; padding: 16px; }
-.core-info-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.core-info-title-row { display: flex; align-items: center; gap: 10px; }
-.core-info-title { font-size: 18px; font-weight: 700; }
+.core-info-banner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+.core-info-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.core-info-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
+.core-info-title { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
 .core-info-key { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .core-maintenance { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
 .core-maintenance-title { font-size: 13px; font-weight: 650; color: var(--text-2); }

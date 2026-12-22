@@ -107,12 +107,14 @@ function retry() {
 .waiting-title {
   margin: 0;
   font-size: 1.35rem;
+  overflow-wrap: anywhere;
 }
 
 .waiting-hint {
   margin: 0;
   font-size: var(--ak-fs-sm);
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .waiting-attempt {
@@ -123,5 +125,6 @@ function retry() {
   width: 100%;
   text-align: left;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 </style>

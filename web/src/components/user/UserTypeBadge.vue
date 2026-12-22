@@ -24,11 +24,11 @@ const label = computed(() => {
 const tone = computed(() => {
   switch (props.config?.type) {
     case "Service":
-      return "accent";
+      return "is-primary";
     case "External":
-      return "ok";
+      return "is-success";
     case "Workload":
-      return "warn";
+      return "is-warning";
     default:
       return "";
   }

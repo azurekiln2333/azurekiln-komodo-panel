@@ -517,12 +517,34 @@ function selectedDays(value: string): ExpiryDays {
   font-size: 0.875rem;
 }
 
+.credentials-section {
+  min-width: 0;
+}
+
+.created-key {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
 .credentials-table-wrap {
   overflow-x: auto;
+  max-width: 100%;
+}
+
+/*
+ * Keep the columns readable instead of squeezing them: with seven columns the
+ * name / expiry / CRID cells collapsed to a few characters per line at
+ * 768px. The wrapper scrolls, which is the shape the layout contract asks for.
+ */
+.credentials-table-wrap :deep(table.ak-table) {
+  min-width: 900px;
 }
 
 .row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 

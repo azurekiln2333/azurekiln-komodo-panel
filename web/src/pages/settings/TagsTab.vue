@@ -190,9 +190,9 @@ function askDelete(tag: Types.Tag) {
 </template>
 
 <style scoped>
-.settings-tab { display: grid; gap: 12px; }
-.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.tag-name-cell { display: flex; align-items: center; gap: 8px; }
+.settings-tab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.tag-name-cell { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .tag-color-select { max-width: 220px; }
-.tag-detail-hint { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+.tag-detail-hint { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; min-width: 0; }
 </style>

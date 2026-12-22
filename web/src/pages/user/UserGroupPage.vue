@@ -218,12 +218,14 @@ function toggleBatch(id: string) {
 </template>
 
 <style scoped>
-.user-group-page { display: grid; gap: 16px; }
-.user-group-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px; }
-.user-group-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.user-group-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.user-group-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px; min-width: 0; }
+.user-group-header > div { min-width: 0; }
+.user-group-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.user-group-title-row h2 { overflow-wrap: anywhere; }
 .user-group-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .inline-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
 .user-group-add { max-width: 260px; }
-.batch-user-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.batch-user-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; flex-wrap: wrap; min-width: 0; }
 </style>
