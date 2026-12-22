@@ -32,24 +32,32 @@ const search = ref("");
 </script>
 
 <template>
-  <SwarmServiceTasksSection
-    v-if="swarmId && service"
-    :id="swarmId"
-    :service-id="service.ID"
-    v-model:search="search"
-    :title="t('swarm.tabs.tasks')"
-  />
-  <section v-else class="deployment-tasks__missing">
-    <EmptyState
-      :title="t('deployment.tasks.missing')"
-      :message="
-        swarmId ? t('deployment.tasks.missingService') : t('deployment.tasks.missingSwarm')
-      "
+  <div class="deployment-tasks">
+    <SwarmServiceTasksSection
+      v-if="swarmId && service"
+      :id="swarmId"
+      :service-id="service.ID"
+      v-model:search="search"
+      :title="t('swarm.tabs.tasks')"
     />
-  </section>
+    <section v-else class="deployment-tasks__missing">
+      <EmptyState
+        :title="t('deployment.tasks.missing')"
+        :message="
+          swarmId ? t('deployment.tasks.missingService') : t('deployment.tasks.missingSwarm')
+        "
+      />
+    </section>
+  </div>
 </template>
 
 <style scoped>
+.deployment-tasks {
+  min-width: 0;
+  /* Spans the full row of ResourcePage's .rp-info-grid. */
+  grid-column: 1 / -1;
+}
+
 .deployment-tasks__missing {
   display: flex;
   flex-direction: column;

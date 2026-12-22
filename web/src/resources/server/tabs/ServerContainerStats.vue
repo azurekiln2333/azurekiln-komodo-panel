@@ -96,6 +96,7 @@ const rows = computed<Row[]>(() => {
 <style scoped>
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }

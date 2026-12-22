@@ -30,7 +30,7 @@ const list = computed<Types.Alert[]>(() => alerts.data.value?.alerts ?? []);
 
 <template>
   <div class="deploy-alerts">
-    <p v-if="alerts.isPending.value" class="small muted">{{ t("common.loading") }}</p>
+    <p v-if="alerts.isPending.value" class="ak-small ak-muted">{{ t("common.loading") }}</p>
     <EmptyState
       v-else-if="!list.length"
       :title="t('alerts.noAlerts')"
@@ -53,11 +53,5 @@ const list = computed<Types.Alert[]>(() => alerts.data.value?.alerts ?? []);
 .deploy-alerts__list {
   display: grid;
   gap: 8px;
-}
-.small {
-  font-size: 0.85rem;
-}
-.muted {
-  color: var(--muted);
 }
 </style>

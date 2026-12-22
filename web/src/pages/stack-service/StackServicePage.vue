@@ -80,10 +80,12 @@ const swarmId = computed(
   () =>
     stackItem.value?.info.swarm_id ?? stack.data.value?.config?.swarm_id ?? "",
 );
+const swarmName = computed(() => stackItem.value?.info.swarm_name ?? "");
 const serverId = computed(
   () =>
     stackItem.value?.info.server_id ?? stack.data.value?.config?.server_id ?? "",
 );
+const serverName = computed(() => stackItem.value?.info.server_name ?? "");
 
 const stackUnknown = computed(
   () =>
@@ -178,7 +180,7 @@ useSetTitle(() =>
           <EntityHeader :title="serviceName" :level="1">
             <template #icon>
               <svg
-                class="icon icon-20"
+                class="ak-icon ak-icon-lg"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -203,16 +205,16 @@ useSetTitle(() =>
                   class="ak-small"
                   :to="`/swarms/${encodeURIComponent(swarmId)}`"
                 >
-                  {{ t("stacks.header.swarm") }}: {{ swarmId }}
+                  {{ t("stacks.header.swarm") }}: {{ swarmName || swarmId }}
                 </RouterLink>
                 <RouterLink
                   v-else-if="serverId"
                   class="ak-small"
                   :to="`/servers/${encodeURIComponent(serverId)}`"
                 >
-                  {{ t("stacks.header.server") }}: {{ serverId }}
+                  {{ t("stacks.header.server") }}: {{ serverName || serverId }}
                 </RouterLink>
-                <span v-if="imageText" class="ak-mono ak-small ak-muted">{{ imageText }}</span>
+                <span v-if="imageText" class="ak-mono ak-small ak-muted stack-service__image" :title="imageText">{{ imageText }}</span>
                 <span v-if="ports.length" class="ak-mono ak-small ak-muted">
                   {{ ports.join(", ") }}
                 </span>
@@ -302,6 +304,13 @@ useSetTitle(() =>
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+}
+
+.stack-service__image {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .stack-service__back {

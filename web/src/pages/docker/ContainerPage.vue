@@ -888,7 +888,7 @@ const terminalTarget = computed<Types.TerminalTarget>(() => ({
           >
             <svg
               v-if="deploymentPending"
-              class="icon ak-spin"
+              class="ak-icon ak-spin"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

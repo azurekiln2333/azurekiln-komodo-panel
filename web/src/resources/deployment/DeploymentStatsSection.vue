@@ -88,7 +88,7 @@ function refresh() {
         </Button>
       </header>
 
-      <p v-if="stats.error.value" class="small muted">{{ t("common.unexpectedError") }}</p>
+      <p v-if="stats.error.value" class="ak-small ak-muted">{{ t("common.unexpectedError") }}</p>
 
       <div class="deploy-stats__gauges">
         <StatBar
@@ -121,7 +121,7 @@ function refresh() {
         </article>
       </div>
 
-      <p v-if="!hasData && stats.isPending.value" class="small muted">
+      <p v-if="!hasData && stats.isPending.value" class="ak-small ak-muted">
         {{ t("common.loading") }}
       </p>
     </template>
@@ -134,6 +134,8 @@ function refresh() {
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+  /* Spans the full row of ResourcePage's .rp-info-grid. */
+  grid-column: 1 / -1;
 }
 
 .deploy-stats__bar {
@@ -186,12 +188,5 @@ function refresh() {
   font-weight: 600;
   color: var(--text);
   word-break: break-all;
-}
-
-.small {
-  font-size: 0.85rem;
-}
-.muted {
-  color: var(--muted);
 }
 </style>

@@ -46,10 +46,10 @@ const inspect = useReadRequest(request);
       :title="t('common.unavailable')"
       :description="t('common.noPermissionHint')"
     />
-    <p v-else-if="inspect.isPending.value" class="small muted">
+    <p v-else-if="inspect.isPending.value" class="ak-small ak-muted">
       {{ t("common.loading") }}
     </p>
-    <p v-else-if="inspect.error.value" class="small muted">
+    <p v-else-if="inspect.error.value" class="ak-small ak-muted">
       {{ t("inspect.error") }}
     </p>
     <InspectSection
@@ -65,13 +65,7 @@ const inspect = useReadRequest(request);
   display: grid;
   gap: 10px;
   min-width: 0;
-}
-
-.small {
-  font-size: 0.85rem;
-}
-
-.muted {
-  color: var(--muted);
+  /* Spans the full row of ResourcePage's .rp-info-grid. */
+  grid-column: 1 / -1;
 }
 </style>
