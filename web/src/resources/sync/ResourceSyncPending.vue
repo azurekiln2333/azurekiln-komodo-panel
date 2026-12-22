@@ -80,8 +80,9 @@ function typeLabel(type: Types.DiffData["type"]): string {
 }
 
 function diffIntention(type: Types.DiffData["type"]): string {
-  const resolved = props.view === "Commit" ? reversePendingType(type) : type;
-  return resolved === "Create" ? "Good" : resolved === "Delete" ? "Critical" : "Info";
+  if (type === "Update") return "Info";
+  if (type === "Create") return props.view === "Commit" ? "Critical" : "Good";
+  return props.view === "Commit" ? "Good" : "Critical";
 }
 
 // ---- per-change execution ----
@@ -136,8 +137,8 @@ const deployCount = computed(() => pendingDeploys.value.length);
 </script>
 
 <template>
-  <section class="sync-pending ak-card">
-    <header class="sync-pending__head">
+  <section class="sync-pending ak-config-layout">
+    <header class="sync-pending__head ak-row-between">
       <div class="sync-pending__mode">
         <span class="ak-muted">{{ t("{view} Mode", { view }) }}:</span>
         <span v-if="view === 'Execute'">
@@ -147,7 +148,7 @@ const deployCount = computed(() => pendingDeploys.value.length);
           {{ t("Update resources in the file to match the UI changes.") }}
         </span>
       </div>
-      <div class="sync-pending__actions">
+      <div class="sync-pending__actions ak-row">
         <Button variant="default" size="sm" :loading="refreshPendingLoading" @click="refresh">
           {{ t("Refresh Pending") }}
         </Button>
@@ -169,7 +170,7 @@ const deployCount = computed(() => pendingDeploys.value.length);
     </header>
 
     <!-- Execute view: a delete-pass refusal is shown in place of the button -->
-    <p v-if="view === 'Execute' && executeView === 'refused'" class="sync-pending__refused">
+    <p v-if="view === 'Execute' && executeView === 'refused'" class="sync-pending__refused ak-row">
       <StatusBadge :label="t('Refused')" tone="error" />
       {{
         pendingError ||
@@ -180,20 +181,20 @@ const deployCount = computed(() => pendingDeploys.value.length);
     </p>
 
     <!-- PENDING ERROR -->
-    <div v-if="pendingError" class="sync-pending__error">
+    <div v-if="pendingError" class="sync-pending__error ak-stack-sm">
       <h3>{{ t("Error") }}</h3>
       <pre class="sync-pending__log">{{ pendingError }}</pre>
     </div>
 
     <!-- PENDING DEPLOY ERROR (Execute direction only) -->
-    <div v-if="view === 'Execute' && pendingDeployError" class="sync-pending__error">
+    <div v-if="view === 'Execute' && pendingDeployError" class="sync-pending__error ak-stack-sm">
       <h3>{{ t("Deploy Error") }}</h3>
       <pre class="sync-pending__log">{{ pendingDeployError }}</pre>
     </div>
 
     <!-- PENDING DEPLOYS (Execute direction only) -->
-    <div v-if="view === 'Execute' && deployCount" class="sync-pending__deploys">
-      <h3 class="is-warning">
+    <div v-if="view === 'Execute' && deployCount" class="sync-pending__deploys ak-stack-sm">
+      <h3 class="ak-text-warning">
         {{ t("{count} Resources to Deploy", { count: deployCount }) }}
       </h3>
       <div v-for="deploy in pendingDeploys" :key="deploy.target.type + deploy.target.id" class="sync-pending__deploy">
@@ -217,10 +218,10 @@ const deployCount = computed(() => pendingDeploys.value.length);
     <div
       v-for="update in resourceUpdates"
       :key="update.target.type + update.target.id"
-      class="sync-pending__card"
+      class="sync-pending__card ak-card"
     >
-      <header class="sync-pending__card-head">
-        <div class="sync-pending__card-titles">
+      <header class="sync-pending__card-head ak-row-between">
+        <div class="sync-pending__card-titles ak-row">
           <span class="sync-pending__type" :class="`is-${diffIntention(update.data.type).toLowerCase()}`">
             {{ typeLabel(update.data.type) }}
           </span>
@@ -234,7 +235,7 @@ const deployCount = computed(() => pendingDeploys.value.length);
             :id="update.target.id"
           />
         </div>
-        <div class="sync-pending__card-actions">
+        <div class="sync-pending__card-actions ak-row">
           <template v-if="canExecute && view === 'Execute'">
             <Button
               v-if="update.data.type === 'Delete'"
@@ -285,10 +286,10 @@ const deployCount = computed(() => pendingDeploys.value.length);
     <div
       v-for="(data, index) in variableUpdates"
       :key="`var-${index}`"
-      class="sync-pending__card"
+      class="sync-pending__card ak-card"
     >
-      <header class="sync-pending__card-head">
-        <div class="sync-pending__card-titles">
+      <header class="sync-pending__card-head ak-row-between">
+        <div class="sync-pending__card-titles ak-row">
           <span class="sync-pending__type" :class="`is-${diffIntention(data.type).toLowerCase()}`">
             {{ typeLabel(data.type) }}
           </span>
@@ -322,10 +323,10 @@ const deployCount = computed(() => pendingDeploys.value.length);
     <div
       v-for="(data, index) in userGroupUpdates"
       :key="`group-${index}`"
-      class="sync-pending__card"
+      class="sync-pending__card ak-card"
     >
-      <header class="sync-pending__card-head">
-        <div class="sync-pending__card-titles">
+      <header class="sync-pending__card-head ak-row-between">
+        <div class="sync-pending__card-titles ak-row">
           <span class="sync-pending__type" :class="`is-${diffIntention(data.type).toLowerCase()}`">
             {{ typeLabel(data.type) }}
           </span>
@@ -375,3 +376,132 @@ const deployCount = computed(() => pendingDeploys.value.length);
     </ConfirmModal>
   </section>
 </template>
+
+<style scoped>
+.sync-pending {
+  min-width: 0;
+}
+
+.sync-pending__head {
+  align-items: flex-start;
+  gap: 10px 16px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ak-border);
+}
+
+.sync-pending__mode {
+  flex: 1 1 260px;
+  min-width: 0;
+  color: var(--ak-ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.sync-pending__actions {
+  gap: 8px;
+}
+
+.sync-pending__refused {
+  padding: 10px 14px;
+  border: 1px solid var(--ak-danger-line);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.sync-pending__error,
+.sync-pending__deploys {
+  gap: 8px;
+  min-width: 0;
+}
+
+.sync-pending__error h3,
+.sync-pending__deploys h3 {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sync-pending__deploy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+}
+
+.sync-pending__after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sync-pending__log {
+  margin: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-fs-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sync-pending__card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.sync-pending__card-head {
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.sync-pending__card-actions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sync-pending__card-titles {
+  gap: 8px;
+  min-width: 0;
+}
+
+.sync-pending__type {
+  font-size: var(--ak-fs-small);
+  font-weight: 650;
+}
+
+.sync-pending__type.is-good {
+  color: var(--ak-success);
+}
+
+.sync-pending__type.is-critical {
+  color: var(--ak-danger);
+}
+
+.sync-pending__type.is-info {
+  color: var(--ak-primary-text);
+}
+
+.sync-pending__name {
+  color: var(--ak-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sync-pending__empty {
+  padding: 14px 16px;
+}
+</style>
