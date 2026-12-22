@@ -29,8 +29,8 @@ const infoDisabled = computed(() =>
   syncFilesHidden(permissions.value.level, permissions.value.specific),
 );
 const { view, setView, hideInfo, showExecute, showCommit } = useResourceSyncTabsView(
-  sync.value,
-  infoDisabled.value,
+  () => sync.value,
+  () => infoDisabled.value,
 );
 
 const tabs = computed<TabItem[]>(() => [

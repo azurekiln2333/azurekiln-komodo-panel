@@ -39,7 +39,7 @@ const perms = usePermissions({ type: "ResourceSync", id: props.id });
 const level = computed(() => perms.value.level);
 const specific = computed(() => perms.value.specific);
 const filesHidden = computed(() => syncFilesHidden(level.value, specific.value));
-const { view } = useResourceSyncTabsView(sync.value, filesHidden.value);
+const { view } = useResourceSyncTabsView(() => sync.value, () => filesHidden.value);
 
 const confirmOpen = ref(false);
 const pending = computed(() => isPending.value || !!syncing);

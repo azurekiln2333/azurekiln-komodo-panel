@@ -25,7 +25,7 @@ const { mutateAsync: commit, isPending } = useWrite("CommitSync", {
 const sync = useFullResourceSync(props.id);
 const perms = usePermissions({ type: "ResourceSync", id: props.id });
 const canWrite = computed(() => perms.value.canWrite);
-const { view } = useResourceSyncTabsView(sync.value);
+const { view } = useResourceSyncTabsView(() => sync.value);
 
 const confirmOpen = ref(false);
 
