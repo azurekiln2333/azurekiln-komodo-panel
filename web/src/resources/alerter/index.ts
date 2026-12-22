@@ -5,8 +5,10 @@
  * `enabled` flag, and its only execution is `TestAlerter` (the panel also
  * exposes the custom `SendAlert` from the Alerts page).
  */
-import { h, type Component } from "vue";
+import { computed, defineComponent, h, type Component } from "vue";
 import { useListItem, useRead } from "@/lib/hooks";
+import { useI18n } from "@/i18n";
+import { StatusBadge } from "@/ui";
 import { Types } from "@/api/komodo-client";
 import AlerterTable from "./AlerterTable.vue";
 import AlerterConfig from "./AlerterConfig.vue";
@@ -16,6 +18,15 @@ import AlerterNew from "./AlerterNew.vue";
 import AlerterDescription from "./AlerterDescription";
 import TestAlerter from "./TestAlerter.vue";
 import type { RequiredResourceComponents } from "@/resources/shared/types";
+
+const { t } = useI18n();
+
+/**
+ * `defineComponent` returns a `Component`, whose union type does not declare
+ * `displayName`; the guard tests key off the `X.displayName` marker, so the
+ * assignment stays and only its target type is widened.
+ */
+type NamedComponent = Component & { displayName?: string };
 
 /**
  * The Alerter list item lookup shared by every Alerter component. Items are
@@ -37,15 +48,27 @@ export function useFullAlerter(id: string) {
 }
 
 /** The `enabled` flag of an Alerter, as its state badge. */
-const AlerterState: Component = (props: { id: string }) => {
-  const alerter = useAlerter(props.id);
-  const enabled = !!alerter?.info?.enabled;
-  return h(
-    "span",
-    { class: "status-badge", "data-intent": enabled ? "Good" : "Critical" },
-    enabled ? "Enabled" : "Disabled",
-  );
-};
+const AlerterState: NamedComponent = defineComponent({
+  name: "AlerterState",
+  props: { id: { type: String, required: true } },
+  setup(props) {
+    // `useAlerter` is a synchronous cache lookup: a snapshot in setup would
+    // stay undefined on a cold load and read "Disabled" forever. Wrap it in
+    // computed so the badge re-reads the cache when the list lands.
+    const alerter = computed(() => useAlerter(props.id));
+    return () => {
+      const info = alerter.value?.info;
+      if (!info) {
+        return h(StatusBadge, { label: t("common.loading"), tone: "unknown" });
+      }
+      const enabled = !!info.enabled;
+      return h(StatusBadge, {
+        label: enabled ? t("common.enabled") : t("common.disabled"),
+        tone: enabled ? "running" : "error",
+      });
+    };
+  },
+});
 AlerterState.displayName = "AlerterState";
 
 export const AlerterComponents: RequiredResourceComponents<
@@ -66,7 +89,7 @@ export const AlerterComponents: RequiredResourceComponents<
   Icon: AlerterIcon,
   State: AlerterState,
   Config: AlerterConfig,
-  Info: { Default: AlerterHeader },
+  ResourcePageHeader: AlerterHeader,
   Executions: {
     TestAlerter,
   },

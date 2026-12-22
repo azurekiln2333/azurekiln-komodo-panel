@@ -10,9 +10,15 @@ import { useAlerter } from "./index";
 
 const props = defineProps<{ id: string }>();
 const { t } = useI18n();
-const alerter = useAlerter(props.id);
+/**
+ * `useAlerter` is a synchronous snapshot lookup (`useListItem`), so calling it
+ * once in setup freezes whatever the list cache held at mount: on a cold load
+ * that is `undefined`, and the header then falls back to the raw id forever.
+ * Wrapped in `computed`, the header re-reads the cache when the list lands.
+ */
+const alerter = computed(() => useAlerter(props.id));
 
-const enabled = computed(() => !!alerter?.info?.enabled);
+const enabled = computed(() => !!alerter.value?.info?.enabled);
 </script>
 
 <template>

@@ -77,8 +77,8 @@ function onTabChange(value: string) {
         <template #default>
           <VariablesTab v-if="currentView === 'Variables'" />
           <TagsTab v-else-if="currentView === 'Tags'" />
-          <ResourcesPage v-else-if="currentView === 'Builders'" type="Builder" />
-          <ResourcesPage v-else-if="currentView === 'Alerters'" type="Alerter" />
+          <ResourcesPage v-else-if="currentView === 'Builders'" type="builders" />
+          <ResourcesPage v-else-if="currentView === 'Alerters'" type="alerters" />
           <ProvidersTab v-else-if="currentView === 'Providers'" />
           <UsersTab v-else-if="currentView === 'Users'" />
           <SettingsLoginTab v-else-if="currentView === 'Login'" />

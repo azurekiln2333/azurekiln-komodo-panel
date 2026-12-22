@@ -114,7 +114,7 @@ const buildResp = useRead(
 );
 const build = computed(
   () =>
-    buildResp.data as unknown as
+    buildResp.data.value as unknown as
       | { config?: Types.BuildConfig; info?: Types.BuildInfo; name?: string }
       | undefined,
 );
