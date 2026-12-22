@@ -16,5 +16,12 @@ const lastSync = computed(() => {
 </script>
 
 <template>
-  <span class="sync-last-sync">{{ lastSync }}</span>
+  <span class="sync-last-sync ak-small ak-nowrap">{{ lastSync }}</span>
 </template>
+
+<style scoped>
+.sync-last-sync {
+  color: var(--ak-ink-2);
+  overflow-wrap: anywhere;
+}
+</style>

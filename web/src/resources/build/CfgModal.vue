@@ -19,7 +19,7 @@
             <h2 class="ak-modal-title">{{ title }}</h2>
             <button
               type="button"
-              class="ak-btn is-ghost modal-close"
+              class="ak-btn is-ghost cfg-modal-close"
               @click="close"
             >
               <X :size="14" aria-hidden="true" />
@@ -70,3 +70,14 @@ onBeforeUnmount(() => {
   document.body.classList.remove("ak-modal-open");
 });
 </script>
+
+<style scoped>
+.cfg-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+</style>

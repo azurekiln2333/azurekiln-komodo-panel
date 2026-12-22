@@ -37,15 +37,15 @@ const canCommit = computed(
     :title="t('Commit Preview')"
     @update:open="(value: boolean) => emit('update:open', value)"
   >
-    <div class="sync-preview">
+    <div class="sync-preview ak-stack-sm">
       <p v-if="!preview" class="ak-muted">{{ t("Loading pending changes…") }}</p>
 
-      <p v-else-if="commitView === 'refused'" class="sync-preview__refused">
+      <p v-else-if="commitView === 'refused'" class="sync-preview__refused ak-row">
         <StatusBadge :label="t('Refused')" tone="error" />
         {{ preview.refused }}
       </p>
 
-      <p v-else-if="commitView === 'first'" class="is-info">
+      <p v-else-if="commitView === 'first'" class="ak-text-primary">
         {{ t("First commit: writes the resources it includes") }}
       </p>
 
@@ -69,3 +69,21 @@ const canCommit = computed(
   </Modal>
 </template>
 
+
+<style scoped>
+.sync-preview {
+  min-width: 0;
+}
+
+.sync-preview__refused {
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ak-danger-line);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+  font-size: 13px;
+  line-height: 1.55;
+}
+</style>

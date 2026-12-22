@@ -94,13 +94,13 @@ function onSelect(keys: Array<string | number>) {
       <ResourceLink type="Builder" :id="rowOf(row).id" />
     </template>
     <template #cell-provider="{ row }">
-      <span class="builder-provider">{{ rowOf(row).info?.builder_type }}</span>
+      <span class="ak-nowrap">{{ rowOf(row).info?.builder_type }}</span>
     </template>
     <template #cell-instance_type="{ row }">
       <BuilderInstanceType :id="rowOf(row).id" />
     </template>
     <template #cell-tags="{ row }">
-      <span class="row-tags">
+      <span class="ak-chips">
         <TagBadge
           v-for="tag in rowOf(row).tags ?? []"
           :key="tag"

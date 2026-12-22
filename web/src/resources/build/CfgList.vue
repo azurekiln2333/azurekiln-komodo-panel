@@ -64,3 +64,32 @@ function remove(index: number) {
   emit("remove", index);
 }
 </script>
+
+<style scoped>
+.cfg-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cfg-list-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cfg-list-row .ak-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cfg-list-remove {
+  flex: none;
+}
+
+.cfg-list-add {
+  justify-self: start;
+}
+</style>

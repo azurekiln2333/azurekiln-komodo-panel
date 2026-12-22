@@ -38,3 +38,13 @@ const serverIds = computed(() =>
   </span>
   <span v-else class="ak-muted">—</span>
 </template>
+
+<style scoped>
+.builder-instance-type {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+</style>

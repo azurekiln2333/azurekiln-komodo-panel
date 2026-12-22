@@ -119,11 +119,11 @@ function toggle(row: AlerterResourceRow) {
 </script>
 
 <template>
-  <div class="alerter-resources">
-    <label class="config-item__label">
+  <div class="alerter-resources ak-stack-sm">
+    <label class="ak-config-item-label">
       {{ blacklist ? t("Resource Blacklist") : t("Resource Whitelist") }}
     </label>
-    <div class="alerter-resources__row">
+    <div class="alerter-resources__row ak-row">
       <Button variant="default" @click="open = true">{{ t("Edit Resources") }}</Button>
       <span v-if="resources.length" class="ak-muted">
         {{
@@ -149,7 +149,7 @@ function toggle(row: AlerterResourceRow) {
         @update:sort="sort = $event"
       >
         <template #cell-type="{ row }">
-          <span class="alerter-resources__type">{{ rowOf(row).type }}</span>
+          <span class="alerter-resources__type ak-nowrap">{{ rowOf(row).type }}</span>
         </template>
         <template #cell-name="{ row }">
           <ResourceLink :type="rowOf(row).type as never" :id="rowOf(row).id" />
@@ -165,3 +165,19 @@ function toggle(row: AlerterResourceRow) {
     </Modal>
   </div>
 </template>
+
+<style scoped>
+.alerter-resources {
+  min-width: 0;
+}
+
+.alerter-resources__row {
+  gap: 10px;
+  min-width: 0;
+}
+
+.alerter-resources__type {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+}
+</style>

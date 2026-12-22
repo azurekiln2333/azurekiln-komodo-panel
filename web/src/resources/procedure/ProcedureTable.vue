@@ -18,13 +18,13 @@
       <ProcedureState :id="rowOf(row).id" />
     </template>
     <template #cell-stages="{ value }">
-      <span class="cell-numeric">{{ value ?? "" }}</span>
+      <span class="ak-mono">{{ value ?? "" }}</span>
     </template>
     <template #cell-schedule="{ row }">
-      <span v-if="rowOf(row).info?.next_scheduled_run" class="mono">
+      <span v-if="rowOf(row).info?.next_scheduled_run" class="ak-mono">
         {{ fmtNextRun(rowOf(row).info.next_scheduled_run) }}
       </span>
-      <span v-else class="muted">{{ t("resources.common.notScheduled") }}</span>
+      <span v-else class="ak-muted">{{ t("resources.common.notScheduled") }}</span>
       <ScheduleErrorBadge :error="rowOf(row).info?.schedule_error" />
     </template>
     <template #cell-tags="{ row }">
@@ -121,11 +121,7 @@ function onSort(next: DataTableSort | null) {
 </script>
 
 <style scoped>
-.mono {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
-  font-size: 0.86em;
-}
-.muted {
-  color: var(--muted);
+.procedure-table {
+  min-width: 0;
 }
 </style>

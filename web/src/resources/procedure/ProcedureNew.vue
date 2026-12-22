@@ -4,7 +4,7 @@
   </Button>
 
   <Modal v-model:open="open" :title="`${t('resources.procedure.one')}`" narrow>
-    <div class="procedure-new">
+    <div class="procedure-new ak-stack">
       <label class="ak-label" for="procedure-new-name">
         {{ t("resources.common.name") }}
       </label>
@@ -36,7 +36,7 @@
       <p class="ak-hint">
         {{ t("resources.common.description") }}
       </p>
-      <p v-if="error" class="is-critical">{{ error }}</p>
+      <p v-if="error" class="ak-text-danger ak-small">{{ error }}</p>
     </div>
 
     <template #footer>
@@ -115,3 +115,9 @@ async function create() {
   }
 }
 </script>
+
+<style scoped>
+.procedure-new {
+  min-width: 0;
+}
+</style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="action-config">
+  <div class="action-config ak-config-layout">
     <template v-if="config">
       <CfgShell
         :dirty="dirty"
@@ -18,7 +18,7 @@
             <a
               v-for="api in ['read', 'execute', 'write']"
               :key="api"
-              class="action-docs-link"
+              class="ak-link"
               :href="`https://docs.rs/komodo_client/latest/komodo_client/api/${api}/index.html`"
               target="_blank"
               rel="noreferrer noopener"
@@ -327,3 +327,31 @@ const fileFormatOptions = computed(() =>
   })),
 );
 </script>
+
+<style scoped>
+.action-config {
+  min-width: 0;
+}
+
+.action-file-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: var(--ak-fs-small);
+}
+
+.action-args-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.action-args-toolbar > :deep(*) {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+</style>

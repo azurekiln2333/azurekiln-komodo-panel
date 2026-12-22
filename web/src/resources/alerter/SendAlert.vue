@@ -91,7 +91,7 @@ function toggleAlerter(id: string) {
     </FormField>
 
     <FormField :label="t('Alerters')" :hint="t('Empty sends to every Custom-whitelisted Alerter.')">
-      <div class="send-alert__alerters">
+      <div class="send-alert__alerters ak-chips">
         <Pill
           v-for="alerter in alerters.data.value ?? []"
           :key="alerter.id"
@@ -116,3 +116,11 @@ function toggleAlerter(id: string) {
   </Modal>
 </template>
 
+
+<style scoped>
+.send-alert__alerters {
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+</style>

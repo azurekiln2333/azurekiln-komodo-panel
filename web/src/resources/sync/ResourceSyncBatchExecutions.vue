@@ -103,7 +103,7 @@ async function commitBatch() {
         <b>{{ name }}</b>:
         <template v-if="!previews[name]">{{ t("Loading pending changes…") }}</template>
         <template v-else-if="previews[name]?.refused">
-          <span class="is-critical">{{ previews[name]?.refused }}</span>
+          <span class="ak-text-danger">{{ previews[name]?.refused }}</span>
         </template>
         <template v-else>
           {{ t("{creates} to create", { creates: previews[name]?.creates ?? 0 }) }},
@@ -113,7 +113,7 @@ async function commitBatch() {
         </template>
       </li>
     </ul>
-    <p v-if="refused.length" class="is-critical">
+    <p v-if="refused.length" class="ak-text-danger">
       {{ t("{count} sync(s) cannot be run from the UI", { count: refused.length }) }}
     </p>
     <template #footer>
@@ -128,16 +128,16 @@ async function commitBatch() {
     <ul class="batch-preview">
       <li v-for="name in selected" :key="name">
         <b>{{ name }}</b>:
-        <span v-if="commitViews[name] === 'refused'" class="is-critical">
+        <span v-if="commitViews[name] === 'refused'" class="ak-text-danger">
           {{ t("Core would refuse the commit (not managed, or no '.toml' resource path).") }}
         </span>
         <span v-else-if="commitViews[name] === 'none'" class="ak-muted">
           {{ t("No pending changes") }}
         </span>
-        <span v-else-if="commitViews[name] === 'first'" class="is-info">
+        <span v-else-if="commitViews[name] === 'first'" class="ak-text-primary">
           {{ t("First commit: writes the resources it includes") }}
         </span>
-        <span v-else-if="commitViews[name]" class="is-info">{{ t("Ready to commit") }}</span>
+        <span v-else-if="commitViews[name]" class="ak-text-primary">{{ t("Ready to commit") }}</span>
         <span v-else class="ak-muted">{{ t("Loading pending changes…") }}</span>
       </li>
     </ul>
@@ -150,3 +150,14 @@ async function commitBatch() {
   </Modal>
 </template>
 
+
+<style scoped>
+.batch-preview {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+</style>

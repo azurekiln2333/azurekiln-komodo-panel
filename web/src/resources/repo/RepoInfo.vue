@@ -7,14 +7,14 @@
         <RouterLink
           v-if="serverId"
           class="repo-info__link"
-          :to="`/servers/${serverId}`"
+          :to="`/servers/${encodeURIComponent(serverId)}`"
         >
           {{ serverName || serverId }}
         </RouterLink>
         <RouterLink
           v-if="builderId"
           class="repo-info__link"
-          :to="`/builders/${builderId}`"
+          :to="`/builders/${encodeURIComponent(builderId)}`"
         >
           {{ builderName || builderId }}
         </RouterLink>
@@ -35,9 +35,9 @@
           {{ repoPath || repoLink }}
         </a>
         <span v-else-if="repoPath">{{ repoPath }}</span>
-        <span v-if="branch" class="ak-badge is-sm">
+        <span v-if="branch" class="ak-badge is-sm ak-nowrap">
           <svg
-            class="icon"
+            class="ak-icon"
             viewBox="0 0 24 24"
             width="12"
             height="12"
@@ -160,12 +160,24 @@ const webhookUrl = computed(() => {
   min-width: 0;
 }
 
+.rp-info-grid > .repo-info {
+  grid-column: 1 / -1;
+}
+
 .repo-info__row {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr);
   gap: 10px;
   align-items: center;
   min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  .repo-info__row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 2px;
+  }
 }
 
 .repo-info__label {

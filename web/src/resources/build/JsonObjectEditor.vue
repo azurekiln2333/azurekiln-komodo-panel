@@ -1,12 +1,12 @@
 <template>
-  <div class="json-editor">
+  <div class="json-editor ak-stack-sm">
     <button type="button" class="ak-btn is-ghost" @click="open">
       {{ buttonLabel }}
     </button>
 
     <CfgModal v-model="isOpen" :title="title">
-      <div class="json-editor-body">
-        <p v-if="note" class="cfg-row-desc">{{ note }}</p>
+      <div class="json-editor-body ak-stack-sm">
+        <p v-if="note" class="ak-hint">{{ note }}</p>
         <textarea
           class="ak-textarea json-editor-text"
           :value="text"
@@ -90,3 +90,29 @@ function commit() {
   isOpen.value = false;
 }
 </script>
+
+<style scoped>
+.json-editor {
+  min-width: 0;
+}
+
+.json-editor-body {
+  min-width: 0;
+}
+
+.json-editor-text {
+  width: 100%;
+  min-height: 220px;
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-fs-small);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.json-editor-error {
+  color: var(--ak-danger);
+  font-size: var(--ak-fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+</style>

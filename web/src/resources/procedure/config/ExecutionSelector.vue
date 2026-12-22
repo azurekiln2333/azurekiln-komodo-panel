@@ -53,3 +53,15 @@ function onChange(event: Event) {
   emit("select", next);
 }
 </script>
+
+<style scoped>
+.exec-selector {
+  display: flex;
+  min-width: 0;
+}
+
+.exec-selector .ak-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+</style>

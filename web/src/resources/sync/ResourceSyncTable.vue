@@ -124,7 +124,7 @@ function onSelect(keys: Array<string | number>) {
       <ResourceSyncState :id="rowOf(row).id" />
     </template>
     <template #cell-tags="{ row }">
-      <span class="row-tags">
+      <span class="ak-chips">
         <TagBadge
           v-for="tag in rowOf(row).tags ?? []"
           :key="tag"

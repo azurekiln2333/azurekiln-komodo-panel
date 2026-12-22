@@ -57,3 +57,11 @@ function onChange(event: Event) {
   emit("select", (event.target as HTMLSelectElement).value);
 }
 </script>
+
+<style scoped>
+.res-select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+</style>

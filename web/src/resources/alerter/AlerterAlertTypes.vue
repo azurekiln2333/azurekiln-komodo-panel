@@ -57,7 +57,7 @@ function onSelect(event: Event) {
 
 <template>
   <ConfigItem :label="t('Alert Types')" :description="t('Only send alerts of certain types.')">
-    <div class="alert-types">
+    <div class="alert-types ak-stack-sm">
       <select
         class="ak-select alert-types__select"
         :value="''"
@@ -69,7 +69,7 @@ function onSelect(event: Event) {
         <option v-for="type in available" :key="type" :value="type">{{ label(type) }}</option>
       </select>
 
-      <div class="alert-types__pills">
+      <div class="alert-types__pills ak-chips">
         <Pill
           v-for="type in alertTypes"
           :key="type"
@@ -91,3 +91,21 @@ function onSelect(event: Event) {
     </div>
   </ConfigItem>
 </template>
+
+<style scoped>
+.alert-types {
+  min-width: 0;
+}
+
+.alert-types__select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.alert-types__pills {
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+</style>

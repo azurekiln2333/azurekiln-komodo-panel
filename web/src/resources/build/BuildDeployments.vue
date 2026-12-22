@@ -1,5 +1,5 @@
 <template>
-  <div class="cfg-shell">
+  <div class="ak-config-layout">
     <CfgGroup :label="t('resources.build.deployments.title')" with-border>
       <DataTable
         :columns="columns"

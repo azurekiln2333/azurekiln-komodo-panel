@@ -1,5 +1,5 @@
 <template>
-  <div class="exec-editor">
+  <div class="exec-editor ak-stack-sm">
     <!-- One resource -->
     <template v-if="editorKind === 'resource'">
       <ResSelect
@@ -12,7 +12,7 @@
 
     <!-- Batch pattern + tags -->
     <template v-else-if="editorKind === 'batch'">
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <Button variant="secondary" :disabled="disabled" @click="openJson">
           {{ t("resources.procedure.editor.matchResources", { noun: batchNoun }) }}
         </Button>
@@ -31,7 +31,7 @@
 
     <!-- Stack + services -->
     <template v-else-if="editorKind === 'stack-services'">
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <ResSelect
           type="Stack"
           :selected="(params?.stack as string | undefined) ?? ''"
@@ -57,7 +57,7 @@
 
     <!-- Server + container -->
     <template v-else-if="editorKind === 'container'">
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <ResSelect
           type="Server"
           :selected="(params?.server as string | undefined) ?? ''"
@@ -78,7 +78,7 @@
 
     <!-- Run Stack Service -->
     <template v-else-if="editorKind === 'run-stack-service'">
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <ResSelect
           type="Stack"
           :selected="(params?.stack as string | undefined) ?? ''"
@@ -107,7 +107,7 @@
 
     <!-- SendAlert -->
     <template v-else-if="editorKind === 'send-alert'">
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <select
           class="ak-select exec-editor-level"
           :value="(params?.level as string | undefined) ?? 'Ok'"
@@ -131,7 +131,7 @@
           {{ t("resources.procedure.editor.details") }}
         </Button>
       </div>
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <span class="ak-muted">{{ t("resources.procedure.editor.alerters") }}</span>
         <label
           v-for="alerter in alerterList"
@@ -148,7 +148,7 @@
         </label>
         <span
           v-if="alertersRequired"
-          class="is-critical"
+          class="ak-text-danger ak-small"
         >{{ t("resources.procedure.editor.required") }}</span>
       </div>
     </template>
@@ -190,7 +190,7 @@
 
     <!-- RunAction: action picker + JSON arguments -->
     <template v-else-if="editorKind === 'run-action'">
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <ResSelect
           type="Action"
           :selected="(params?.action as string | undefined) ?? ''"
@@ -208,7 +208,7 @@
 
     <!-- Fallback: JSON params -->
     <template v-else>
-      <div class="exec-editor-row">
+      <div class="exec-editor-row ak-row">
         <code class="exec-editor-pattern">{{ prettyParams }}</code>
         <Button variant="secondary" :disabled="disabled" @click="openJson">
           {{
@@ -240,7 +240,7 @@
         :height="320"
         @update:model-value="(v: string) => { jsonText = v; jsonError = ''; }"
       />
-      <p v-if="jsonError" class="is-critical">{{ jsonError }}</p>
+      <p v-if="jsonError" class="ak-text-danger ak-small">{{ jsonError }}</p>
       <template #footer>
         <Button variant="secondary" @click="jsonOpen = false">
           {{ t("resources.common.cancel") }}
@@ -258,7 +258,7 @@
       wide
     >
       <div class="exec-editor-form">
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.stack") }}</label>
           <ResSelect
             type="Stack"
@@ -267,7 +267,7 @@
             @select="onStackSelect"
           />
         </div>
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.service") }}</label>
           <select
             v-model="stackService"
@@ -279,7 +279,7 @@
             </option>
           </select>
         </div>
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.command") }}</label>
           <textarea
             v-model="commandDraft"
@@ -290,13 +290,13 @@
             :disabled="disabled"
           />
           <p class="ak-hint">{{ t("resources.procedure.editor.commandHelp") }}</p>
-          <p v-if="commandError" class="is-critical">{{ commandError }}</p>
+          <p v-if="commandError" class="ak-text-danger ak-small">{{ commandError }}</p>
           <p v-if="parsedArgs.length" class="ak-hint">
             {{ t("resources.procedure.editor.arguments") }}
             <code v-for="(arg, i) in parsedArgs" :key="i">{{ arg }}</code>
           </p>
         </div>
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.workdir") }}</label>
           <input
             v-model="workdir"
@@ -306,7 +306,7 @@
             :disabled="disabled"
           />
         </div>
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.user") }}</label>
           <input
             v-model="user"
@@ -316,7 +316,7 @@
             :disabled="disabled"
           />
         </div>
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.entrypoint") }}</label>
           <input
             v-model="entrypoint"
@@ -326,7 +326,7 @@
             :disabled="disabled"
           />
         </div>
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.extraEnv") }}</label>
           <p class="ak-hint">{{ t("resources.procedure.editor.extraEnvHelp") }}</p>
           <CodeEditor
@@ -336,7 +336,7 @@
             :height="180"
           />
         </div>
-        <div class="exec-editor-row">
+        <div class="exec-editor-row ak-row">
           <label class="ak-label">{{ t("resources.procedure.editor.options") }}</label>
           <Switch v-model="no_tty" :label="t('resources.procedure.editor.noTty')" :disabled="disabled" />
           <Switch v-model="no_deps" :label="t('resources.procedure.editor.noDeps')" :disabled="disabled" />
@@ -817,3 +817,57 @@ function recordToText(value: unknown): string {
   return JSON.stringify(value, undefined, 2);
 }
 </script>
+
+<style scoped>
+.exec-editor {
+  min-width: 0;
+}
+
+.exec-editor-row {
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.exec-editor-row > :deep(select),
+.exec-editor-row > :deep(input:not([type="checkbox"])),
+.exec-editor-row > :deep(textarea) {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.exec-editor-row > :deep(label) {
+  flex: 0 0 auto;
+}
+
+.exec-editor-pattern {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+}
+
+.exec-editor-level {
+  flex: 0 0 110px;
+}
+
+.exec-editor-ms {
+  flex: 0 0 140px;
+}
+
+.exec-editor-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.exec-editor-form {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+</style>

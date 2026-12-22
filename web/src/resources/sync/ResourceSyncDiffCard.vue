@@ -51,14 +51,14 @@ const deleteContents = computed(() =>
 </script>
 
 <template>
-  <article class="sync-diff bordered-light">
-    <header class="sync-diff__head">
-      <div class="sync-diff__titles">
+  <article class="sync-diff ak-card">
+    <header class="sync-diff__head ak-row-between">
+      <div class="sync-diff__titles ak-row">
         <span class="sync-diff__type" :class="intentionClass">{{ typeLabel }}</span>
         <Pill small>{{ kindLabel }}</Pill>
         <slot name="target" />
       </div>
-      <div class="sync-diff__actions"><slot name="actions" /></div>
+      <div class="sync-diff__actions ak-row"><slot name="actions" /></div>
     </header>
 
     <!-- Create / Delete: one TOML block -->
@@ -97,3 +97,51 @@ const deleteContents = computed(() =>
   </article>
 </template>
 
+
+<style scoped>
+.sync-diff {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.sync-diff__head {
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.sync-diff__titles {
+  gap: 8px;
+  min-width: 0;
+}
+
+.sync-diff__type {
+  font-size: var(--ak-fs-small);
+  font-weight: 650;
+}
+
+.sync-diff__type.is-good {
+  color: var(--ak-success);
+}
+
+.sync-diff__type.is-critical {
+  color: var(--ak-danger);
+}
+
+.sync-diff__type.is-info {
+  color: var(--ak-primary-text);
+}
+
+.sync-diff__actions {
+  gap: 8px;
+}
+
+.sync-diff__caption {
+  margin: 0;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  line-height: 1.55;
+}
+</style>

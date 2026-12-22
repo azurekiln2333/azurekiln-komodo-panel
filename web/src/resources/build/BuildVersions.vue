@@ -1,5 +1,5 @@
 <template>
-  <div class="cfg-shell">
+  <div class="ak-config-layout">
     <CfgGroup :label="t('resources.build.versions.title')" with-border>
       <DataTable
         :columns="columns"
@@ -10,7 +10,7 @@
         :label="t('resources.build.versions.title')"
       >
         <template #cell-version="{ value }">
-          <span class="cell-numeric">{{ value }}</span>
+          <span class="ak-mono">{{ value }}</span>
         </template>
         <template #cell-builtAt="{ value }">{{ value }}</template>
       </DataTable>

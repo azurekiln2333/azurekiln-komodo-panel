@@ -54,10 +54,10 @@ watch(
     :title="t('Run Sync Preview')"
     @update:open="(value: boolean) => emit('update:open', value)"
   >
-    <div class="sync-preview">
+    <div class="sync-preview ak-stack-sm">
       <p v-if="!preview" class="ak-muted">{{ t("Loading pending changes…") }}</p>
 
-      <p v-else-if="refused" class="sync-preview__refused">
+      <p v-else-if="refused" class="sync-preview__refused ak-row">
         <StatusBadge :label="t('Refused')" tone="error" />
         {{ refused }}
       </p>
@@ -67,16 +67,16 @@ watch(
       </p>
 
       <ul v-else class="sync-preview__list">
-        <li v-if="preview.creates" class="is-good">
+        <li v-if="preview.creates" class="ak-text-success">
           {{ t("{count} to create", { count: preview.creates }) }}
         </li>
-        <li v-if="preview.updates" class="is-info">
+        <li v-if="preview.updates" class="ak-text-primary">
           {{ t("{count} to update", { count: preview.updates }) }}
         </li>
-        <li v-if="preview.deletes" class="is-critical">
+        <li v-if="preview.deletes" class="ak-text-danger">
           {{ t("{count} to delete", { count: preview.deletes }) }}
         </li>
-        <li v-if="preview.deploys" class="is-warning">
+        <li v-if="preview.deploys" class="ak-text-warning">
           {{ t("{count} to deploy", { count: preview.deploys }) }}
         </li>
       </ul>
@@ -94,3 +94,29 @@ watch(
   </Modal>
 </template>
 
+
+<style scoped>
+.sync-preview {
+  min-width: 0;
+}
+
+.sync-preview__refused {
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ak-danger-line);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.sync-preview__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+</style>

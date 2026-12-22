@@ -18,17 +18,17 @@
       <ActionState :id="rowOf(row).id" />
     </template>
     <template #cell-schedule="{ row }">
-      <span v-if="rowOf(row).info?.next_scheduled_run" class="mono">
+      <span v-if="rowOf(row).info?.next_scheduled_run" class="ak-mono">
         {{ fmtNextRun(rowOf(row).info.next_scheduled_run) }}
       </span>
-      <span v-else class="muted">{{ t("resources.common.notScheduled") }}</span>
+      <span v-else class="ak-muted">{{ t("resources.common.notScheduled") }}</span>
       <ScheduleErrorBadge :error="rowOf(row).info?.schedule_error" />
     </template>
     <template #cell-lastRun="{ row }">
-      <span v-if="rowOf(row).info?.last_run_at" class="mono">
+      <span v-if="rowOf(row).info?.last_run_at" class="ak-mono">
         {{ fmtNextRun(rowOf(row).info.last_run_at) }}
       </span>
-      <span v-else class="muted">{{ t("resources.action.neverRun") }}</span>
+      <span v-else class="ak-muted">{{ t("resources.action.neverRun") }}</span>
     </template>
     <template #cell-tags="{ row }">
       <ResourceTags type="Action" :id="rowOf(row).id" :tags="rowOf(row).tags ?? []" />
@@ -116,11 +116,7 @@ function onSort(next: DataTableSort | null) {
 </script>
 
 <style scoped>
-.mono {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
-  font-size: 0.86em;
-}
-.muted {
-  color: var(--muted);
+.action-table {
+  min-width: 0;
 }
 </style>

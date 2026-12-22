@@ -1,5 +1,5 @@
 <template>
-  <div class="exec-bar">
+  <div class="ak-row">
     <button
       v-if="!building"
       type="button"

@@ -23,3 +23,20 @@ withDefaults(defineProps<{ repo?: string; href?: string }>(), {
   href: "",
 });
 </script>
+
+<style scoped>
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12.5px;
+}
+
+.repo-link > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+</style>

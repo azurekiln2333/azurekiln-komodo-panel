@@ -20,6 +20,7 @@
           type="button"
           class="ak-btn is-ghost"
           :aria-label="t('resources.procedure.stageMenu')"
+          :aria-expanded="menuOpen"
           :disabled="disabled"
           @click="menuOpen = !menuOpen"
         >
@@ -65,7 +66,7 @@
           <button
             v-if="!disabled"
             type="button"
-            class="ak-btn is-ghost is-critical"
+            class="ak-btn is-ghost ak-text-danger"
             role="menuitem"
             @click="run(() => emit('remove'))"
           >
@@ -75,7 +76,8 @@
       </div>
     </header>
 
-    <table class="tbl procedure-stage-execs">
+    <div class="procedure-stage-execs ak-table-scroll">
+      <table class="ak-table procedure-stage-table">
       <thead>
         <tr>
           <th>{{ t("resources.procedure.execution") }}</th>
@@ -133,7 +135,8 @@
           </td>
         </tr>
       </tbody>
-    </table>
+      </table>
+    </div>
 
     <button
       v-if="!executions.length && !disabled"
@@ -273,3 +276,68 @@ function run(action: () => void) {
   action();
 }
 </script>
+
+<style scoped>
+.procedure-stage {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+}
+
+.procedure-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.procedure-stage-name {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.procedure-stage-menu {
+  position: relative;
+  flex: none;
+  margin-left: auto;
+}
+
+.procedure-stage-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+  padding: 6px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-surface);
+  box-shadow: var(--ak-shadow-lg, 0 12px 28px rgb(15 23 42 / 16%));
+}
+
+.procedure-stage-menu-list .ak-btn {
+  justify-content: flex-start;
+}
+
+.procedure-stage-execs {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.procedure-stage-table {
+  min-width: 640px;
+}
+
+.procedure-stage-exec-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+</style>

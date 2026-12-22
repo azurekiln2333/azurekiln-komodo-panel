@@ -599,3 +599,23 @@ function onLinkedRepoSelect(id: string) {
   });
 }
 </script>
+
+<style scoped>
+.cfg-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cfg-registry {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cfg-registry-add {
+  justify-self: start;
+}
+</style>

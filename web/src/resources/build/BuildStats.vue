@@ -1,5 +1,5 @@
 <template>
-  <div class="cfg-shell">
+  <div class="build-stats">
     <CfgGroup :label="t('resources.build.stats.title')" with-border>
       <div class="stat-row">
         <div class="stat">
@@ -20,8 +20,8 @@
         :label="t('resources.build.stats.title')"
       >
         <template #cell-day="{ value }">{{ value }}</template>
-        <template #cell-count="{ value }">
-          <span class="cell-numeric">{{ value }}</span>
+    <template #cell-count="{ value }">
+          <span class="ak-mono">{{ value }}</span>
         </template>
       </DataTable>
 
@@ -34,7 +34,7 @@
         >
           {{ t("resources.build.stats.newer") }}
         </button>
-        <span class="cfg-row-desc">
+        <span class="ak-hint">
           {{ t("resources.build.stats.page", { page: page + 1 }) }}
         </span>
         <button
@@ -109,3 +109,51 @@ function fmtDay(ts: number) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 </script>
+
+<style scoped>
+.build-stats {
+  min-width: 0;
+}
+
+.rp-info-grid > .build-stats {
+  grid-column: 1 / -1;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.stat {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface);
+}
+
+.stat-label {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  font-weight: 600;
+}
+
+.stat-value {
+  color: var(--ak-ink);
+  font-size: 18px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.stats-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+</style>

@@ -294,3 +294,13 @@ const webhookDescription = computed(() =>
   t("resources.repo.webhookDescription", { integration: webhookIntegration.value }),
 );
 </script>
+
+<style scoped>
+.cfg-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+</style>
