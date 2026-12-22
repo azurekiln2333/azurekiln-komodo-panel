@@ -8,7 +8,7 @@
   >
     <CfgGroup label-hidden>
       <CfgRow
-        :label="serverId ? `${t('resources.repo.server')}: ${serverId}` : t('resources.repo.selectServer')"
+        :label="serverId ? `${t('resources.repo.server')}: ${serverName || t('common.loading')}` : t('resources.repo.selectServer')"
         :description="t('resources.repo.serverDescription')"
       >
         <ResSelect
@@ -20,7 +20,7 @@
         />
       </CfgRow>
       <CfgRow
-        :label="builderId ? `${t('resources.repo.builder')}: ${builderId}` : t('resources.repo.selectBuilder')"
+        :label="builderId ? `${t('resources.repo.builder')}: ${builderName || t('common.loading')}` : t('resources.repo.selectBuilder')"
         :description="t('resources.repo.builderDescription')"
       >
         <ResSelect
@@ -189,7 +189,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { Types } from "@/api/komodo-client";
-import { usePermissions, useWrite } from "@/lib/hooks";
+import { useListItem, usePermissions, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
 import AccountSelector from "@/components/config/AccountSelector.vue";
 import ProviderSelector from "@/components/config/ProviderSelector.vue";
@@ -212,10 +212,8 @@ const props = defineProps<{
 }>();
 
 const t = useResourceT();
-const perms = usePermissions({ type: "Repo", id: props.id }) as unknown as {
-  canWrite?: boolean;
-};
-const disabled = computed(() => !perms?.canWrite);
+const perms = usePermissions({ type: "Repo", id: props.id });
+const disabled = computed(() => !perms.value?.canWrite);
 
 const {
   value: update,
@@ -257,6 +255,16 @@ const serverId = computed(
 const builderId = computed(
   () => update.value.builder_id ?? props.config.builder_id ?? "",
 );
+
+/**
+ * Resolve the names of the *currently selected* Server / Builder, including
+ * unsaved draft changes. `serverId` / `builderId` come from the draft first,
+ * so reading `useListItem("Repo", props.id).info` here would show the stale
+ * saved names until the user saves. `useListItem` is a pure cache lookup
+ * (no observer), safe inside computed so the label updates with the draft.
+ */
+const serverName = computed(() => useListItem("Server", serverId.value)?.name ?? "");
+const builderName = computed(() => useListItem("Builder", builderId.value)?.name ?? "");
 const gitProvider = computed(
   () => update.value.git_provider ?? props.config.git_provider ?? "github.com",
 );
