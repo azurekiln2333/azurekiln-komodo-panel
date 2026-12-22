@@ -9,6 +9,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "@/i18n";
 import { useTheme } from "@/lib/theme";
+import { loadMonaco } from "@/monaco";
 
 type MonacoModule = typeof import("monaco-editor");
 type IStandaloneDiffEditor = import("monaco-editor").editor.IStandaloneDiffEditor;
@@ -46,7 +47,7 @@ async function mountDiff() {
   failed.value = false;
 
   try {
-    if (!monacoModule) monacoModule = await import("monaco-editor");
+    if (!monacoModule) monacoModule = await loadMonaco();
     if (!container.value) return;
 
     editor = monacoModule.editor.createDiffEditor(container.value, {
@@ -68,7 +69,8 @@ async function mountDiff() {
 
     resizeObserver = new ResizeObserver(() => editor?.layout());
     resizeObserver.observe(container.value);
-  } catch {
+  } catch (error) {
+    console.error(error);
     failed.value = true;
   } finally {
     loading.value = false;

@@ -13,6 +13,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import type { editor as MonacoEditor, Uri } from "monaco-editor";
 import { useTheme } from "@/lib/theme";
+import { loadMonaco, nextModelSequence } from "@/monaco";
 
 export type StackEditorLanguage =
   | "yaml"
@@ -93,6 +94,22 @@ const modelPath = computed(() => {
 
 let changeSubscription: { dispose: () => void } | undefined;
 
+/**
+ * A unique `inmemory://` URI per model.
+ *
+ * Monaco's model registry is global and keyed by URI. A fixed URI meant two
+ * editors of the same language on one page made the second `createModel`
+ * throw `Cannot add model because it already exists`, and that editor fell
+ * back to a plain textarea. The sequence is module-level (see
+ * `nextModelSequence`) so it is shared across instances; the extension is kept
+ * so Monaco still maps the model to the right language.
+ */
+function modelUri(api: typeof import("monaco-editor")) {
+  return api.Uri.parse(
+    `inmemory://stack/${modelPath.value}#${nextModelSequence()}`,
+  );
+}
+
 function applyTheme() {
   const api = monacoApi.value;
   if (!api) return;
@@ -102,7 +119,7 @@ function applyTheme() {
 async function mountEditor() {
   if (!host.value) return;
   try {
-    const api = await import("monaco-editor");
+    const api = await loadMonaco();
     if (!host.value) return;
     monacoApi.value = api;
 
@@ -130,7 +147,7 @@ async function mountEditor() {
     const model = api.editor.createModel(
       props.value ?? "",
       monacoLanguage(props.language),
-      api.Uri.parse(`inmemory://stack/${modelPath.value}`) as unknown as Uri,
+      modelUri(api) as unknown as Uri,
     );
 
     const instance = api.editor.create(host.value, {
@@ -157,7 +174,8 @@ async function mountEditor() {
     editor.value = instance;
     applyTheme();
     loaded.value = true;
-  } catch {
+  } catch (error) {
+    console.error(error);
     failed.value = true;
   }
 }
@@ -209,8 +227,10 @@ function onFallbackInput(event: Event) {
 
 <template>
   <div class="ak-editor-frame stack-editor" :style="{ '--editor-height': height }">
-    <div v-if="loaded" ref="host" class="ak-editor-host" />
-    <div v-else-if="failed" class="stack-editor-fallback">
+    <!-- The host must exist on mount so `mountEditor` can pass it to Monaco;
+         hiding it until `loaded` avoids a flash of the raw container. -->
+    <div ref="host" class="ak-editor-host" :style="{ display: loaded ? undefined : 'none' }" />
+    <div v-if="failed" class="stack-editor-fallback">
       <textarea
         class="ak-code-input ak-mono ak-scroll"
         :value="value ?? ''"
@@ -220,7 +240,7 @@ function onFallbackInput(event: Event) {
         @input="onFallbackInput"
       />
     </div>
-    <div v-else class="ak-editor-loading" role="status">
+    <div v-else-if="!loaded" class="ak-editor-loading" role="status">
       <span class="stack-editor-spinner" aria-hidden="true" />
     </div>
   </div>

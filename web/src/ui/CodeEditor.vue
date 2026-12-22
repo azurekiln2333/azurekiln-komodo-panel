@@ -13,6 +13,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "@/i18n";
 import { useTheme } from "@/lib/theme";
+import { loadMonaco } from "@/monaco";
 
 type MonacoModule = typeof import("monaco-editor");
 type IStandaloneCodeEditor = import("monaco-editor").editor.IStandaloneCodeEditor;
@@ -57,7 +58,7 @@ const { t } = useI18n();
 
 async function ensureMonaco(): Promise<MonacoModule> {
   if (monacoModule) return monacoModule;
-  monacoModule = await import("monaco-editor");
+  monacoModule = await loadMonaco();
   return monacoModule;
 }
 
@@ -119,7 +120,8 @@ async function mountEditor() {
     // Grow with the container instead of re-measuring on every keystroke.
     resizeObserver = new ResizeObserver(() => editor?.layout());
     resizeObserver.observe(container.value);
-  } catch {
+  } catch (error) {
+    console.error(error);
     failed.value = true;
   } finally {
     loading.value = false;
