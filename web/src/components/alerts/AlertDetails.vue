@@ -8,8 +8,8 @@ import {
   fmtDateWithMinutes,
   fmtDuration,
   fmtUpperCamelcase,
-  usableResourcePath,
 } from "@/components/permissions/utils";
+import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import AlertLevelBadge from "./AlertLevelBadge.vue";
 import { useRouter } from "vue-router";
 
@@ -40,11 +40,6 @@ const isSystem = computed(() => alert.value?.target.type === "System");
 const canClose = computed(() => isAdmin.value && !!alert.value && !alert.value.resolved);
 
 const closeOpen = ref(false);
-
-function openTarget() {
-  if (!alert.value || isSystem.value) return;
-  router.push(`/${usableResourcePath(alert.value.target.type)}/${alert.value.target.id}`);
-}
 </script>
 
 <template>
@@ -55,9 +50,13 @@ function openTarget() {
         <div>
           <h2>{{ fmtUpperCamelcase(alert.data.type) }}</h2>
           <div class="alert-details-meta">
-            <button v-if="!isSystem" type="button" class="link-btn" @click="openTarget">
-              {{ alert.target.type }} · {{ alert.target.id }}
-            </button>
+            <ResourceLink
+              v-if="!isSystem"
+              :type="alert.target.type"
+              :id="alert.target.id"
+              :icon-size="14"
+              class="alert-details-target"
+            />
             <span v-else class="ak-muted">{{ t("alerts.system") }}</span>
             <span class="ak-muted ak-small">{{ fmtDateWithMinutes(new Date(alert.ts)) }}</span>
             <span class="ak-muted ak-small">{{ duration }}</span>
@@ -100,10 +99,11 @@ function openTarget() {
 </template>
 
 <style scoped>
-.alert-details { display: grid; gap: 16px; }
-.alert-details-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.alert-details-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.alert-details { display: grid; gap: 16px; min-width: 0; }
+.alert-details-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.alert-details-head > div { min-width: 0; }
+.alert-details-head h2 { overflow-wrap: anywhere; }
+.alert-details-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; min-width: 0; }
 .alert-details-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.link-btn { border: 0; background: transparent; color: var(--accent-text); font: inherit; padding: 0; cursor: pointer; }
-.link-btn:hover { text-decoration: underline; }
+.alert-details-target { min-width: 0; max-width: 100%; color: var(--accent-text); font-size: 13px; }
 </style>

@@ -172,7 +172,7 @@ async function create() {
           <button
             v-if="canCreate"
             type="button"
-            class="resource-tags-option create"
+            class="resource-tags-option is-create"
             @click="create"
           >
             <Plus :size="12" />
@@ -254,6 +254,11 @@ async function create() {
 .resource-tags-empty {
   padding: 8px;
   text-align: center;
+}
+
+.resource-tags-option.is-create {
+  color: var(--accent-text);
+  font-weight: 600;
 }
 
 .resource-tags-hint {

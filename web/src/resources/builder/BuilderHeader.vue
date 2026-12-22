@@ -11,11 +11,17 @@ import { useBuilder } from "./index";
 
 const props = defineProps<{ id: string }>();
 const { t } = useI18n();
-const builder = useBuilder(props.id);
+/**
+ * `useBuilder` is a synchronous snapshot lookup (`useListItem`), so calling it
+ * once in setup freezes whatever the list cache held at mount: on a cold load
+ * that is `undefined`, and the header then falls back to the raw id forever.
+ * Wrapped in `computed`, the header re-reads the cache when the list lands.
+ */
+const builder = computed(() => useBuilder(props.id));
 
 const serverIds = computed(() =>
-  builder?.info?.builder_type === "Server"
-    ? (builder.info.instance_type ?? "")
+  builder.value?.info?.builder_type === "Server"
+    ? (builder.value.info.instance_type ?? "")
         .split(",")
         .slice(0, 3)
         .map((id: string) => id.trim())
@@ -48,3 +54,68 @@ const serverIds = computed(() =>
     <div class="builder-header__actions"><slot name="actions" /></div>
   </header>
 </template>
+
+<style scoped>
+/* Rendered inside the Info grid cell of ResourcePage: span the full row. */
+.builder-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.builder-header__lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.builder-header__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ak-radius-md);
+  background: var(--ak-primary-soft);
+  color: var(--ak-primary-text);
+}
+
+.builder-header__name {
+  color: var(--ak-ink);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.builder-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  min-width: 0;
+  color: var(--ak-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.builder-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.builder-header__actions:empty {
+  display: none;
+}
+</style>

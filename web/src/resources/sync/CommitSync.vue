@@ -25,7 +25,7 @@ const { mutateAsync: commit, isPending } = useWrite("CommitSync", {
 const sync = useFullResourceSync(props.id);
 const perms = usePermissions({ type: "ResourceSync", id: props.id });
 const canWrite = computed(() => perms.value.canWrite);
-const { view } = useResourceSyncTabsView(sync.value);
+const { view } = useResourceSyncTabsView(() => sync.value);
 
 const confirmOpen = ref(false);
 
@@ -40,9 +40,9 @@ async function confirmCommit() {
 <template>
   <template v-if="view === 'Commit' && canWrite && sync">
     <!-- Core would refuse the commit: show why -->
-    <div v-if="commitView === 'refused'" class="exec-refused">
+    <div v-if="commitView === 'refused'" class="exec-refused ak-stack-sm">
       <Button variant="default" disabled>{{ t("Commit Changes") }}</Button>
-      <p class="exec-refused__reason">{{ preview?.refused }}</p>
+      <p class="exec-refused__reason ak-text-danger ak-small">{{ preview?.refused }}</p>
     </div>
 
     <!-- A fresh sync's first commit writes everything it includes -->
@@ -73,3 +73,16 @@ async function confirmCommit() {
   </template>
 </template>
 
+
+<style scoped>
+.exec-refused {
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.exec-refused__reason {
+  margin: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+</style>

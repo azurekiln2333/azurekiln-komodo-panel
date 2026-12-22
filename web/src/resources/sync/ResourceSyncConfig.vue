@@ -333,7 +333,7 @@ const fileContents = computed(
       :description="t('Only sync resources matching all of these tags.')"
     >
       <ConfigItem :label="t('Match Tags')">
-        <div class="config-tags" :class="{ 'is-disabled': disabled || !includeResources }">
+        <div class="config-tags" :class="{ 'is-subtle-muted': disabled || !includeResources }">
           <TagsFilter
             :model-value="matchTags"
             @update:model-value="setMatchTags"
@@ -432,3 +432,17 @@ const fileContents = computed(
     </ConfigSection>
   </ConfigLayout>
 </template>
+
+<style scoped>
+.config-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.config-tags.is-subtle-muted {
+  opacity: 0.6;
+}
+</style>

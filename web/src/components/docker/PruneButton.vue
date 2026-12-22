@@ -124,7 +124,7 @@ function confirm() {
     <template #icon-left>
       <svg
         v-if="pending"
-        class="icon ak-spin"
+        class="ak-icon ak-spin"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -136,7 +136,7 @@ function confirm() {
       </svg>
       <svg
         v-else
-        class="icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

@@ -357,7 +357,7 @@ function messageOf(e: unknown): string {
 
 <template>
   <PageFrame>
-    <div v-if="!superAdmin" class="guard-note">
+    <div v-if="!superAdmin">
       <EmptyState :title="t('permissions.noPermission')" >
           <template #icon><ShieldCheck :size="24" aria-hidden="true" /></template>
         </EmptyState>
@@ -825,7 +825,7 @@ export default { components: { ListField } };
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -836,6 +836,16 @@ export default { components: { ListField } };
   gap: 16px;
   padding: 10px 0;
   border-top: 1px solid var(--border);
+  min-width: 0;
+}
+
+.switch-row > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.switch-row > :deep(.ak-switch) {
+  flex: none;
 }
 
 .switch-row:first-of-type {
@@ -852,6 +862,7 @@ export default { components: { ListField } };
   flex-direction: column;
   gap: 12px;
   margin: 12px 0;
+  min-width: 0;
 }
 
 .rule-card {
@@ -862,13 +873,16 @@ export default { components: { ListField } };
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .rule-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
+  min-width: 0;
 }
 
 .rule-name {
@@ -879,6 +893,7 @@ export default { components: { ListField } };
 .rule-head-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -886,6 +901,7 @@ export default { components: { ListField } };
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .claims-label {

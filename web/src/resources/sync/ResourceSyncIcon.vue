@@ -36,7 +36,7 @@ const color = computed(() => {
 
 <template>
   <RefreshCw
-    class="resource-icon"
+    class="ak-icon"
     :size="px"
     :style="{ color, flex: '0 0 auto' }"
     aria-hidden="true"

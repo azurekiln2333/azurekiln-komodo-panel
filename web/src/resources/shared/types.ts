@@ -85,6 +85,14 @@ export interface RequiredResourceComponents<
   Info?: ResourceComponentSlot;
   /** Execution buttons (`id`): a labelled map, or one component. */
   Executions?: ResourceComponentSlot;
+  /** Render the executions card right below the page header. */
+  executionsFirst?: boolean;
+  /**
+   * The bundle's `Config` is a full tab set of its own (Stack, Deployment,
+   * Repo, Server): the page then renders it directly instead of wrapping it
+   * in the generic Config / Alerts / Updates tab bar.
+   */
+  ownsBodyTabs?: boolean;
   /** Header for individual resource pages (`id`). */
   ResourcePageHeader?: ResourceComponent;
   /** Header of a list row / detail page (`id`). */

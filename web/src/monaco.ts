@@ -17,8 +17,14 @@
 
 import type { editor as MonacoEditor, languages as MonacoLanguages } from "monaco-editor";
 
+import EditorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
+import JsonWorker from "monaco-editor/esm/vs/language/json/json.worker?worker";
+import TsWorker from "monaco-editor/esm/vs/language/typescript/ts.worker?worker";
+import CssWorker from "monaco-editor/esm/vs/language/css/css.worker?worker";
+import HtmlWorker from "monaco-editor/esm/vs/language/html/html.worker?worker";
+
 /** `CompletionItemKind` is an enum inside the lazily imported namespace. */
-type CompletionItemKind = MonacoLanguages.CompletionItemKind;
+type CompletionItemKind = import("monaco-editor").languages.CompletionItemKind;
 const COMPLETION_KEYWORD = 14 as unknown as CompletionItemKind;
 
 /** The Monaco namespace, loaded once. */
@@ -285,13 +291,71 @@ export function languageForFile(file: string): EditorLanguage {
 }
 
 /**
- * The default loader: a dynamic `import` so Vite keeps Monaco in its own
- * chunk. Editors import this module lazily, so nothing here reaches the
- * first paint.
+ * Install `self.MonacoEnvironment.getWorker` once so Monaco's language
+ * services (TypeScript / JSON / CSS / HTML) can load their workers instead of
+ * failing in `FileAccess.asBrowserUri(undefined)` with
+ * `Cannot read properties of undefined (reading 'toUrl')`.
+ *
+ * The `?worker` imports emit separate lazy chunks; nothing here is fetched
+ * until Monaco actually asks for a worker. This module is itself imported
+ * lazily by the editor components, so none of it reaches first paint.
+ */
+export function configureWorkers() {
+  if (typeof self === "undefined") return;
+  const scope = self as unknown as {
+    MonacoEnvironment?: { getWorker: (moduleId: string, label: string) => Worker };
+  };
+  if (scope.MonacoEnvironment?.getWorker) return;
+  scope.MonacoEnvironment = {
+    getWorker(_moduleId: string, label: string): Worker {
+      switch (label) {
+        case "json":
+          return new JsonWorker();
+        case "typescript":
+        case "javascript":
+          return new TsWorker();
+        case "css":
+        case "scss":
+        case "less":
+          return new CssWorker();
+        case "html":
+        case "handlebars":
+        case "razor":
+          return new HtmlWorker();
+        default:
+          return new EditorWorker();
+      }
+    },
+  };
+}
+
+/**
+ * Load Monaco lazily with workers configured first. Shared by every editor
+ * component; Vite keeps Monaco in its own chunk and out of `modulepreload`.
+ */
+export async function loadMonaco() {
+  configureWorkers();
+  return await import("monaco-editor");
+}
+
+/**
+ * The default loader for `ensureMonacoConfigured`: same lazy import + workers.
  */
 async function defaultMonacoLoader(): Promise<MonacoApi> {
-  const monaco = await import("monaco-editor");
+  const monaco = await loadMonaco();
   return { editor: monaco.editor, languages: monaco.languages };
+}
+
+let modelSequence = 0;
+
+/**
+ * Module-level model sequence, shared by all StackCodeEditor instances.
+ * A counter declared inside `<script setup>` would be per-instance and hand
+ * every editor `#1`, so Monaco's global model registry would still reject the
+ * second model with `Cannot add model because it already exists`.
+ */
+export function nextModelSequence(): number {
+  return ++modelSequence;
 }
 
 /** Whether the languages / themes are already registered (for tests). */

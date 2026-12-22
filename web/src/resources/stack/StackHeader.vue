@@ -1,12 +1,10 @@
 <script setup lang="ts">
 /**
- * The Stack resource page header: name (inline rename), state badge, and the
- * cluster of execution buttons that fit the Stack's current state.
- *
- * Mirrors `StackComponents.ResourcePageHeader` + `Executions` in
- * `komodo-main/ui/src/resources/stack/index.tsx`: every execution button
- * decides for itself whether it applies (see `executions/index.ts`), so the
- * header lists them all and the inapplicable ones render nothing.
+ * The Stack resource page header: icon, name (inline rename), state badge,
+ * tags, deploy target and quick links. This replaces `ResourcePage`'s default
+ * `EntityHeader`, so it renders the same icon / badges / tags as the shared
+ * header. The execution buttons live only in the page's actions card
+ * (`StackComponents.Executions`).
  */
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
@@ -15,19 +13,10 @@ import { useI18n } from "@/i18n";
 import { usePermissions, useWrite } from "@/lib/hooks";
 import { toast } from "@/lib/toast";
 import { EntityHeader } from "@/ui";
+import TagList from "@/components/common/TagList.vue";
+import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import { useFullStack, useStackListItem } from "./use-stack";
 import StackStateBadge from "./StackState.vue";
-import {
-  DeployStack,
-  DeployStackIfChanged,
-  PullStack,
-  StartStopStack,
-  PauseUnpauseStack,
-  RestartStack,
-  DestroyStack,
-  CheckStackForUpdate,
-  RefreshStackCache,
-} from "./executions";
 
 const props = defineProps<{ id: string }>();
 
@@ -51,6 +40,25 @@ const status = computed(() =>
     ? stackItem.value?.info.status || undefined
     : undefined,
 );
+const tags = computed(() => stackItem.value?.tags ?? full.value?.tags ?? []);
+
+/** Same glyph and state tint as the registry's `StackIcon`. */
+const iconColor = computed(() => {
+  switch (state.value) {
+    case "running":
+      return "var(--ok)";
+    case "unhealthy":
+    case "dead":
+    case "down":
+      return "var(--danger)";
+    case "deploying":
+    case "restarting":
+    case "removing":
+      return "var(--accent)";
+    default:
+      return "var(--muted)";
+  }
+});
 
 /** A quick link of `stack.config.links`, so the header offers the same ones. */
 const links = computed(() => full.value?.config?.links ?? []);
@@ -80,6 +88,10 @@ async function onRename(next: string) {
       :renamable-disabled="renaming"
       @rename="onRename"
     >
+      <template #icon>
+        <Layers :size="22" :color="iconColor" :stroke-width="1.8" />
+      </template>
+
       <template #eyebrow>
         <RouterLink class="stack-header__parent ak-small ak-muted" :to="`/stacks`">
           <Layers :size="13" />
@@ -89,25 +101,20 @@ async function onRename(next: string) {
 
       <template #badges>
         <StackStateBadge :id="props.id" />
+        <TagList :tag-ids="tags" :max="3" />
         <span v-if="status" class="stack-header__status ak-small ak-muted">{{ status }}</span>
       </template>
 
       <template #subtitle>
         <span class="stack-header__meta">
-          <RouterLink
-            v-if="swarmId"
-            class="ak-small"
-            :to="`/swarms/${encodeURIComponent(swarmId)}`"
-          >
-            {{ t("stacks.header.swarm") }}: {{ swarmId }}
-          </RouterLink>
-          <RouterLink
-            v-else-if="serverId"
-            class="ak-small"
-            :to="`/servers/${encodeURIComponent(serverId)}`"
-          >
-            {{ t("stacks.header.server") }}: {{ serverId }}
-          </RouterLink>
+          <span v-if="swarmId" class="stack-header__target ak-small">
+            {{ t("stacks.header.swarm") }}:
+            <ResourceLink :key="swarmId" type="Swarm" :id="swarmId" :icon-size="14" />
+          </span>
+          <span v-else-if="serverId" class="stack-header__target ak-small">
+            {{ t("stacks.header.server") }}:
+            <ResourceLink :key="serverId" type="Server" :id="serverId" :icon-size="14" />
+          </span>
           <a
             v-for="link in links"
             :key="link"
@@ -120,27 +127,15 @@ async function onRename(next: string) {
           </a>
         </span>
       </template>
-
-      <template #actions>
-        <div class="stack-header__actions">
-          <DeployStack :id="props.id" />
-          <DeployStackIfChanged :id="props.id" />
-          <PullStack :id="props.id" />
-          <StartStopStack :id="props.id" />
-          <PauseUnpauseStack :id="props.id" />
-          <RestartStack :id="props.id" />
-          <CheckStackForUpdate :id="props.id" />
-          <RefreshStackCache :id="props.id" />
-          <DestroyStack :id="props.id" />
-        </div>
-      </template>
     </EntityHeader>
   </div>
 </template>
 
 <style scoped>
+/* Replaces `ResourcePage`'s default header; no grid-column needed. */
 .stack-header {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   min-width: 0;
 }
@@ -161,11 +156,11 @@ async function onRename(next: string) {
   min-width: 0;
 }
 
-.stack-header__actions {
-  display: flex;
-  flex-wrap: wrap;
+.stack-header__target {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
 .stack-header__status {

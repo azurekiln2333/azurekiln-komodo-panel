@@ -6,7 +6,7 @@ import { computed } from "vue";
 import { useI18n } from "@/i18n";
 import { DataTable, type DataTableColumn, type DataTableSort } from "@/ui";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
-import TagBadge from "@/components/common/TagBadge.vue";
+import TagList from "@/components/common/TagList.vue";
 import BuilderInstanceType from "./BuilderInstanceType.vue";
 import { Types } from "@/api/komodo-client";
 
@@ -94,18 +94,14 @@ function onSelect(keys: Array<string | number>) {
       <ResourceLink type="Builder" :id="rowOf(row).id" />
     </template>
     <template #cell-provider="{ row }">
-      <span class="builder-provider">{{ rowOf(row).info?.builder_type }}</span>
+      <span class="ak-nowrap">{{ rowOf(row).info?.builder_type }}</span>
     </template>
     <template #cell-instance_type="{ row }">
       <BuilderInstanceType :id="rowOf(row).id" />
     </template>
     <template #cell-tags="{ row }">
-      <span class="row-tags">
-        <TagBadge
-          v-for="tag in rowOf(row).tags ?? []"
-          :key="tag"
-          :name="tag"
-        />
+      <span class="ak-chips">
+        <TagList :tag-ids="rowOf(row).tags ?? []" />
       </span>
     </template>
   </DataTable>

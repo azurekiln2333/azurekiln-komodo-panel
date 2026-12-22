@@ -29,8 +29,8 @@ import StackInfo from "./info/StackInfo.vue";
 import StackServices from "./services/StackServices.vue";
 import StackLog from "./log/StackLog.vue";
 import StackSwarmInfo from "./swarm/StackSwarmInfo.vue";
-import StackUpdates from "./StackUpdates.vue";
 import AlertsList from "@/components/alerts/AlertList.vue";
+import UpdatesSection from "@/components/updates/UpdatesSection.vue";
 import TerminalSection from "@/components/terminal/TerminalSection.vue";
 
 type StackTab = "Config" | "Info" | "Services" | "Log" | "Swarm" | "Alerts" | "Updates" | "Terminals";
@@ -142,14 +142,14 @@ watch(
       <template #panel-Alerts>
         <div class="stack-tabs__alerts">
           <AlertsList
-            :query="{ target: { type: 'Stack', id: props.id } }"
-            :max="50"
-            :show-all-link="`/alerts?type=Stack&target=${props.id}`"
+            :query="{ 'target.type': 'Stack', 'target.id': props.id }"
+            :show-all-link="`/alerts?type=Stack&id=${props.id}`"
+            large
           />
         </div>
       </template>
       <template #panel-Updates>
-        <StackUpdates :stack-id="props.id" />
+        <UpdatesSection type="Stack" :id="props.id" />
       </template>
       <template #panel-Terminals>
         <TerminalSection

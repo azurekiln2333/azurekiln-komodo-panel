@@ -7,7 +7,7 @@
  * swapping the body out, so a refetch does not collapse the layout.
  *
  * Styling comes from `@azurekiln/webui`: `.ak-card`, `.ak-card-head`,
- * `.ak-card-title`, `.ak-card-actions`.
+ * `.ak-card-title`, `.ak-card-actions`, `.ak-card-body` (owns the padding).
  */
 import { Loader2 } from "@/ui/ak-icons";
 
@@ -45,7 +45,9 @@ withDefaults(
       </div>
     </header>
 
-    <slot />
+    <div class="ak-card-body">
+      <slot />
+    </div>
   </section>
 </template>
 
@@ -53,5 +55,10 @@ withDefaults(
 .ak-head-spinner {
   display: inline-flex;
   color: var(--ak-muted);
+}
+
+/* `loading` keeps the card in place while a refetch answers. */
+.ak-card.is-pending {
+  opacity: 0.72;
 }
 </style>

@@ -650,19 +650,43 @@ const canUseBrowserPair = computed(() => {
   font-size: 0.875rem;
 }
 
+.credentials-section {
+  min-width: 0;
+}
+
 .credentials-table-wrap {
   overflow-x: auto;
+  max-width: 100%;
+}
+
+/*
+ * Keep the columns readable instead of squeezing them: with eight columns the
+ * public key cell collapsed to a single character per line at 768px. The
+ * wrapper scrolls, which is the shape the layout contract asks for.
+ */
+.credentials-table-wrap :deep(table.ak-table) {
+  min-width: 1040px;
+}
+
+/* The key column carries a fixed-width copy row, so it must not be the
+ * column the browser shrinks to fit the other seven. */
+.credentials-table-wrap :deep(.ak-table td:first-child) {
+  min-width: 320px;
 }
 
 .public-key-cell {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 260px;
+  /* A floor as well as a ceiling: inside a squeezed table column the key
+     used to wrap one character per line. The wrapper scrolls instead. */
+  min-width: 280px;
+  max-width: min(340px, 100%);
 }
 
 .row-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
@@ -695,12 +719,15 @@ const canUseBrowserPair = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
 }
 
 .snippet-block {
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .snippet-head {

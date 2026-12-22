@@ -174,6 +174,7 @@ function series(type: StatType) {
 <style scoped>
 .granularity {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }

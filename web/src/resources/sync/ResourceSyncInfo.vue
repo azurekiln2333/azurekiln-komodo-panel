@@ -99,7 +99,7 @@ async function initializeFile(file: Types.SyncFileContents) {
 </script>
 
 <template>
-  <div class="sync-info">
+  <div class="sync-info ak-stack">
     <!-- Read errors: a missing / unparsable file, with Initialize File -->
     <SectionCard
       v-for="error in remoteErrors"
@@ -114,7 +114,7 @@ async function initializeFile(file: Types.SyncFileContents) {
           {{ t("Initialize File") }}
         </Button>
       </template>
-      <pre class="sync-info__error">{{ error.contents }}</pre>
+      <pre class="sync-info__error ak-code-block">{{ error.contents }}</pre>
     </SectionCard>
 
     <!-- The files as Core last read them -->
@@ -157,7 +157,7 @@ async function initializeFile(file: Types.SyncFileContents) {
         <CopyButton :content="file.contents" />
       </template>
 
-      <p v-if="draftOf(keyOf(file)) !== undefined" class="sync-info__dirty">
+      <p v-if="draftOf(keyOf(file)) !== undefined" class="sync-info__dirty ak-row">
         <Pill tone="warn" small>{{ t("Unsaved changes") }}</Pill>
       </p>
 
@@ -182,3 +182,21 @@ async function initializeFile(file: Types.SyncFileContents) {
     </p>
   </div>
 </template>
+
+<style scoped>
+.sync-info {
+  min-width: 0;
+}
+
+.sync-info__error {
+  margin: 0;
+  max-height: 360px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sync-info__dirty {
+  gap: 8px;
+}
+</style>

@@ -8,6 +8,7 @@
  * editing in the UI can even take effect.
  */
 import { useI18n } from "@/i18n";
+import ResourceLink from "@/resources/shared/ResourceLink.vue";
 import ResourceIcon from "./ResourceIcon.vue";
 
 export interface FileSourceInfo {
@@ -32,7 +33,7 @@ const { t } = useI18n();
 <template>
   <span v-if="loading || !info" class="file-source ak-small ak-muted">
     <svg
-      class="icon ak-spin"
+      class="ak-icon ak-spin"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -49,14 +50,15 @@ const { t } = useI18n();
     {{ t("fileSource.host") }}
   </span>
 
-  <RouterLink
+  <!-- `linked_repo` is an id: the link resolves and shows the Repo name. -->
+  <ResourceLink
     v-else-if="info.linked_repo"
+    :key="info.linked_repo"
     class="file-source"
-    :to="`/repos/${encodeURIComponent(info.linked_repo)}`"
-  >
-    <ResourceIcon type="Repo" :size="15" />
-    {{ info.linked_repo }}
-  </RouterLink>
+    type="Repo"
+    :id="info.linked_repo"
+    :icon-size="15"
+  />
 
   <a
     v-else-if="info.repo"
@@ -71,7 +73,7 @@ const { t } = useI18n();
 
   <span v-else class="file-source">
     <svg
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

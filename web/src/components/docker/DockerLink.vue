@@ -87,7 +87,7 @@ const title = computed(() => `${props.type} - ${displayName.value}`);
     :title="title"
   >
     <svg
-      class="icon docker-link-icon"
+      class="ak-icon docker-link-icon"
       :style="{ color: hexForIntention(intention) }"
       viewBox="0 0 24 24"
       fill="none"
@@ -148,6 +148,7 @@ const title = computed(() => `${props.type} - ${displayName.value}`);
 }
 
 .docker-link-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

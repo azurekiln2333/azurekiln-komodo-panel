@@ -49,7 +49,7 @@ function statusLabel(status: Types.UpdateStatus): string {
 
 <template>
   <div class="deploy-updates">
-    <p v-if="updates.isPending.value" class="small muted">{{ t("common.loading") }}</p>
+    <p v-if="updates.isPending.value" class="ak-small ak-muted">{{ t("common.loading") }}</p>
     <EmptyState
       v-else-if="!rows.length"
       :title="t('updates.noUpdates')"
@@ -65,11 +65,11 @@ function statusLabel(status: Types.UpdateStatus): string {
         </Pill>
         <Pill v-if="row.no_op" small>{{ t("updates.noOp") }}</Pill>
         <Pill :tone="statusTone(row.status)" small>{{ statusLabel(row.status) }}</Pill>
-        <span class="deploy-updates__meta muted small">
+        <span class="deploy-updates__meta ak-muted ak-small">
           {{ fmtDate(new Date(Number(row.start_ts))) }}
           <template v-if="row.username"> · {{ row.username }}</template>
         </span>
-        <span v-if="row.version" class="deploy-updates__version muted small">
+        <span v-if="row.version" class="deploy-updates__version ak-muted ak-small">
           {{ row.version.major }}.{{ row.version.minor }}.{{ row.version.patch }}
         </span>
       </li>
@@ -105,10 +105,10 @@ function statusLabel(status: Types.UpdateStatus): string {
   font-weight: 600;
   color: var(--text);
 }
-.small {
-  font-size: 0.78rem;
-}
-.muted {
-  color: var(--muted);
+
+.deploy-updates__meta,
+.deploy-updates__version {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 </style>

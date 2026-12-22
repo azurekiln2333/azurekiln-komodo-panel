@@ -77,7 +77,8 @@ const title = computed(() =>
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 300px;
+  min-width: 0;
+  max-width: min(300px, 100%);
 }
 
 .swarm-link.is-dimmed {

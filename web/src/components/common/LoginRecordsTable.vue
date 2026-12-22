@@ -127,11 +127,11 @@ function formatTime(ts: Types.I64 | undefined): string {
       </template>
 
       <template #cell-kind="{ row }">
-        <span class="ak-badge sm">{{ kindLabel(row as unknown as Types.LoginRecord) }}</span>
+        <span class="ak-badge is-sm">{{ kindLabel(row as unknown as Types.LoginRecord) }}</span>
       </template>
 
       <template #cell-second_factor="{ row }">
-        <span v-if="(row as unknown as Types.LoginRecord).second_factor" class="ak-badge sm">
+        <span v-if="(row as unknown as Types.LoginRecord).second_factor" class="ak-badge is-sm">
           {{ (row as unknown as Types.LoginRecord).second_factor }}
         </span>
         <span v-else class="ak-muted">—</span>

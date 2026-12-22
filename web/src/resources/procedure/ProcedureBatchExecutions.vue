@@ -1,5 +1,5 @@
 <template>
-  <div class="batch-exec">
+  <div class="ak-stack-sm">
     <Button
       variant="secondary"
       :disabled="!names.length || running"
@@ -8,7 +8,7 @@
       {{ t("resources.procedure.executions.run") }}
       <template v-if="names.length">({{ names.length }})</template>
     </Button>
-    <p v-if="error" class="is-critical">{{ error }}</p>
+    <p v-if="error" class="ak-text-danger ak-small">{{ error }}</p>
   </div>
 </template>
 

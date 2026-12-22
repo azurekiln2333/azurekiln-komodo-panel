@@ -56,7 +56,7 @@ const avatar = computed(() => {
       <div class="user-header-text">
         <div class="user-header-name-row">
           <h2 class="user-header-name">{{ username }}</h2>
-          <span class="ak-badge" :class="enabled ? 'ok' : 'danger'">
+          <span class="ak-badge" :class="enabled ? 'is-success' : 'is-danger'">
             {{ enabled ? t("common.enabled") : t("common.disabled") }}
           </span>
         </div>
@@ -81,7 +81,7 @@ const avatar = computed(() => {
   flex-wrap: wrap;
   padding: 16px;
 }
-.user-header-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.user-header-main { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 220px; }
 .user-avatar {
   display: grid;
   place-items: center;
@@ -97,7 +97,7 @@ const avatar = computed(() => {
 .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .user-header-text { min-width: 0; }
 .user-header-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.user-header-name { font-size: 20px; font-weight: 700; }
+.user-header-name { font-size: 20px; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
 .user-header-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
 .user-header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 </style>

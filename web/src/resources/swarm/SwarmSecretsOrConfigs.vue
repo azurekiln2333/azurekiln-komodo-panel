@@ -242,7 +242,7 @@ const rowKey = (row: Row) => row.ID ?? row.Name ?? "";
 
 <style scoped>
 .ak-mono {
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-family: var(--mono);
   font-size: 0.86em;
 }
 .ak-muted {

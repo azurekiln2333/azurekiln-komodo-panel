@@ -1,7 +1,7 @@
 <template>
-  <div class="cfg-shell">
+  <div class="build-info">
     <CfgGroup v-if="remoteError" :label="t('resources.build.info.remoteError')" with-border>
-      <p class="cfg-row-desc">{{ remotePath }}</p>
+      <p class="ak-hint">{{ remotePath }}</p>
       <pre class="build-error">{{ remoteError }}</pre>
       <button
         v-if="canEdit"
@@ -65,7 +65,7 @@
       <div v-for="(log, i) in lastBuild.logs" :key="i" class="build-log-stage">
         <header class="build-log-head">
           <strong>{{ log.stage }}</strong>
-          <span class="cfg-row-desc">
+          <span class="ak-hint">
             {{ t("resources.common.stage") }} {{ i + 1 }} / {{ lastBuild.logs.length }}
             <template v-if="log.start_ts"> · {{ fmtDuration(log.start_ts, log.end_ts) }}</template>
           </span>
@@ -105,7 +105,7 @@ import {
 const props = defineProps<{ id: string }>();
 const t = useResourceT();
 
-const perms = usePermissions({ type: "Build", id: props.id }) as unknown as { canWrite?: boolean };
+const perms = usePermissions({ type: "Build", id: props.id });
 
 const buildResp = useRead(
   "GetBuild",
@@ -114,14 +114,14 @@ const buildResp = useRead(
 );
 const build = computed(
   () =>
-    buildResp.data as unknown as
+    buildResp.data.value as unknown as
       | { config?: Types.BuildConfig; info?: Types.BuildInfo; name?: string }
       | undefined,
 );
 
 const canEdit = computed(
   () =>
-    !!perms?.canWrite &&
+    !!perms.value.canWrite &&
     (!!build.value?.config?.files_on_host ||
       !!build.value?.config?.repo ||
       !!build.value?.config?.linked_repo),
@@ -183,3 +183,80 @@ function initializeFile() {
   });
 }
 </script>
+
+<style scoped>
+.build-info {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rp-info-grid > .build-info {
+  grid-column: 1 / -1;
+}
+
+.build-error {
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-danger-soft);
+  color: var(--ak-danger);
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-fs-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.build-file {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.build-file .ak-btn {
+  justify-self: start;
+}
+
+.build-log-stage {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ak-border);
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface);
+}
+
+.build-log-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.build-log-block {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.build-log-label {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  font-weight: 600;
+}
+
+.build-log-command {
+  margin: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border-radius: var(--ak-radius-sm);
+  background: var(--ak-surface-2);
+  font-family: var(--ak-font-mono);
+  font-size: var(--ak-fs-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>

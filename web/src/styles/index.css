@@ -14,3 +14,13 @@
  */
 
 @import "./tokens.css";
+
+/*
+ * `@azurekiln/webui` pins the full-bleed save bar with a negative `bottom`,
+ * which clips its buttons in this panel because `.main-view` is the scroller.
+ * These unlayered rules win over the layered package styles at every width.
+ */
+.ak-save-bar.is-bleed {
+  bottom: 0;
+  margin-bottom: 0;
+}

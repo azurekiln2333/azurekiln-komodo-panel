@@ -36,7 +36,7 @@ const stackPath = computed(() => {
     <template v-else-if="target.type === 'Container'">
       <RouterLink
         :to="containerLink(target.params.server, target.params.container)"
-        class="hover-underline"
+        class="ak-link"
       >
         {{ target.params.container }}
       </RouterLink>
@@ -49,7 +49,7 @@ const stackPath = computed(() => {
         <RouterLink
           v-if="stackPath"
           :to="stackServiceLink(target.params.stack, target.params.service)"
-          class="hover-underline"
+          class="ak-link"
         >
           {{ target.params.service }}
         </RouterLink>

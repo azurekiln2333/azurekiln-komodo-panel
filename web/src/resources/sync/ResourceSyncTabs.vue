@@ -12,7 +12,7 @@ import { computed } from "vue";
 import { useI18n } from "@/i18n";
 import { usePermissions } from "@/lib/hooks";
 import { Tabs, type TabItem } from "@/ui";
-import { useFullResourceSync, useResourceSync } from "./index";
+import { useFullResourceSync } from "./index";
 import { useResourceSyncTabsView, type ResourceSyncTabsView } from "./hooks";
 import { syncFilesHidden } from "@/lib/sync";
 import ResourceSyncConfig from "./ResourceSyncConfig.vue";
@@ -23,15 +23,14 @@ const props = defineProps<{ id: string }>();
 const { t } = useI18n();
 
 const sync = useFullResourceSync(props.id);
-const listItem = useResourceSync(props.id);
 const permissions = usePermissions({ type: "ResourceSync", id: props.id });
 /** Core only returns the sync files with Write or Inspect on the Sync. */
 const infoDisabled = computed(() =>
   syncFilesHidden(permissions.value.level, permissions.value.specific),
 );
 const { view, setView, hideInfo, showExecute, showCommit } = useResourceSyncTabsView(
-  sync.value,
-  infoDisabled.value,
+  () => sync.value,
+  () => infoDisabled.value,
 );
 
 const tabs = computed<TabItem[]>(() => [
@@ -46,21 +45,6 @@ const tabs = computed<TabItem[]>(() => [
 ]);
 
 const activeView = computed<ResourceSyncTabsView>(() => view.value);
-
-const stateIntent = computed(() => {
-  switch (listItem?.info?.state) {
-    case "Ok":
-      return "good";
-    case "Syncing":
-      return "warning";
-    case "Failed":
-      return "critical";
-    case "Pending":
-      return "neutral";
-    default:
-      return "unknown";
-  }
-});
 </script>
 
 <template>
@@ -69,10 +53,19 @@ const stateIntent = computed(() => {
     :value="activeView"
     @update:value="(value: string) => setView(value as ResourceSyncTabsView)"
   >
-    <div class="sync-tabs" :class="`sync-tabs--${stateIntent}`">
+    <div class="sync-tabs">
       <ResourceSyncConfig v-if="activeView === 'Config'" :id="props.id" />
       <ResourceSyncInfo v-else-if="activeView === 'Info'" :id="props.id" />
       <ResourceSyncPending v-else :id="props.id" :view="activeView as 'Execute' | 'Commit'" />
     </div>
   </Tabs>
 </template>
+
+<style scoped>
+.sync-tabs {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding-top: 14px;
+}
+</style>

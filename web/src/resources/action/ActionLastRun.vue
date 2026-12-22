@@ -22,7 +22,7 @@
         <LogViewer :log="log.stdout" :auto-scroll="false" height="260px" />
       </div>
       <div v-if="log.stderr" class="action-last-run-block">
-        <header class="action-last-run-block-head is-critical">
+        <header class="action-last-run-block-head ak-text-danger">
           <span>{{ t("resources.common.stderr") }}</span>
         </header>
         <LogViewer :log="log.stderr" :auto-scroll="false" height="200px" />
@@ -39,7 +39,7 @@
         :key="i"
         class="action-last-run-block"
       >
-        <header class="action-last-run-block-head is-critical">
+        <header class="action-last-run-block-head ak-text-danger">
           <span>{{ entry.stage }}</span>
         </header>
         <LogViewer :log="entry.stderr" :auto-scroll="false" height="140px" />
@@ -119,3 +119,40 @@ const exitStatus = computed(() =>
 );
 const finishedTs = computed(() => finished.value?.start_ts);
 </script>
+
+<style scoped>
+.action-last-run {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ak-border);
+}
+
+.action-last-run-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.action-last-run-head h3 {
+  color: var(--ak-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.action-last-run-block {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.action-last-run-block-head {
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-xs);
+  font-weight: 600;
+}
+</style>

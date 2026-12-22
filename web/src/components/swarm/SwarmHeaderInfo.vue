@@ -83,6 +83,10 @@ const rowTone = (resource: unknown) =>
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
   cursor: default;
   font-size: 0.92rem;
   color: var(--text-2);
@@ -109,7 +113,9 @@ const rowTone = (resource: unknown) =>
   top: 100%;
   left: 0;
   z-index: 40;
-  min-width: 260px;
+  width: max-content;
+  max-width: min(360px, 78vw);
+  min-width: 200px;
   max-height: 320px;
   overflow: auto;
   padding: 8px;
@@ -125,9 +131,11 @@ const rowTone = (resource: unknown) =>
 
 .swarm-header-info__row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 12px;
+  min-width: 0;
   padding: 6px 8px;
   border: 1px solid var(--border);
   border-radius: var(--radius-4, 4px);

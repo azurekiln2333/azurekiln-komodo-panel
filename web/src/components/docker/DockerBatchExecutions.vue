@@ -197,7 +197,7 @@ const roster = computed(() =>
       >
         <template #icon-left>
           <svg
-            class="icon"
+            class="ak-icon"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -352,5 +352,9 @@ const roster = computed(() =>
 .batch-roster-name {
   font-family: var(--mono);
   font-size: 12px;
+}
+
+.batch-roster-server {
+  text-align: right;
 }
 </style>

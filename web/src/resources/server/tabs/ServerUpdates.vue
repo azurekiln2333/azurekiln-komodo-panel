@@ -46,6 +46,15 @@ function statusLabel(status: Types.UpdateStatus): string {
 
 <template>
   <SectionCard :title="t('updates.title')" :loading="updates.isPending.value">
+    <template #actions>
+      <RouterLink
+        class="ak-btn is-sm is-ghost"
+        :to="`/updates?type=Server&id=${props.id}`"
+      >
+        {{ t("common.viewAll") }}
+      </RouterLink>
+    </template>
+
     <EmptyState
       v-if="updates.data.value && !rows.length"
       :title="t('updates.noUpdates')"
@@ -81,9 +90,11 @@ function statusLabel(status: Types.UpdateStatus): string {
 
 .update-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 6px 10px;
   padding: 7px 8px;
+  min-width: 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -92,12 +103,14 @@ function statusLabel(status: Types.UpdateStatus): string {
 }
 
 .update-op {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   color: var(--text);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 550;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .update-op:hover {
@@ -106,7 +119,7 @@ function statusLabel(status: Types.UpdateStatus): string {
 }
 
 .update-meta {
-  flex: 1 1 auto;
+  flex: 1 1 160px;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -68,7 +68,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   >
     <svg
       v-if="copied"
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -81,7 +81,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     </svg>
     <svg
       v-else
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -108,7 +108,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   >
     <svg
       v-if="copied"
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -121,7 +121,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     </svg>
     <svg
       v-else
-      class="icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

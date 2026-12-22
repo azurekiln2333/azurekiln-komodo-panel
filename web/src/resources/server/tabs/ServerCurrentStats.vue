@@ -185,7 +185,8 @@ const network = computed(() => {
 .load-values,
 .net-values {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
 }
 
 .load-cell,

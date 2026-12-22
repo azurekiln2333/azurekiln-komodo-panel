@@ -4,7 +4,7 @@
   </Button>
 
   <Modal v-model:open="open" :title="t('resources.action.one')" narrow>
-    <div class="action-new">
+    <div class="action-new ak-stack">
       <label class="ak-label" for="action-new-name">
         {{ t("resources.common.name") }}
       </label>
@@ -18,7 +18,7 @@
         :placeholder="t('resources.action.one')"
         @keydown.enter.prevent="create"
       />
-      <p v-if="error" class="is-critical">{{ error }}</p>
+      <p v-if="error" class="ak-text-danger ak-small">{{ error }}</p>
     </div>
 
     <template #footer>
@@ -79,3 +79,9 @@ async function create() {
   }
 }
 </script>
+
+<style scoped>
+.action-new {
+  min-width: 0;
+}
+</style>

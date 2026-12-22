@@ -139,8 +139,8 @@ const sourceLabel = computed(() => {
 </template>
 
 <style scoped>
-.settings-tab { display: grid; gap: 12px; }
-.supporter-status { display: grid; gap: 6px; }
-.supporter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.settings-tab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.supporter-status { display: grid; gap: 6px; min-width: 0; }
+.supporter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .supporter-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 </style>

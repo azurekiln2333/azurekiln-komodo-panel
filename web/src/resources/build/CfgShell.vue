@@ -1,10 +1,10 @@
 <template>
-  <section class="cfg-shell">
-    <div class="cfg-groups">
+  <section class="ak-config-layout">
+    <div class="ak-config-layout">
       <slot />
     </div>
 
-    <div v-if="showSaveBar" class="cfg-savebar" role="region">
+    <div v-if="showSaveBar" class="cfg-savebar ak-save-bar" role="region">
       <span class="cfg-savebar-text">
         <template v-if="disabled">{{ t("resources.common.readOnly") }}</template>
         <template v-else-if="dirty">{{
@@ -72,3 +72,28 @@ if (typeof window !== "undefined") {
   onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
 }
 </script>
+
+<style scoped>
+.cfg-savebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cfg-savebar-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--ak-muted);
+  font-size: var(--ak-fs-small);
+}
+
+.cfg-savebar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+</style>

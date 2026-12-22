@@ -1,13 +1,12 @@
 <template>
-  <div class="cfg-shell">
-    <div class="tab-bar" role="tablist">
+  <div class="build-tabs ak-config-layout">
+    <div class="ak-tabs" role="tablist">
       <button
         v-for="tab in tabs"
         :key="tab.value"
         type="button"
         role="tab"
-        class="tab"
-        :class="{ 'tab-active': tab.value === view }"
+        class="ak-tab"
         :aria-selected="tab.value === view"
         :disabled="tab.disabled"
         @click="view = tab.value"
@@ -106,3 +105,16 @@ const tabs = computed(() => [
 
 const view = ref<BuildTab>("config");
 </script>
+
+<style scoped>
+.build-tabs {
+  min-width: 0;
+}
+
+.tab-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding-top: 14px;
+}
+</style>

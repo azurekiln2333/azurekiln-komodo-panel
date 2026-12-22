@@ -30,3 +30,13 @@ withDefaults(
     </div>
   </div>
 </template>
+
+<style scoped>
+/* The webui sheet defines the label / desc / control slots individually; the
+ * text column that stacks them had no rule of its own. */
+.ak-config-item-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+</style>

@@ -138,6 +138,6 @@ const error = computed(() => {
 </template>
 
 <style scoped>
-.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .inline-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
 </style>

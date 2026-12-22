@@ -157,7 +157,7 @@ function askToggleAdmin() {
       <div v-if="workload" class="ak-alert is-info workload-notice">
         <div>
           <p>{{ t("users.workloadNotice") }}</p>
-          <RouterLink v-if="me?.super_admin" :to="`/settings/trusted-issuers/${workload.issuer_id}`" class="hover-underline">
+          <RouterLink v-if="me?.super_admin" :to="`/settings/trusted-issuers/${workload.issuer_id}`" class="ak-link">
             <b>{{ t("users.manageTrustedIssuer") }}</b>
           </RouterLink>
           <p v-else class="ak-muted">{{ t("users.superAdminOnly") }}</p>
@@ -214,7 +214,7 @@ function askToggleAdmin() {
       <SectionCard v-if="user.enabled && !user.admin" :title="t('users.groups')">
         <DataTable :rows="memberRows" :columns="groupColumns" :empty-text="t('users.noGroups')">
           <template #cell-name="{ row }">
-            <RouterLink :to="`/user-groups/${oidOf(asRow<Types.UserGroup>(row)) ?? ''}`" class="hover-underline">{{ row.name }}</RouterLink>
+            <RouterLink :to="`/user-groups/${oidOf(asRow<Types.UserGroup>(row)) ?? ''}`" class="ak-link">{{ row.name }}</RouterLink>
           </template>
           <template #cell-remove="{ row }">
             <Button
@@ -257,12 +257,13 @@ function askToggleAdmin() {
 </template>
 
 <style scoped>
-.user-page { display: grid; gap: 16px; }
-.user-admin-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.user-page { display: grid; gap: 16px; min-width: 0; }
+.user-admin-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .inline-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
-.user-description-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.user-description-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.user-description-row p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .user-description-edit { display: grid; gap: 8px; }
-.user-description-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.user-add-group { margin-top: 10px; max-width: 280px; }
+.user-description-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.user-add-group { margin-top: 10px; max-width: 280px; min-width: 0; }
 .workload-notice { align-items: flex-start; }
 </style>

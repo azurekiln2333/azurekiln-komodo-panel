@@ -142,7 +142,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <SectionCard :title="title ?? t('terminals.terminal')" class="terminal-section">
+  <SectionCard :title="title ?? t('terminals.terminal')">
     <template #icon>
       <TerminalIcon :size="16" />
     </template>
@@ -200,7 +200,7 @@ onBeforeUnmount(() => {
         </Button>
         <RouterLink
           v-if="selected"
-          class="ak-btn is-sm btn-link"
+          class="ak-btn is-sm ak-link"
           :to="targetPath({ name: selected, target } as Types.Terminal)"
         >
           <ExternalLink :size="14" />
@@ -261,6 +261,8 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
+  min-width: 0;
   padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -283,6 +285,7 @@ onBeforeUnmount(() => {
 .terminal-dot {
   width: 8px;
   height: 8px;
+  flex: none;
   border-radius: 999px;
   background: var(--ok);
 }
@@ -292,6 +295,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
 .terminal-section-body {

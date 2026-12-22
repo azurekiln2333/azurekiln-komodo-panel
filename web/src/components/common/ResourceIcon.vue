@@ -39,7 +39,7 @@ const path = computed(() => PATHS[props.type] ?? PATHS.System);
 
 <template>
   <svg
-    class="icon"
+    class="resource-glyph"
     :width="size"
     :height="size"
     viewBox="0 0 24 24"
@@ -54,3 +54,11 @@ const path = computed(() => PATHS[props.type] ?? PATHS.System);
     <path :d="path" />
   </svg>
 </template>
+
+<style scoped>
+/* Sized by the `size` prop, so no fixed-size icon class here. */
+.resource-glyph {
+  flex: none;
+  vertical-align: middle;
+}
+</style>

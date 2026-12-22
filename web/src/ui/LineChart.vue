@@ -356,3 +356,19 @@ const hasHover = computed(() => hovered.value != null && tooltipRows.value.lengt
     </ul>
   </div>
 </template>
+
+<style scoped>
+/* Tooltip row cells: the name grows and clips, the value keeps its width. */
+.tt-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-val {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+</style>

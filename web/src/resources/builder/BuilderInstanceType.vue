@@ -14,8 +14,8 @@ import { useBuilder } from "./index";
 
 const props = defineProps<{ id: string }>();
 const { t } = useI18n();
-const builder = useBuilder(props.id);
-const info = computed(() => builder?.info);
+const builder = computed(() => useBuilder(props.id));
+const info = computed(() => builder.value?.info);
 
 const serverIds = computed(() =>
   info.value?.builder_type === "Server"
@@ -38,3 +38,13 @@ const serverIds = computed(() =>
   </span>
   <span v-else class="ak-muted">—</span>
 </template>
+
+<style scoped>
+.builder-instance-type {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+</style>

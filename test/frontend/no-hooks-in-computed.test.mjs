@@ -193,8 +193,13 @@ test("dashboard resource icons never register queries on each render", () => {
     const start = source.indexOf("const " + type + "Icon:");
     const end = source.indexOf(type + "Icon.displayName", start);
     assert.ok(start >= 0 && end > start, type);
+    const block = source.slice(start, end);
+    // `defineComponent({ setup() { ... } })` runs its hooks exactly once per
+    // mounted icon, so a query observer there is safe. A functional component
+    // (plain arrow body) re-runs them on every render and must not register.
+    if (/defineComponent\s*\(/.test(block)) continue;
     assert.doesNotMatch(
-      source.slice(start, end),
+      block,
       /use(?:Swarm|StackListItem|Deployment|Read|Query|ListItemQuery)\s*[(]/,
       type + " icon must use the shared item cache when rendering",
     );

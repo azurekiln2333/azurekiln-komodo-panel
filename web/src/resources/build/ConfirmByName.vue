@@ -9,8 +9,8 @@
   </button>
 
   <CfgModal v-model="isOpen" :title="title">
-    <div class="confirm-body">
-      <p class="cfg-row-desc">
+    <div class="confirm-body ak-stack-sm">
+      <p class="ak-hint">
         {{ t("resources.common.confirmByName", { name: confirmText }) }}
       </p>
       <input
@@ -21,7 +21,7 @@
         spellcheck="false"
         @keydown.enter.prevent="submit"
       />
-      <p v-if="mismatch" class="json-editor-error">
+      <p v-if="mismatch" class="confirm-body__error">
         {{ t("resources.common.nameMismatch") }}
       </p>
     </div>
@@ -88,3 +88,15 @@ function submit() {
   emit("confirm");
 }
 </script>
+
+<style scoped>
+.confirm-body {
+  min-width: 0;
+}
+
+.confirm-body__error {
+  color: var(--ak-danger);
+  font-size: var(--ak-fs-small);
+  line-height: 1.5;
+}
+</style>

@@ -30,9 +30,7 @@ type BuildListItemLite = {
 const info = computed(
   () => (useListItem("Build", props.id) as BuildListItemLite | undefined)?.info,
 );
-const perms = usePermissions({ type: "Build", id: props.id }) as unknown as {
-  canExecute?: boolean;
-};
+const perms = usePermissions({ type: "Build", id: props.id });
 const { mutate, isPending } = useWrite("RefreshBuildCache", {
   onSuccess: () => {
     inv(["ListBuilds"], ["GetBuild", { build: props.id }]);
@@ -44,7 +42,7 @@ const pending = isPending;
 
 const visible = computed(
   () =>
-    !!perms?.canExecute &&
+    !!perms.value.canExecute &&
     (!!info.value?.files_on_host ||
       !!info.value?.linked_repo ||
       !!info.value?.repo),

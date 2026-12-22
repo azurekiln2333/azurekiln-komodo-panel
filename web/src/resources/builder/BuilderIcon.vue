@@ -15,7 +15,7 @@ const px = computed(() =>
 
 <template>
   <Wrench
-    class="resource-icon"
+    class="ak-icon"
     :size="px"
     :style="{ flex: '0 0 auto' }"
     aria-hidden="true"

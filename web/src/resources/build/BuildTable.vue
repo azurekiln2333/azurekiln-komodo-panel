@@ -18,7 +18,7 @@
       <FileSource :info="rowOf(row).info" />
     </template>
     <template #cell-version="{ row }">
-      <span class="cell-numeric">{{ fmtVersion(rowOf(row).info.version) }}</span>
+      <span class="ak-mono">{{ fmtVersion(rowOf(row).info.version) }}</span>
     </template>
     <template #cell-state="{ row }">
       <BuildState :id="rowOf(row).id" />
@@ -120,3 +120,9 @@ function onSort(next: DataTableSort | null) {
   props.onServerSort({ sort_by: next.key, sort_desc: next.desc });
 }
 </script>
+
+<style scoped>
+.build-table {
+  min-width: 0;
+}
+</style>

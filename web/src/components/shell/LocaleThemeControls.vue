@@ -52,7 +52,7 @@ const ModeIcon = computed(() => {
   <div class="locale-theme" :class="{ compact }">
     <div
       v-if="!themeOnly"
-      class="ak-segmented is-sm locale-seg"
+      class="ak-segmented is-sm"
       role="group"
       :aria-label="t('locale.label')"
     >

@@ -16,11 +16,25 @@
       </template>
 
       <template #cell-server="{ row }">
-        <span class="ak-small">{{ rowOf(row).info.server_name || rowOf(row).info.server_id || "—" }}</span>
+        <span v-if="rowOf(row).info.server_name" class="ak-small">{{ rowOf(row).info.server_name }}</span>
+        <ResourceLink
+          v-else-if="rowOf(row).info.server_id"
+          type="Server"
+          :id="rowOf(row).info.server_id ?? ''"
+          :icon-size="14"
+        />
+        <span v-else class="ak-small">—</span>
       </template>
 
       <template #cell-builder="{ row }">
-        <span class="ak-small">{{ rowOf(row).info.builder_name || rowOf(row).info.builder_id || "—" }}</span>
+        <span v-if="rowOf(row).info.builder_name" class="ak-small">{{ rowOf(row).info.builder_name }}</span>
+        <ResourceLink
+          v-else-if="rowOf(row).info.builder_id"
+          type="Builder"
+          :id="rowOf(row).info.builder_id ?? ''"
+          :icon-size="14"
+        />
+        <span v-else class="ak-small">—</span>
       </template>
 
       <template #cell-repo="{ row }">

@@ -146,6 +146,12 @@ onBeforeUnmount(() =>
   min-width: 0;
 }
 
+/* Chip row + the add input, wrapping inside a narrow meta column. */
+.tags-selector {
+  align-items: center;
+  min-width: 0;
+}
+
 .tags-input {
   flex: 1 1 160px;
   min-width: 120px;

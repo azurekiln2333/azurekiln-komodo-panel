@@ -42,4 +42,20 @@ withDefaults(
 .ak-card-body.is-compact {
   padding-top: 4px;
 }
+
+/* WebUI sizes `.ak-card-title` on the div; the `h2` inside would otherwise
+ * pick up the browser default (1.5em bold) and grow past the card header. */
+.ak-card-title h2 {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+}
+
+/* `.ak-card-head` is `justify-content: space-between`: with no icon slot
+ * before the title, `space-between` alone pushes the title to the far
+ * right. Let the title take the free space so it stays left-aligned. */
+.ak-card-title {
+  margin-right: auto;
+  min-width: 0;
+}
 </style>

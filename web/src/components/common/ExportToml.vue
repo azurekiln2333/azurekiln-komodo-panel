@@ -151,3 +151,12 @@ const loading = computed(() => unwrap<boolean>(activeQuery.value.isPending) === 
     </div>
   </Modal>
 </template>
+
+<style scoped>
+.export-toml-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+</style>

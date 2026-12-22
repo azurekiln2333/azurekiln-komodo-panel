@@ -186,7 +186,7 @@ function close() {
           <input
             :id="fieldId"
             v-model="address"
-            class="ak-input is-ak-mono"
+            class="ak-input ak-mono"
             type="text"
             placeholder="12.34.56.78:8120"
             autocomplete="off"
@@ -214,7 +214,7 @@ function close() {
           <input
             :id="fieldId"
             v-model="externalAddress"
-            class="ak-input is-ak-mono"
+            class="ak-input ak-mono"
             type="text"
             placeholder="my.server.int"
             autocomplete="off"
@@ -281,10 +281,6 @@ function close() {
 .new-server {
   display: grid;
   gap: 14px;
-}
-
-.ak-mono {
-  font-family: var(--mono);
 }
 
 .copy-note {

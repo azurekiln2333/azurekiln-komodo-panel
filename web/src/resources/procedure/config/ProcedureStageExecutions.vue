@@ -85,3 +85,21 @@ function insertStage(at: number) {
   commit(next);
 }
 </script>
+
+<style scoped>
+.procedure-stage-executions {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.procedure-stages {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.procedure-add-stage {
+  justify-self: start;
+}
+</style>

@@ -10,7 +10,7 @@
       @click="refresh"
     >
       <svg
-        class="icon"
+        class="ak-icon"
         :class="{ 'ak-spin': pending }"
         viewBox="0 0 24 24"
         width="16"

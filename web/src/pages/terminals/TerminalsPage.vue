@@ -123,8 +123,10 @@ function refreshList() {
     <div class="terminals-toolbar">
       <div class="ak-input-wrap has-leading">
         <svg
-          class="leading-icon"
+          class="ak-input-leading ak-icon"
           viewBox="0 0 24 24"
+          width="16"
+          height="16"
           fill="none"
           stroke="currentColor"
           stroke-width="2"
@@ -248,7 +250,7 @@ function refreshList() {
 }
 
 .terminals-toolbar .ak-input-wrap {
-  min-width: 220px;
+  min-width: min(220px, 100%);
   flex: 0 1 320px;
 }
 

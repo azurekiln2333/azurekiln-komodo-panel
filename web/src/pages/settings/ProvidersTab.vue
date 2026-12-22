@@ -368,10 +368,10 @@ function askDeleteRegistry(id: string, domain: string) {
 </template>
 
 <style scoped>
-.settings-tab { display: grid; gap: 12px; }
+.settings-tab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 .settings-tab-stack { align-content: start; }
-.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.settings-cell-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.providers-from-config { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.settings-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.settings-cell-row { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.providers-from-config { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .providers-fresh { margin: 0; }
 </style>

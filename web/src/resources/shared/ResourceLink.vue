@@ -99,10 +99,18 @@ const to = computed(() =>
     : undefined,
 );
 
-const label = computed(
-  () =>
-    item.value?.name ??
-    (resourceType.value ? t("common.loading") : props.id),
+/** The list came back without this id: deleted, or not readable. */
+const unresolved = computed(() => !!itemQuery?.data.value && !item.value);
+
+const label = computed(() => {
+  if (item.value) return item.value.name;
+  if (!resourceType.value) return props.id;
+  return unresolved.value ? t("common.unknown") : t("common.loading");
+});
+
+/** The label the template shows, also used for the tooltip. */
+const title = computed(() =>
+  resourceType.value ? `${resourceType.value} - ${item.value?.name ?? label.value}` : label.value,
 );
 </script>
 
@@ -111,7 +119,7 @@ const label = computed(
     v-if="to && resourceType"
     :to="to"
     class="resource-link"
-    :title="`${resourceType} - ${item?.name ?? id}`"
+    :title="title"
   >
     <ResourceIcon
       :type="resourceType"
@@ -162,5 +170,11 @@ const label = computed(
 
 .resource-link.missing {
   color: var(--muted);
+}
+
+/* A `System` target is a plain label, not a link. */
+.resource-link.system-target {
+  color: var(--ak-muted);
+  white-space: normal;
 }
 </style>

@@ -166,11 +166,17 @@ void LogOut;
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
+}
+
+.profile-identity > div {
+  min-width: 0;
 }
 
 .profile-avatar {
   width: 52px;
   height: 52px;
+  flex: none;
   border-radius: 14px;
   display: grid;
   place-items: center;
@@ -183,6 +189,7 @@ void LogOut;
 .profile-name {
   margin: 0;
   font-size: 1.35rem;
+  overflow-wrap: anywhere;
 }
 
 .profile-badges {
@@ -236,5 +243,6 @@ void LogOut;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 </style>

@@ -208,7 +208,7 @@ const crumbs = computed(() => [
                 type="Server"
                 :id="id"
               />
-              <RouterLink v-else-if="type === 'servers'" :to="parentLink" class="hover-underline">
+              <RouterLink v-else-if="type === 'servers'" :to="parentLink" class="ak-link">
                 {{ container }}
               </RouterLink>
               <ResourceLink v-else-if="type === 'stacks'" type="Stack" :id="id" />
@@ -319,6 +319,8 @@ const crumbs = computed(() => [
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .term-badge {

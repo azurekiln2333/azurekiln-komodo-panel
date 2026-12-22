@@ -135,12 +135,12 @@ const { selected, setSelected } = useDockerSelection("Container", () =>
 );
 
 const columns = computed<DataTableColumn[]>(() => [
-  { key: "name", label: t("common.name"), sortable: true },
-  { key: "server_id", label: t("nav.servers"), sortable: true },
-  { key: "state", label: t("docker.state"), sortable: true, width: "140px" },
-  { key: "image", label: t("docker.image"), sortable: true },
-  { key: "ports", label: t("docker.ports"), width: "220px", hideOnSmall: true },
-  { key: "volumes", label: t("docker.volumes"), hideOnSmall: true },
+  { key: "name", label: t("common.name"), sortable: true, width: "18%" },
+  { key: "server_id", label: t("nav.servers"), sortable: true, width: "12%" },
+  { key: "state", label: t("docker.state"), sortable: true, width: "200px" },
+  { key: "image", label: t("docker.image"), sortable: true, width: "20%" },
+  { key: "ports", label: t("docker.ports"), width: "15%", hideOnSmall: true },
+  { key: "volumes", label: t("docker.volumes"), width: "20%", hideOnSmall: true },
 ]);
 
 function containerAt(row: Record<string, unknown>): Types.ContainerListItem {
@@ -210,6 +210,7 @@ const hasNextPage = computed(() => containers.value.length >= PAGE_SIZE);
     </div>
 
     <DataTable
+      class="containers-table"
       v-model:sort="sort"
       :columns="columns"
       :rows="rows"
@@ -251,13 +252,14 @@ const hasNextPage = computed(() => containers.value.length >= PAGE_SIZE);
       </template>
 
       <template #cell-image="{ row }">
-        <DockerLink
-          v-if="containerAt(row).image"
-          type="Image"
-          :server-id="containerAt(row).server_id ?? ''"
-          :name="containerAt(row).image"
-          :id="containerAt(row).image_id"
-        />
+        <div v-if="containerAt(row).image" class="cell-image">
+          <DockerLink
+            type="Image"
+            :server-id="containerAt(row).server_id ?? ''"
+            :name="containerAt(row).image"
+            :id="containerAt(row).image_id"
+          />
+        </div>
         <span v-else class="ak-muted">—</span>
       </template>
 
@@ -297,9 +299,21 @@ const hasNextPage = computed(() => containers.value.length >= PAGE_SIZE);
   flex: 1 1 auto;
 }
 
+/* Wide table scrolls inside `.ak-table-scroll`; keep server names and other
+ * cell text on one line so narrow viewports scroll horizontally instead of
+ * breaking a name one letter per line. */
+.containers-table :deep(.ak-table) {
+  min-width: 960px;
+}
+
+.containers-table :deep(.ak-table td) {
+  white-space: nowrap;
+}
+
 .docker-server-link {
   color: var(--accent);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .docker-server-link:hover {
@@ -310,5 +324,26 @@ const hasNextPage = computed(() => containers.value.length >= PAGE_SIZE);
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* DockerLink caps its name at 260px; inside a table cell that would push
+ * the image and volume columns wider than their column. Let it ellipsis
+ * at the cell width instead. */
+.vol-list :deep(.docker-link),
+.cell-image :deep(.docker-link) {
+  max-width: 100%;
+}
+
+.vol-list :deep(.docker-link-name),
+.cell-image :deep(.docker-link-name) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cell-image {
+  min-width: 0;
+  max-width: 100%;
 }
 </style>

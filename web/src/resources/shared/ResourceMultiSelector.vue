@@ -98,6 +98,14 @@ const options = computed<Array<{ value: string; label: string }>>(() => {
 const open = ref(false);
 const root = ref<HTMLElement | null>(null);
 
+/**
+ * The chips are only the picked values. `options` also lists what can be
+ * picked, so rendering it directly showed every option as selected.
+ */
+const chips = computed(() =>
+  options.value.filter((option) => props.modelValue.includes(option.value)),
+);
+
 function add(value: string) {
   if (!value || props.modelValue.includes(value)) return;
   emit("update:modelValue", [...props.modelValue, value]);
@@ -134,7 +142,7 @@ const resolvedPlaceholder = computed(
 <template>
   <div ref="root" class="resource-multi-selector">
     <div class="rms-field" :class="{ disabled }" @click="open = true">
-      <span v-for="option in options" :key="option.value" class="rms-chip">
+      <span v-for="option in chips" :key="option.value" class="rms-chip">
         <span class="ak-truncate">{{ option.label }}</span>
         <button
           v-if="!disabled"

@@ -1,5 +1,5 @@
 <template>
-  <div class="procedure-config">
+  <div class="procedure-config ak-config-layout">
     <template v-if="config">
       <CfgShell
         :dirty="dirty"
@@ -227,3 +227,9 @@ const formatOptions = computed(() => [
   { value: "Cron", label: t("resources.common.schedule") + " (CRON)" },
 ]);
 </script>
+
+<style scoped>
+.procedure-config {
+  min-width: 0;
+}
+</style>

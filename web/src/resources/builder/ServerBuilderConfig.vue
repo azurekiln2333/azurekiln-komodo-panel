@@ -92,8 +92,8 @@ function reset() {
           t('If multiple servers are configured, builds will be distributed among them.')
         "
       >
-        <div class="server-ids">
-          <div v-for="(serverId, index) in serverIds" :key="index" class="server-ids__row">
+        <div class="server-ids ak-stack-sm">
+          <div v-for="(serverId, index) in serverIds" :key="index" class="server-ids__row ak-row">
             <ResourceSelector
               type="Server"
               :exclude-ids="serverIds.filter((id) => id !== serverId)"
@@ -120,3 +120,20 @@ function reset() {
   </ConfigLayout>
 </template>
 
+
+<style scoped>
+.server-ids {
+  min-width: 0;
+}
+
+.server-ids__row {
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.server-ids__row > :deep(*:not(button)) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+</style>

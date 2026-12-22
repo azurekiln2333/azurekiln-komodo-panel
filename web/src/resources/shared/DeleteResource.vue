@@ -112,3 +112,11 @@ function confirm() {
     </ConfirmModal>
   </span>
 </template>
+
+<style scoped>
+.delete-resource {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+</style>

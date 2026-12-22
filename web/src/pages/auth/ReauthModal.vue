@@ -186,6 +186,11 @@ function cancel() {
 .reauth-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.reauth-hint {
+  overflow-wrap: anywhere;
 }
 </style>

@@ -221,7 +221,6 @@ const sections = computed<TableSection[]>(() => {
           <ResourceLink
             :type="section.type"
             :id="(row as Row).id"
-            class="dashboard-tables__link"
           />
         </template>
 
@@ -278,6 +277,7 @@ const sections = computed<TableSection[]>(() => {
 
 .dashboard-tables__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -288,6 +288,7 @@ const sections = computed<TableSection[]>(() => {
   align-items: center;
   gap: 7px;
   min-width: 0;
+  max-width: 100%;
   padding: 4px 6px;
   border: 0;
   border-radius: var(--radius-sm);
@@ -321,6 +322,12 @@ const sections = computed<TableSection[]>(() => {
 
 .dashboard-tables__all:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 460px) {
+  .dashboard-tables__all {
+    margin-left: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,3 +29,12 @@ withDefaults(
     <CopyButton :content="value" size="sm" />
   </span>
 </template>
+
+<style scoped>
+/* Webui styles `.ak-copy-text` (row) but the value itself needs to grow and
+ * clip inside it; without this the long value pushes the copy button out. */
+.ak-copy-text-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+</style>

@@ -5,10 +5,10 @@
  * shared resource engine expects, so `/swarms` and `/swarms/:id` render without
  * any Swarm-specific page code.
  */
-import { computed, h, type Component, type ComputedRef } from "vue";
+import { computed, defineComponent, h, type Component, type ComputedRef } from "vue";
 import { Network } from "@/ui/ak-icons";
 import type { SwarmListItem } from "@/api/komodo-client/types";
-import { useListItem, useRead } from "@/lib/hooks";
+import { useRead } from "@/lib/hooks";
 import { useI18n } from "@/i18n";
 import type { RequiredResourceComponents } from "@/resources/shared/types";
 import SwarmTable from "@/resources/swarm/SwarmTable.vue";
@@ -23,39 +23,68 @@ import {
   SwarmSecretsHeaderInfo,
 } from "@/resources/swarm/header-info";
 import { swarmStateIntention, swarmIntentionColor } from "@/components/swarm/color";
+import { intentionTone } from "@/components/swarm/tone";
+import { StatusBadge } from "@/ui";
 import { useSwarm, useFullSwarm } from "@/resources/swarm/use-swarm";
 
 const { t } = useI18n();
 
-/** The Swarm `Icon` component: a Network glyph tinted by the Swarm's state. */
-const SwarmIcon: Component = (props: {
-  id?: string;
-  size?: number | string;
-  noColor?: boolean;
-}) => {
-  const state = useListItem("Swarm", props.id)?.info.state;
-  return h(Network as Component, {
-    size: props.size ?? 16,
-    color: props.noColor
-      ? undefined
-      : state ? swarmIntentionColor(swarmStateIntention(state)) : "var(--muted)",
-    "stroke-width": 1.8,
-  });
-};
+/**
+ * `defineComponent` returns a `Component`, whose union type does not declare
+ * `displayName`; the registry guard tests key off the `X.displayName` marker,
+ * so the assignment stays and only its target type is widened.
+ */
+type NamedComponent = Component & { displayName?: string };
+
+/**
+ * The Swarm `Icon` component: a Network glyph tinted by the Swarm's state.
+ *
+ * The lookup runs in `setup`, which executes exactly once per mounted icon.
+ * A plain function component would re-run `useSwarm` (and therefore its
+ * `useRead("ListSwarms")` observer, `watch` and cache subscription) on every
+ * render; that sync watch writes reactive state while the render effect is
+ * running, which re-triggers the render and freezes the page. Same reasoning
+ * as `lib/list-item-lookup.ts`.
+ */
+const SwarmIcon: NamedComponent = defineComponent({
+  name: "SwarmIcon",
+  props: {
+    id: { type: String, default: undefined },
+    size: { type: [Number, String], default: 16 },
+    noColor: { type: Boolean, default: false },
+  },
+  setup(props) {
+    const swarm = useSwarm(props.id);
+    return () => {
+      const state = swarm.value?.info.state;
+      return h(Network as Component, {
+        size: props.size ?? 16,
+        color: props.noColor
+          ? undefined
+          : state
+            ? swarmIntentionColor(swarmStateIntention(state))
+            : "var(--muted)",
+        "stroke-width": 1.8,
+      });
+    };
+  },
+});
 SwarmIcon.displayName = "SwarmIcon";
 
 /** The state badge for a Swarm row. */
-const SwarmState: Component = (props: { id: string }) => {
-  const swarm = useSwarm(props.id);
-  return h(
-    "span",
-    {
-      class: "status-badge",
-      "data-intent": swarmStateIntention(swarm.value?.info.state),
-    },
-    swarm.value?.info.state ?? "",
-  );
-};
+const SwarmState: NamedComponent = defineComponent({
+  name: "SwarmState",
+  props: { id: { type: String, required: true } },
+  setup(props) {
+    const swarm = useSwarm(props.id);
+    const state = computed(() => swarm.value?.info.state);
+    return () =>
+      h(StatusBadge, {
+        label: state.value ?? "",
+        tone: intentionTone(swarmStateIntention(state.value)),
+      });
+  },
+});
 SwarmState.displayName = "SwarmState";
 
 /** Dashboard summary cards (`GetSwarmsSummary`). */

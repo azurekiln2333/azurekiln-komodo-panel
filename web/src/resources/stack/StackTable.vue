@@ -11,6 +11,7 @@ import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import type { StackListItem } from "@/api/komodo-client/types";
 import { useI18n } from "@/i18n";
+import { useRead } from "@/lib/hooks";
 import FileSource from "@/components/common/FileSource.vue";
 import TagList from "@/components/common/TagList.vue";
 import {
@@ -70,9 +71,17 @@ const columns = computed<DataTableColumn[]>(() => [
   { key: "tags", label: t("resources.sectionTags"), sortable: true },
 ]);
 
+/** `linked_repo` holds an id; sorting follows the Repo name on screen. */
+const repos = useRead("ListRepos", {}).data;
+const repoNames = computed(
+  () => new Map((repos.value ?? []).map((repo) => [repo.id, repo.name])),
+);
+
 function sourceLabel(stack: StackListItem): string {
   if (stack.info.files_on_host) return t("stacks.table.sourceHost");
-  if (stack.info.linked_repo) return stack.info.linked_repo;
+  if (stack.info.linked_repo) {
+    return repoNames.value.get(stack.info.linked_repo) ?? stack.info.linked_repo;
+  }
   if (stack.info.repo) {
     return stack.info.branch
       ? `${stack.info.repo}:${stack.info.branch}`
@@ -147,9 +156,11 @@ function asRow(row: Record<string, unknown>): StackRow {
       </template>
 
       <template #cell-source="{ row }">
-        <FileSource :info="asRow(row).info" />
-        <span v-if="asRow(row).info.branch" class="stack-table__branch ak-small ak-muted">
-          {{ asRow(row).info.branch }}
+        <span class="stack-table__source">
+          <FileSource :info="asRow(row).info" />
+          <span v-if="asRow(row).info.branch" class="ak-small ak-muted">
+            {{ asRow(row).info.branch }}
+          </span>
         </span>
       </template>
 
@@ -240,7 +251,11 @@ function asRow(row: Record<string, unknown>): StackRow {
   text-decoration: underline;
 }
 
-.stack-table__branch {
-  margin-left: 4px;
+.stack-table__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
 }
 </style>

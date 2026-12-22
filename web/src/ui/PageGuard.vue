@@ -40,7 +40,7 @@ const { t } = useI18n();
 <template>
   <div v-if="loading" class="page-guard ak-row" role="status" aria-live="polite">
     <svg
-      class="icon ak-icon ak-spin"
+      class="ak-icon ak-spin"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -56,7 +56,7 @@ const { t } = useI18n();
   <div v-else-if="forbidden" class="ak-empty">
     <div class="ak-empty-icon">
       <svg
-        class="icon ak-icon"
+        class="ak-icon"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -75,7 +75,7 @@ const { t } = useI18n();
 
   <div v-else-if="error" class="ak-alert is-danger" role="alert">
     <svg
-      class="icon ak-icon"
+      class="ak-icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

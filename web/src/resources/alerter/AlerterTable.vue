@@ -6,7 +6,7 @@ import { computed } from "vue";
 import { useI18n } from "@/i18n";
 import { DataTable, Pill, StatusBadge, type DataTableColumn, type DataTableSort } from "@/ui";
 import ResourceLink from "@/resources/shared/ResourceLink.vue";
-import TagBadge from "@/components/common/TagBadge.vue";
+import TagList from "@/components/common/TagList.vue";
 import { Types } from "@/api/komodo-client";
 
 const props = withDefaults(
@@ -102,12 +102,8 @@ function onSelect(keys: Array<string | number>) {
       />
     </template>
     <template #cell-tags="{ row }">
-      <span class="row-tags">
-        <TagBadge
-          v-for="tag in rowOf(row).tags ?? []"
-          :key="tag"
-          :name="tag"
-        />
+      <span class="ak-chips">
+        <TagList :tag-ids="rowOf(row).tags ?? []" />
       </span>
     </template>
   </DataTable>

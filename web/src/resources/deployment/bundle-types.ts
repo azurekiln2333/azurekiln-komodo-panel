@@ -20,7 +20,10 @@ export interface RequiredResourceComponents {
   State?: Component;
   ResourcePageHeader?: Component;
   Config?: Component;
-  Executions?: Record<string, Component>;
+  /** The whole button group as one component (`id`). */
+  Executions?: Component;
+  /** The bundle's `Config` is its own full tab set; the page renders it directly. */
+  ownsBodyTabs?: boolean;
   Info?: Record<string, Component>;
   Versions?: Component;
   Stats?: Component;
