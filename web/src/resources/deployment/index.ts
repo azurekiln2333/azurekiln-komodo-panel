@@ -207,9 +207,6 @@ export const DeploymentComponents = {
     Image: DeploymentImage,
     State: DeploymentActionStateBadge,
     UpdateAvailable: DeploymentUpdateAvailable,
-    Inspect: DeploymentInspectSection,
-    Stats: DeploymentStatsSection,
-    Tasks: DeploymentTasks,
   },
 
   /** One component renders the whole button group. */
