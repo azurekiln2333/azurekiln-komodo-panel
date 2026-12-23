@@ -2,12 +2,12 @@
  * The app root: a state machine, not a layout.
  *
  * It exists to guarantee a flash free first paint (matching
- * `azurekiln-gateway-checkin` `b26b397`): while the `?token=` redemption or
- * the first `GetUser` is in flight the user sees `BootScreen`, never the
- * login form nor a half authenticated shell.
+ * `azurekiln-gateway-checkin` `b26b397`): while the `ExchangeForJwt`
+ * redemption or the first `GetUser` is in flight the user sees `BootScreen`,
+ * never the login form nor a half authenticated shell.
  *
  * Decision order (first match wins), mirroring `komodo-main/ui/src/router.tsx`:
- *   1. `BootScreen`           — `?token=` not redeemed yet, or a usable token
+ *   1. `BootScreen`           — `ExchangeForJwt` not redeemed yet, or a usable token
  *                               exists but `GetUser` has not answered yet
  *   2. `LoginPage`            — a second factor (passkey / TOTP) is pending, or
  *                               signed out while on `/login`
@@ -69,8 +69,12 @@ const routerNavigable = ref(false);
 async function prepareRoute() {
   try {
     await Promise.all([router.isReady(), redeemTokenIfPresent()]);
-    if ("token" in route.query) {
-      const { token: _token, ...query } = route.query;
+    const { redeem_ready: _redeemReady, totp: _totp, passkey: _passkey, ...query } = route.query;
+    if (
+      "redeem_ready" in route.query ||
+      "totp" in route.query ||
+      "passkey" in route.query
+    ) {
       await router.replace({ path: route.path, query, hash: route.hash });
     }
   } catch (error) {

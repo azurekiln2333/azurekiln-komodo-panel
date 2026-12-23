@@ -176,36 +176,25 @@ test.afterEach(() => {
   clearAllQueries();
 });
 
-// ============== A: the `?token=` redemption ==============
+// ============== A: the session-cookie redemption ==============
 
-test("redeemTokenIfPresent shares one request between concurrent callers", async () => {
+test("redeemTokenIfPresent does not redeem without a load-time trigger", async () => {
   const calls = [];
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => {
     calls.push(1);
-    await sleep(10);
-    return new Response(JSON.stringify({ jwt: JWT_U1 }), {
-      status: 200,
-      headers: { "content-type": "application/json" },
-    });
+    return new Response(JSON.stringify({ jwt: JWT_U1 }), { status: 200 });
   };
-  locationState.search = "?token=handoff-abc";
+  locationState.search = "?token=old-handoff";
   try {
-    // `App.vue`'s setup call and `LoginPage`'s onMounted call land on the
-    // same module function: the token must be posted exactly once.
     const [first, second] = await Promise.all([
       authState.redeemTokenIfPresent(),
       authState.redeemTokenIfPresent(),
     ]);
-    assert.equal(calls.length, 1, "one ExchangeForJwt request");
-    assert.equal(first, true);
-    assert.equal(second, true, "the joiner gets the same answer");
+    assert.equal(calls.length, 0, "ExchangeForJwt takes no token");
+    assert.equal(first, false);
+    assert.equal(second, false);
     assert.equal(authState.jwtRedeemReady.value, true);
-
-    // Once redeemed the url has no token left: a later call is a no-op.
-    locationState.search = "";
-    assert.equal(await authState.redeemTokenIfPresent(), false);
-    assert.equal(calls.length, 1, "no second request after the url settled");
   } finally {
     globalThis.fetch = originalFetch;
     locationState.search = "";
@@ -218,7 +207,10 @@ test("App.vue completes redemption and cleans the route before redirects", () =>
   const cleanRoute = setup.indexOf("router.replace({");
   const ready = setup.indexOf("routerNavigable.value = true");
   assert.ok(redemption > 0 && redemption < cleanRoute && cleanRoute < ready);
-  assert.match(setup, /token:.*[.][.][.]query/);
+  for (const key of ["redeem_ready", "totp", "passkey"]) {
+    assert.ok(setup.includes(`"${key}" in route.query`), `route checks ${key}`);
+  }
+  assert.match(setup, /\.\.\.query \}=? ?route\.query|\.\.\.query \} = route\.query/);
 });
 
 // ============== B: a failing GetUser must resolve the boot screen ==============

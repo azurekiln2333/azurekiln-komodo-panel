@@ -14,9 +14,9 @@
  *
  *   local login → sign up → TOTP 2FA → recovery code → passkey
  *
- * plus the SSO side doors: a `?token=` redemption after an external
- * login, the provider buttons (`/auth/external/<slug>/login`) and the
- * `auto_redirect` provider.
+ * plus the SSO side doors: Core's session-cookie `ExchangeForJwt`
+ * redemption after an external login, the provider buttons
+ * (`/auth/external/<slug>/login`) and the `auto_redirect` provider.
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import {
@@ -43,6 +43,9 @@ import {
   authClient,
   authLogin,
   backtoPath,
+  initialPasskey,
+  markExternalLogin,
+  secondFactorPending,
   useAuthState,
   useLoginOptions,
   type LoginOptions,
@@ -338,10 +341,19 @@ async function startPasskeyLogin() {
   }
 }
 
+/**
+ * Leave for an external login. The marker is the fallback trigger for
+ * `ExchangeForJwt` when Core's callback carries no `redeem_ready=true`.
+ */
+function startExternalLogin(provider: string) {
+  markExternalLogin();
+  authClient("").externalLogin(provider);
+}
+
 /** Log in with an external provider (`/auth/external/<slug>/login`). */
 function signInWith(provider: { slug: string }) {
   if (busy.value) return;
-  authClient("").externalLogin(provider.slug);
+  startExternalLogin(provider.slug);
 }
 
 const themeTitle = computed(() =>
@@ -384,25 +396,31 @@ const viewHint = computed(() => {
     case "passkey":
       return t("auth.passkeyHint");
     default:
-      return t("auth.loginHint");
+      return "";
   }
 });
-
-/** The resume target, shown when the login page was reached by a redirect. */
-const backto = ref("/");
 
 let autoRedirectTimer: number | undefined;
 
 onMounted(async () => {
-  backto.value = backtoPath();
-
-  // An error handed over by the external login callback lives in the url.
+  // Errors handed over by the external login callback live in the url.
+  // URLSearchParams already decoded them; decoding again would throw on `%`.
   const params = new URLSearchParams(location.search);
-  const authError = params.get("auth_error") ?? params.get("error");
-  if (authError) {
-    error.value = decodeURIComponent(authError);
-    dropQueryParam("auth_error");
-    dropQueryParam("error");
+  const authError =
+    params.get("login_error") ?? params.get("auth_error") ?? params.get("error");
+  if (authError) error.value = authError;
+  if (authState.authError.value) error.value = authState.authError.value;
+  dropQueryParam("login_error");
+  dropQueryParam("auth_error");
+  dropQueryParam("error");
+
+  // Core handed back a passkey challenge for the pending passkey login.
+  if (initialPasskey !== undefined) {
+    view.value = "passkey";
+    authState.setPending("passkey");
+    void loginWithPasskey(initialPasskey);
+  } else if (authState.totpPending.value) {
+    view.value = "totp";
   }
 
   try {
@@ -412,27 +430,22 @@ onMounted(async () => {
     return;
   }
 
-  // A `?token=` handed over by an external login: redeem it for a JWT.
-  if (params.has("token")) {
-    busy.value = true;
-    try {
-      await authState.redeemTokenIfPresent();
-    } finally {
-      busy.value = false;
-    }
-  }
-
   // `auto_redirect`: skip the form for the configured OIDC provider,
-  // unless the user asked for it not to (`?disableAutoLogin=true`).
+  // unless the user asked for it not to (`?disableAutoLogin=true`) or the
+  // callback reported an error.
   const provider = loginOptions.value?.auto_redirect;
-  const disabled = params.get("disableAutoLogin") === "true";
+  const disabled =
+    params.get("disableAutoLogin") === "true" ||
+    params.has("login_error") ||
+    Boolean(authState.authError.value) ||
+    secondFactorPending.value;
   if (provider && !disabled && !autoRedirected.value && !props.alreadyLoggedIn) {
     autoRedirected.value = true;
     notice.value = t("auth.errorAutoRedirect", {
       provider: providerLabel("Oidc", provider),
     });
     autoRedirectTimer = window.setTimeout(() => {
-      authClient("").externalLogin(provider);
+      startExternalLogin(provider);
     }, 350);
   }
 });
@@ -547,11 +560,8 @@ watch(view, () => {
         </span>
         <span class="eyebrow">{{ t("auth.eyebrow") }}</span>
         <h2 class="login-title">{{ viewTitle }}</h2>
-        <p class="login-hint ak-muted">{{ viewHint }}</p>
+        <p v-if="viewHint" class="login-hint ak-muted">{{ viewHint }}</p>
 
-        <p v-if="backto !== '/'" class="login-backto ak-faint ak-small">
-          {{ t("auth.rememberSession") }}
-        </p>
         <p v-if="notice" class="ak-alert is-info login-alert" role="status">{{ notice }}</p>
         <p v-if="error" class="ak-alert is-danger login-alert" role="alert">{{ error }}</p>
 
@@ -1040,13 +1050,13 @@ watch(view, () => {
   overflow-wrap: anywhere;
 }
 
-.login-backto {
-  margin: 0;
-}
-
 .login-alert {
   margin: 16px 0;
   overflow-wrap: anywhere;
+}
+
+.login-title + .login-fields {
+  margin-top: 24px;
 }
 
 .login-fields {

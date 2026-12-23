@@ -165,71 +165,29 @@ test("safeBackto keeps a path on the same origin only", () => {
   assert.equal(target.pathname, "/stacks");
 });
 
-// ============== auth-state: token redemption ==============
+// ============== auth-state: session-cookie redemption ==============
 
-test("redeemTokenIfPresent exchanges the query token and drops it from the url", async () => {
-  // This module reads `?token=` once, when it is first imported, so the
-  // readiness flag starts out false. A fresh instance is imported here
-  // with the token already in the url, which is what the login page
-  // sees on an SSO / OIDC callback.
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = async () =>
-    new Response(JSON.stringify({ jwt: JWT_U1 }), {
-      status: 200,
-      headers: { "content-type": "application/json" },
-    });
-  locationState.search = "?token=handoff-123&next=%2Fservers";
-  locationState.pathname = "/login";
-  locationState.hash = "#top";
-  locationState.replaced = undefined;
-
-  const fresh = await import(
-    "../../web/src/lib/auth-state.ts?token=handoff-123"
-  );
-  assert.equal(
-    fresh.jwtRedeemReady.value,
-    false,
-    "redeem not ready while a token sits in the url",
-  );
-  globalThis.fetch = originalFetch;
-});
-
-test("redeemTokenIfPresent posts the token to ExchangeForJwt", async () => {
+test("redeemTokenIfPresent ignores the removed ?token= path", async () => {
   const calls = [];
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async (url, init) => {
-    calls.push({ url, init });
-    return new Response(JSON.stringify({ jwt: JWT_U1 }), {
-      status: 200,
-      headers: { "content-type": "application/json" },
-    });
+  globalThis.fetch = async (url) => {
+    calls.push(url);
+    return new Response(JSON.stringify({ jwt: JWT_U1 }), { status: 200 });
   };
   locationState.search = "?token=handoff-123&next=%2Fservers";
   locationState.pathname = "/login";
   locationState.hash = "#top";
   locationState.replaced = undefined;
 
-  const redeemed = await auth.redeemTokenIfPresent();
-  assert.equal(redeemed, true);
-  assert.equal(auth.authError.value, undefined);
-  assert.equal(calls.length, 1);
-  assert.equal(
-    calls[0].url,
-    "https://panel.example/auth/login/ExchangeForJwt",
-    "posted to the auth login api",
-  );
-  assert.deepEqual(JSON.parse(calls[0].init.body), { token: "handoff-123" });
-  assert.equal(calls[0].init.redirect, "error");
-  assert.equal(
-    locationState.replaced,
-    "/login?next=%2Fservers#top",
-    "token removed, other params and hash kept",
-  );
   assert.equal(auth.jwtRedeemReady.value, true);
+  const redeemed = await auth.redeemTokenIfPresent();
+  assert.equal(redeemed, false);
+  assert.equal(calls.length, 0, "ExchangeForJwt takes no token field");
+  assert.equal(locationState.replaced, undefined, "url untouched");
   globalThis.fetch = originalFetch;
 });
 
-test("redeemTokenIfPresent without a token does not call the api", async () => {
+test("redeemTokenIfPresent without a redemption trigger does not call the api", async () => {
   const calls = [];
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
@@ -243,32 +201,6 @@ test("redeemTokenIfPresent without a token does not call the api", async () => {
   assert.equal(calls.length, 0);
   assert.equal(locationState.replaced, undefined, "url untouched");
   assert.equal(auth.jwtRedeemReady.value, true);
-  globalThis.fetch = originalFetch;
-});
-
-test("redeemTokenIfPresent records the error and still drops the token", async () => {
-  const originalFetch = globalThis.fetch;
-  globalThis.fetch = async () =>
-    new Response(
-      JSON.stringify({ error: "The token is invalid or expired" }),
-      { status: 400, headers: { "content-type": "application/json" } },
-    );
-  locationState.search = "?token=bad-token&keep=1";
-  locationState.pathname = "/login";
-  locationState.hash = "";
-  locationState.replaced = undefined;
-
-  const redeemed = await auth.redeemTokenIfPresent();
-  assert.equal(redeemed, false);
-  assert.match(String(auth.authError.value), /token/i);
-  assert.equal(
-    locationState.replaced,
-    "/login?keep=1",
-    "the bad token is removed from the url too",
-  );
-  assert.equal(auth.jwtRedeemReady.value, true);
-  auth.clearPendingAuth();
-  assert.equal(auth.authError.value, undefined);
   globalThis.fetch = originalFetch;
 });
 
