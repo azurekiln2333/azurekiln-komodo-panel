@@ -1,8 +1,8 @@
 /**
  * Login state shared by the login page, the reauthentication modal and
- * the router guards: the `?token=` redemption, the pending passkey /
- * TOTP second factor, and the modal Core's reauthentication `403`
- * opens.
+ * the router guards: Komodo Core's session-cookie `ExchangeForJwt`
+ * redemption, the pending passkey / TOTP second factor, and the modal
+ * Core's reauthentication `403` opens.
  */
 
 import {
@@ -137,17 +137,92 @@ export function useLoginOptions() {
 
 // ============== AUTH STATE ==============
 
-/** Whether the login page may show: no `?token` left to redeem. */
-const jwtRedeemReady = ref(!hasTokenParam());
+/**
+ * SessionStorage marker written before an external login redirect. Core's
+ * callback may not carry a readable `redeem_ready` parameter, so a fresh
+ * marker in this tab is a fallback trigger for one `ExchangeForJwt`.
+ * It only holds a timestamp — never a JWT, token or challenge.
+ */
+const EXTERNAL_LOGIN_MARKER = "ak_external_login_pending";
+const EXTERNAL_LOGIN_TTL_MS = 10 * 60 * 1000;
+
+/** Write the fallback marker just before leaving for an external login. */
+export function markExternalLogin(): void {
+  try {
+    window.sessionStorage.setItem(
+      EXTERNAL_LOGIN_MARKER,
+      JSON.stringify({ at: Date.now() }),
+    );
+  } catch {
+    // Storage may be unavailable (private mode / disabled cookies).
+  }
+}
+
+/** Read and immediately clear the marker, returning `true` if still fresh. */
+function takeFreshExternalLoginMarker(): boolean {
+  let raw: string | null = null;
+  try {
+    raw = window.sessionStorage.getItem(EXTERNAL_LOGIN_MARKER);
+    window.sessionStorage.removeItem(EXTERNAL_LOGIN_MARKER);
+  } catch {
+    return false;
+  }
+  if (!raw) return false;
+  try {
+    const at = (JSON.parse(raw) as { at?: unknown })?.at;
+    return typeof at === "number" && Date.now() - at <= EXTERNAL_LOGIN_TTL_MS;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Parse Core's second-factor callback parameters once, when this module
+ * loads, so `jwtRedeemReady` / `totpPending` / `passkeyPending` have their
+ * initial values before the first paint. `passkeyPending` carries no secret:
+ * `LoginPage` owns the challenge and calls `setPasskeyChallenge`.
+ */
+// The single reason to attempt `ExchangeForJwt` on this page load. Both
+// triggers are consumed here, once, so a later call never replays them.
+const initialParams = new URLSearchParams(window.location.search);
+const hasLoginError = initialParams.has("login_error");
+const hasSecondFactorParam = initialParams.has("totp") || initialParams.has("passkey");
+const freshMarker = takeFreshExternalLoginMarker();
+const redeemTrigger: "query" | "marker" | "none" = hasLoginError || hasSecondFactorParam
+  ? "none"
+  : initialParams.get("redeem_ready") === "true"
+    ? "query"
+    : freshMarker
+      ? "marker"
+      : "none";
+
+let initialTotpPending = false;
+let initialPasskeyChallenge: unknown;
+let initialPasskeyError: string | undefined;
+if (initialParams.has("totp") && initialParams.get("totp") === "true") {
+  initialTotpPending = true;
+} else if (initialParams.has("passkey")) {
+  try {
+    initialPasskeyChallenge = JSON.parse(initialParams.get("passkey") ?? "");
+  } catch {
+    initialPasskeyError = "The passkey challenge could not be read.";
+  }
+}
+
+/** Whether the login page may show: no `ExchangeForJwt` left to redeem. */
+const jwtRedeemReady = ref(redeemTrigger === "none");
 
 /** A passkey login waiting for its browser challenge. */
-const passkeyPending = ref(false);
+const passkeyPending = ref(Boolean(initialPasskeyChallenge));
 /** A TOTP login waiting for its 6 digit code. */
-const totpPending = ref(false);
+const totpPending = ref(initialTotpPending);
 /** The last login failure, for the login page to show. */
-const authError = ref<string | undefined>(undefined);
+const authError = ref<string | undefined>(initialPasskeyError);
 /** The username the pending second factor belongs to. */
 const pendingUsername = ref<string | undefined>(undefined);
+
+/** The parsed `?passkey=` challenge for `LoginPage` to start verification. */
+export const initialPasskey = initialPasskeyChallenge;
 
 export { jwtRedeemReady, passkeyPending, totpPending, authError, pendingUsername };
 
@@ -158,50 +233,59 @@ export { jwtRedeemReady, passkeyPending, totpPending, authError, pendingUsername
  * the top of this module and re-used as-is.
  */
 
-function hasTokenParam() {
-  return new URLSearchParams(window.location.search).has("token");
-}
-
 function setJwt(jwt: string) {
   LOGIN_TOKENS.add_and_change(jwt);
 }
 
+/** Drop the one-time callback trigger keys from `?query=`, keeping the rest. */
+function clearRedeemQuery() {
+  const params = new URLSearchParams(window.location.search);
+  let changed = false;
+  for (const key of ["redeem_ready", "totp", "passkey"]) {
+    if (params.has(key)) {
+      params.delete(key);
+      changed = true;
+    }
+  }
+  if (changed) {
+    const query = params.toString();
+    const url = window.location.pathname + (query ? `?${query}` : "") + window.location.hash;
+    window.history.replaceState(window.history.state, "", url);
+  }
+}
+
 // App setup and the login page share the same one-time exchange.
 let redeemInFlight: Promise<boolean> | undefined;
+let redeemRequested = false;
 export async function redeemTokenIfPresent(): Promise<boolean> {
-  const params = new URLSearchParams(window.location.search);
-  const token = params.get("token");
-  if (!token) {
+  if (redeemInFlight) return redeemInFlight;
+  if (redeemRequested || redeemTrigger === "none") {
+    clearRedeemQuery();
     if (!jwtRedeemReady.value) jwtRedeemReady.value = true;
     return false;
   }
-  if (redeemInFlight) return redeemInFlight;
-  redeemInFlight = exchangeToken(token, params).finally(() => {
+  redeemRequested = true;
+  redeemInFlight = exchangeForJwt().finally(() => {
     redeemInFlight = undefined;
   });
   return redeemInFlight;
 }
 
-async function exchangeToken(
-  token: string,
-  params: URLSearchParams,
-): Promise<boolean> {
+async function exchangeForJwt(): Promise<boolean> {
   try {
-    const response = await authClient().login("ExchangeForJwt", { token });
+    // Core 2.4.0 keeps the exchange state in an HttpOnly session cookie.
+    const response = await authClient().login("ExchangeForJwt", {});
     setJwt(response.jwt);
     authError.value = undefined;
     return true;
   } catch (error) {
     authError.value =
       (error as { result?: { error?: string } })?.result?.error ??
-      "The token could not be redeemed.";
+      "The login token could not be redeemed.";
     return false;
   } finally {
     jwtRedeemReady.value = true;
-    params.delete("token");
-    const query = params.toString();
-    const url = window.location.pathname + (query ? `?${query}` : "") + window.location.hash;
-    window.history.replaceState(window.history.state, "", url);
+    clearRedeemQuery();
   }
 }
 
